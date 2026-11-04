@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.vega.VegaApp
 import com.vega.service.VegaService
+import com.vega.ui.overlay.OrbOverlay
 import com.vega.ui.theme.VegaAppTheme
 
 /** Setup and test screen: grant permissions, start Vega, type commands, read the trace log. */
@@ -52,6 +53,12 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         refresh++ // overlay permission is granted on a separate settings screen
+        OrbOverlay.appOnScreen.value = true
+    }
+
+    override fun onPause() {
+        OrbOverlay.appOnScreen.value = false
+        super.onPause()
     }
 
     private fun startVega() {

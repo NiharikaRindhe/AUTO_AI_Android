@@ -11,7 +11,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// Values from the guide's "UI theme" section.
+// Night: the company's charcoal and copper look (warm amber accent on near-black). Each state keeps its own
+// colour, and the orb also changes shape or glyph per state, so colour never works alone.
 
 data class VegaPalette(
     val listening: Color, val thinkingStart: Color, val thinkingEnd: Color,
@@ -20,10 +21,10 @@ data class VegaPalette(
 )
 
 val VegaNight = VegaPalette(
-    listening = Color(0xFF22D3EE), thinkingStart = Color(0xFF8B5CF6), thinkingEnd = Color(0xFF3B82F6),
-    speaking = Color(0xFF14B8A6), success = Color(0xFF22C55E), warning = Color(0xFFF59E0B),
-    danger = Color(0xFFEF4444), surface = Color(0xEB111827) /* 92% */, text = Color(0xFFF9FAFB),
-    textSecondary = Color(0xFF9CA3AF), outline = Color(0x14FFFFFF) /* 8% white */,
+    listening = Color(0xFFE8A45C) /* amber */, thinkingStart = Color(0xFFB8732F) /* copper */, thinkingEnd = Color(0xFFF2C78F) /* gold */,
+    speaking = Color(0xFFD9B88E) /* sand */, success = Color(0xFF7DBE86), warning = Color(0xFFE9C15A),
+    danger = Color(0xFFE4574E), surface = Color(0xEB161618) /* 92% */, text = Color(0xFFF3EFE9),
+    textSecondary = Color(0xFF9B968F), outline = Color(0x14FFFFFF) /* 8% white */,
 )
 
 val VegaDay = VegaPalette(
@@ -33,7 +34,7 @@ val VegaDay = VegaPalette(
     textSecondary = Color(0xFF475569), outline = Color(0x140F172A) /* 8% ink */,
 )
 
-val VegaBackground = Color(0xFF0B1120)
+val VegaBackground = Color(0xFF0E0E0F)
 
 // The guide uses Noto Sans. Drop noto_sans_regular/medium/semibold.ttf into res/font and switch to
 // FontFamily(Font(R.font.noto_sans_regular, FontWeight.Normal), …); until then the system sans is used.
@@ -85,7 +86,7 @@ fun VegaAppTheme(content: @Composable () -> Unit) {
             secondary = p.speaking,
             background = VegaBackground,
             onBackground = p.text,
-            surface = Color(0xFF111827),
+            surface = Color(0xFF161618),
             onSurface = p.text,
             onSurfaceVariant = p.textSecondary,
             error = p.danger,

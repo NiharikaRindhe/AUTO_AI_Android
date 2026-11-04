@@ -3,7 +3,7 @@
 ## Core assistant
 1. Always-on background assistant
 2. Wake by orb tap or steering button
-3. Wake word "Hey Vega"
+3. Wake word "Hello Vega"
 4. Voice detection (end of speech)
 5. Live speech-to-text with captions
 6. Contact names boosted in speech-to-text
@@ -58,7 +58,7 @@
 2. Read the draft back
 3. Incoming message announcements
 4. Privacy ON / OFF / ASK
-5. WhatsApp basics
+5. WhatsApp, Telegram, Instagram messages (app opens with the message typed; user taps send)
 6. OTP and bank messages never read aloud
 
 ## Car (simulated)

@@ -39,6 +39,7 @@ class VegaService : Service() {
         }
         overlay = OrbOverlay(this, assistant).also { it.show() }
         _running.value = true
+        assistant.setServiceRunning(true)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -54,6 +55,7 @@ class VegaService : Service() {
     }
 
     override fun onDestroy() {
+        assistant.setServiceRunning(false)
         overlay?.hide()
         overlay = null
         _running.value = false

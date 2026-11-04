@@ -12,6 +12,7 @@ import com.vega.brain.ContactMatch
 import com.vega.brain.ContactResolver
 import com.vega.brain.DialogContext
 import com.vega.brain.MessageDraft
+import com.vega.brain.NameMatcher
 import com.vega.brain.PendingContact
 import com.vega.brain.PrivacyMode
 import com.vega.brain.Replies
@@ -28,6 +29,7 @@ class MessageActions(
     suspend fun handle(tool: VegaLine.Tool, ctx: DialogContext): ActionResult = when (tool.name) {
         "msg.draft" -> draft(tool, ctx)
         "msg.edit" -> edit(tool, ctx)
+        "msg.channel" -> channel(tool, ctx)
         "msg.send" -> send(ctx)
         "msg.cancel" -> {
             ctx.draft = null
@@ -39,9 +41,16 @@ class MessageActions(
     }
 
     private suspend fun draft(tool: VegaLine.Tool, ctx: DialogContext): ActionResult {
-        val to = tool.arg("to") ?: return ActionResult(false, Replies.ASK_RECIPIENT)
-        val body = tool.arg("body").orEmpty()
-        val channel = if (tool.arg("app") == "whatsapp") "whatsapp" else "sms"
+        val (to, body) = splitName(
+            tool.arg("to") ?: return ActionResult(false, Replies.ASK_RECIPIENT),
+            tool.arg("body").orEmpty(),
+        )
+        // Never picked by Vega: no app named means Vega asks (startDraft).
+        val channel = tool.arg("app")?.takeIf { it in CHANNELS }.orEmpty()
+        // Say so now, not after the driver has dictated and confirmed the whole message.
+        if (channel.isNotEmpty() && channel != "sms" && installedPackage(channel) == null) {
+            return ActionResult(false, Replies.appMissing(label(channel)))
+        }
         return when (val match = contacts.resolve(to)) {
             is ContactMatch.One -> startDraft(match.contact, body, channel, ctx)
             is ContactMatch.Many -> {
@@ -49,16 +58,55 @@ class MessageActions(
                 ctx.choosing = ChoiceKind.CONTACT
                 ActionResult(true, Replies.whichContact(match.options.map { it.name }), followUp = true)
             }
-            ContactMatch.None -> ActionResult(false, Replies.contactNotFound(to))
-            ContactMatch.NoPermission -> ActionResult(false, Replies.MISSING_PERMISSION)
+            // Telegram and Instagram chats are picked in the app, so the person needn't be a phone contact.
+            ContactMatch.None, ContactMatch.NoPermission -> when {
+                channel in PICK_IN_APP -> startDraft(Contact(to.replaceFirstChar { it.uppercase() }, ""), body, channel, ctx)
+                match == ContactMatch.None -> ActionResult(false, Replies.contactNotFound(to))
+                else -> ActionResult(false, Replies.MISSING_PERMISSION)
+            }
         }
+    }
+
+    /**
+     * "message rohan patil I'm late" arrives as to="rohan", body="patil I'm late": grammar alone can't tell
+     * where the name ends. The first one or two body words join the name only if they are part of a contact's name.
+     */
+    private suspend fun splitName(to: String, body: String): Pair<String, String> {
+        val words = body.split(' ').filter { it.isNotBlank() }
+        for (k in minOf(2, words.size) downTo 1) {
+            val extra = words.take(k)
+            val contact = (contacts.resolve("$to ${extra.joinToString(" ")}") as? ContactMatch.One)?.contact ?: continue
+            val nameParts = contact.name.lowercase().split(' ')
+            if (extra.all { w -> nameParts.any { NameMatcher.closeness(w.lowercase(), it) >= 0.85 } }) {
+                return "$to ${extra.joinToString(" ")}" to words.drop(k).joinToString(" ")
+            }
+        }
+        return to to body
     }
 
     fun startDraft(contact: Contact, body: String, channel: String, ctx: DialogContext): ActionResult {
         val draft = MessageDraft(channel, contact.name, contact.number, tidy(body))
         ctx.draft = draft
-        val speech = if (draft.body.isEmpty()) Replies.askBody(contact.name) else Replies.draftReady(contact.name, draft.body)
-        return ActionResult(true, speech, followUp = true)
+        return ActionResult(true, nextQuestion(draft), followUp = true)
+    }
+
+    /** App first, then the words, then "Should I send it?". */
+    private fun nextQuestion(draft: MessageDraft) = when {
+        draft.channel.isEmpty() -> Replies.askChannel(draft.contactName)
+        draft.body.isEmpty() -> Replies.askBody(draft.contactName)
+        else -> Replies.draftReady(draft.contactName, draft.body, label(draft.channel).takeIf { draft.channel != "sms" })
+    }
+
+    private fun channel(tool: VegaLine.Tool, ctx: DialogContext): ActionResult {
+        val draft = ctx.draft ?: return ActionResult(false, Replies.NO_DRAFT)
+        val channel = tool.arg("app")?.takeIf { it in CHANNELS }
+            ?: return ActionResult(true, Replies.askChannel(draft.contactName), followUp = true)
+        if (channel != "sms" && installedPackage(channel) == null) {
+            return ActionResult(true, Replies.appMissing(label(channel)) + " " + Replies.askChannel(draft.contactName), followUp = true)
+        }
+        val updated = draft.copy(channel = channel)
+        ctx.draft = updated
+        return ActionResult(true, nextQuestion(updated), followUp = true)
     }
 
     private fun edit(tool: VegaLine.Tool, ctx: DialogContext): ActionResult {
@@ -72,14 +120,24 @@ class MessageActions(
     @SuppressLint("MissingPermission")
     private fun send(ctx: DialogContext): ActionResult {
         val draft = ctx.draft ?: return ActionResult(false, Replies.NO_DRAFT)
-        if (draft.body.isBlank()) return ActionResult(true, Replies.askBody(draft.contactName), followUp = true)
+        if (draft.channel.isEmpty() || draft.body.isBlank()) return ActionResult(true, nextQuestion(draft), followUp = true)
 
-        if (draft.channel == "whatsapp") {
-            // Plan B from the risk table: pre-fill the chat, the user taps send.
-            val uri = Uri.parse("https://wa.me/${whatsappNumber(draft.number)}?text=" + Uri.encode(draft.body))
-            context.launch(Intent(Intent.ACTION_VIEW, uri).setPackage(Packages.WHATSAPP))
+        if (draft.channel != "sms") {
+            val pkg = installedPackage(draft.channel) ?: return ActionResult(false, Replies.appMissing(label(draft.channel)))
             ctx.draft = null
-            return ActionResult(true, Replies.whatsappReady(draft.contactName))
+            if (draft.channel == "whatsapp") {
+                // Plan B from the risk table: pre-fill the chat, the user taps send.
+                val uri = Uri.parse("https://wa.me/${whatsappNumber(draft.number)}?text=" + Uri.encode(draft.body))
+                context.launch(Intent(Intent.ACTION_VIEW, uri).setPackage(pkg).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
+                return ActionResult(true, Replies.whatsappReady(draft.contactName))
+            }
+            // Telegram and Instagram take shared text and let the user pick the chat. CLEAR_TOP: if the app is
+            // already open from an earlier share, Android would just bring it forward and drop this message.
+            context.launch(
+                Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, draft.body).setPackage(pkg)
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            )
+            return ActionResult(true, Replies.shareReady(label(draft.channel), draft.contactName))
         }
 
         if (!context.has(Manifest.permission.SEND_SMS)) return ActionResult(false, Replies.MISSING_PERMISSION)
@@ -105,7 +163,24 @@ class MessageActions(
         return ActionResult(true, Replies.privacy(mode))
     }
 
+    private fun installedPackage(channel: String): String? = when (channel) {
+        "whatsapp" -> listOf(Packages.WHATSAPP, Packages.WHATSAPP_BUSINESS)
+        "telegram" -> listOf(Packages.TELEGRAM, "org.thunderdog.challegram")
+        "instagram" -> listOf(Packages.INSTAGRAM)
+        else -> emptyList()
+    }.firstOrNull { context.isInstalled(it) }
+
     private companion object {
+        val CHANNELS = setOf("sms", "whatsapp", "telegram", "instagram")
+        val PICK_IN_APP = setOf("telegram", "instagram")
+
+        fun label(channel: String) = when (channel) {
+            "whatsapp" -> "WhatsApp"
+            "telegram" -> "Telegram"
+            "instagram" -> "Instagram"
+            else -> "SMS"
+        }
+
         val LONE_I = Regex("""\bi\b""")
 
         /** "i'm coming late" → "I'm coming late" (speech-to-text often returns lowercase). */
@@ -120,8 +195,9 @@ class MessageActions(
 
         /** wa.me needs the number with country code and digits only. */
         fun whatsappNumber(number: String): String {
-            val digits = number.filter { it.isDigit() }
-            return if (digits.length == 10) "91$digits" else digits.removePrefix("0")
+            // "09812345678" and "0091 98123 45678" are saved too; leading zeros are trunk or international prefixes.
+            val digits = number.filter { it.isDigit() }.trimStart('0')
+            return if (digits.length == 10) "91$digits" else digits
         }
     }
 }

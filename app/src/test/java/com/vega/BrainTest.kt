@@ -1,5 +1,6 @@
 package com.vega
 
+import com.vega.actions.PlaceName
 import com.vega.brain.Brain
 import com.vega.brain.ChoiceKind
 import com.vega.brain.Contact
@@ -67,6 +68,187 @@ class BrainTest {
         )
     }
 
+    private fun assertAllMean(expected: VegaLine, vararg phrasings: String) {
+        phrasings.forEach { assertEquals("“$it”", expected, decide(it).lines.single()) }
+    }
+
+    @Test
+    fun youtubeSearchVariations() {
+        assertAllMean(
+            tool("media.search", "app" to "youtube", "query" to "hanuman chalisa"),
+            "hey can you please play hanuman chalisa on youtube",
+            "hey vega, play hanuman chalisa on youtube",
+            "can you play hanuman chalisa on youtube",
+            "could you put on hanuman chalisa on youtube for me?",
+            "Vega play hanuman chalisa on youtube please",
+            "please play the song hanuman chalisa on youtube",
+            "I want to listen to hanuman chalisa on youtube",
+            "I'd like to hear hanuman chalisa on youtube",
+            "search youtube for hanuman chalisa",
+            "open youtube and play hanuman chalisa",
+            "play on youtube hanuman chalisa",
+            "youtube pe hanuman chalisa chalao",
+            "hanuman chalisa youtube pe bajao",
+        )
+    }
+
+    @Test
+    fun navigationVariations() {
+        assertAllMean(
+            tool("nav.to", "dest" to "pune railway station"),
+            "can you take me to pune railway station",
+            "hey vega, I want to go to pune railway station",
+            "how do I get to pune railway station",
+            "please navigate to pune railway station",
+            "let's go to pune railway station",
+            "show me the way to pune railway station",
+        )
+        assertAllMean(tool("nav.saved", "name" to "home"), "can you take me home please", "I want to go home", "how do I get home")
+        assertAllMean(
+            tool("nav.nearby", "what" to "petrol pump"),
+            "can you find the nearest petrol pump",
+            "hey, where is the nearest petrol pump",
+            "help me find the nearest petrol pump",
+        )
+    }
+
+    @Test
+    fun callAndMessageVariations() {
+        assertAllMean(
+            tool("call.place", "to" to "rohan"),
+            "can you call rohan",
+            "please call rohan for me",
+            "make a call to rohan",
+            "give rohan a call",
+            "call to rohan",
+            "rohan ko call karo",
+        )
+        assertAllMean(
+            tool("msg.draft", "to" to "rohan", "body" to "I'm coming late"),
+            "can you message rohan I'm coming late",
+            "hey vega, please text rohan that I'm coming late",
+            "send a message to rohan saying I'm coming late",
+        )
+    }
+
+    @Test
+    fun messagingApps() {
+        val whatsapp = tool("msg.draft", "to" to "rohan", "body" to "i will come in 5 min", "app" to "whatsapp")
+        assertAllMean(
+            whatsapp,
+            "open whatsapp and message rohan i will come in 5 min",
+            "open whatsapp and send rohan i will come in 5 min",
+            "open whatsapp and send a message to rohan that i will come in 5 min",
+            "message rohan on whatsapp i will come in 5 min",
+            "send rohan a message on whatsapp that i will come in 5 min",
+            "whatsapp rohan i will come in 5 min",
+            "send a whatsapp message to rohan saying i will come in 5 min",
+            "hey vega, can you message rohan on whatsapp i will come in 5 min",
+        )
+        assertAllMean(
+            tool("msg.draft", "to" to "rohan", "body" to "i will come in 5 min", "app" to "telegram"),
+            "open telegram and message rohan i will come in 5 min",
+            "message rohan on telegram i will come in 5 min",
+            "telegram rohan i will come in 5 min",
+        )
+        assertAllMean(
+            tool("msg.draft", "to" to "rohan", "body" to "i will come in 5 min", "app" to "instagram"),
+            "open insta and message rohan i will come in 5 min",
+            "open instagram and text rohan i will come in 5 min",
+            "message rohan on instagram i will come in 5 min",
+        )
+        assertAllMean(
+            tool("msg.draft", "to" to "rohan", "body" to "i will come in 5 min", "app" to "sms"),
+            "open sms and message rohan i will come in 5 min",
+            "open messages and text rohan i will come in 5 min",
+            "send an sms to rohan i will come in 5 min",
+            "sms rohan i will come in 5 min",
+        )
+        // No app named: Vega must not pick one itself.
+        assertAllMean(
+            tool("msg.draft", "to" to "rohan", "body" to "i will come in 5 min"),
+            "text rohan i will come in 5 min",
+            "message rohan i will come in 5 min",
+            "tell rohan that i will come in 5 min",
+        )
+        assertAllMean(tool("msg.draft", "to" to "rohan", "app" to "whatsapp"), "message rohan on whatsapp")
+        // Full names before "on <app>"; without an app the action layer splits the name using contacts.
+        assertAllMean(
+            tool("msg.draft", "to" to "rohan patil", "body" to "see you tonight", "app" to "whatsapp"),
+            "message rohan patil on whatsapp see you tonight",
+            "send rohan patil a message on whatsapp saying see you tonight",
+        )
+        assertAllMean(tool("msg.draft", "to" to "rohan patil", "app" to "whatsapp"), "message rohan patil on whatsapp")
+        assertAllMean(tool("app.open", "name" to "insta"), "open insta")
+        assertTrue(decide("open whatsapp and tell me a joke").lines.none { it is VegaLine.Tool && it.name == "msg.draft" })
+    }
+
+    @Test
+    fun askedWhichAppTheAnswerPicksIt() {
+        val ctx = DialogContext().apply { draft = MessageDraft("", "Rohan Patil", "9876543210", "I will come in 5 min") }
+        assertEquals(tool("msg.channel", "app" to "whatsapp"), decide("on whatsapp", ctx).lines.single())
+        assertEquals(tool("msg.channel", "app" to "whatsapp"), decide("WhatsApp please", ctx).lines.single())
+        assertEquals(tool("msg.channel", "app" to "sms"), decide("send it as an SMS", ctx).lines.single())
+        assertEquals(tool("msg.channel", "app" to "sms"), decide("normal message", ctx).lines.single())
+        assertEquals(tool("msg.channel", "app" to "telegram"), decide("telegram", ctx).lines.single())
+        assertEquals(tool("msg.channel", "app" to "instagram"), decide("insta", ctx).lines.single())
+        assertEquals(tool("msg.cancel"), decide("cancel", ctx).lines.single())
+        // "send it" before an app is chosen reaches msg.send, which asks for the app instead of sending.
+        assertEquals(tool("msg.send"), decide("send it", ctx).lines.single())
+        // Unrelated commands still work while the question is open.
+        val empty = DialogContext().apply { draft = MessageDraft("", "Rohan Patil", "9876543210", "") }
+        assertEquals(tool("media.ctrl", "action" to "pause"), decide("pause", empty).lines.single())
+    }
+
+    @Test
+    fun carVariations() {
+        assertAllMean(tool("hvac.power", "on" to "false"), "can you switch off the AC", "please turn the AC off", "hey vega turn off the ac please")
+        assertAllMean(tool("hvac.temp", "val" to "22"), "it's so hot in here", "I'm feeling too hot", "bahut garmi hai")
+        assertAllMean(tool("hvac.temp", "delta" to "-2"), "can you make it a bit cooler", "cool down the car")
+        assertAllMean(tool("win.set", "pos" to "driver", "pct" to "50"), "could you open my window halfway please")
+        assertEquals(
+            listOf(tool("win.set", "pos" to "driver", "pct" to "50"), tool("hvac.power", "on" to "false")),
+            decide("hey vega can you open my window halfway and please switch off the AC").lines,
+        )
+    }
+
+    @Test
+    fun destinationsAreTidiedForMaps() {
+        assertEquals("Pune railway station", PlaceName.tidy("the railway station of Pune"))
+        assertEquals("Pune railway station", PlaceName.tidy("railway station in pune"))
+        assertEquals("Mumbai airport", PlaceName.tidy("the airport at Mumbai"))
+        assertEquals("Nashik main bus stand", PlaceName.tidy("the main bus stand of Nashik"))
+        assertEquals("Gateway of India", PlaceName.tidy("the Gateway of India"))
+        assertEquals("pune railway station", PlaceName.tidy("pune railway station"))
+    }
+
+    @Test
+    fun severalSentencesInOneGo() {
+        assertEquals(
+            listOf(tool("hvac.temp", "delta" to "-2")),
+            decide("it is getting so hot in here, can you cool down the car").lines,
+        )
+        assertEquals(
+            tool("msg.draft", "to" to "rohan", "body" to "I'm coming late"),
+            decide("message rohan, I'm coming late").lines.single(),
+        )
+    }
+
+    @Test
+    fun fixedPhraseVariations() {
+        assertAllMean(tool("media.ctrl", "action" to "pause"), "can you pause the music", "hey vega, pause it please", "please pause")
+        assertAllMean(tool("volume.set", "dir" to "up"), "could you turn up the volume", "volume up please")
+        val ctx = DialogContext().apply { draft = MessageDraft("sms", "Rohan", "9876543210", "I'm coming late") }
+        assertEquals(tool("msg.send"), decide("yes please send it", ctx).lines.single())
+        assertEquals(tool("msg.send"), decide("ok vega, send it now", ctx).lines.single())
+    }
+
+    @Test
+    fun smallTalkStillWorks() {
+        assertTrue(decide("hi").lines.single() is VegaLine.Say)
+        assertTrue(decide("hey vega, how are you").lines.single() is VegaLine.Say)
+    }
+
     @Test
     fun navigation() {
         assertEquals(tool("nav.to", "dest" to "pune railway station"), decide("take me to pune railway station").lines.single())
@@ -103,7 +285,7 @@ class BrainTest {
     @Test
     fun draftFlow() {
         assertEquals(
-            tool("msg.draft", "to" to "rohan", "body" to "I'm coming late", "app" to "sms"),
+            tool("msg.draft", "to" to "rohan", "body" to "I'm coming late"),
             decide("message rohan I'm coming late").lines.single(),
         )
         val ctx = DialogContext().apply { draft = MessageDraft("sms", "Rohan", "9876543210", "I'm coming late") }

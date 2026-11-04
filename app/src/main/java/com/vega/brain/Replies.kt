@@ -4,6 +4,7 @@ package com.vega.brain
 object Replies {
     const val DIDNT_CATCH = "Sorry, I didn't catch that."
     const val CANT_YET = "Sorry, I can't do that yet."
+    const val ONLINE_UNAVAILABLE = "I can't reach my online brain right now, but I can still control the car, play music, navigate, call and message."
     const val MISSING_PERMISSION = "I need a permission for that. Please allow it in the Vega app."
     const val APP_MISSING = "That app isn't installed."
     const val MIC_PERMISSION = "Vega needs microphone permission."
@@ -64,11 +65,16 @@ object Replies {
 
     // Messages
     fun askBody(name: String) = "What should the message to $name say?"
-    fun draftReady(name: String, body: String) = "Message to $name: ${body.trimEnd('.', '!', '?')}. Should I send it?"
+    fun draftReady(name: String, body: String, app: String? = null) =
+        "${app?.let { "$it message" } ?: "Message"} to $name: ${body.trimEnd('.', '!', '?')}. Should I send it?"
     fun draftUpdated(body: String) = "Now it says: ${body.trimEnd('.', '!', '?')}. Send it?"
     fun readDraft(name: String, body: String) = "Your message to $name says: ${body.trimEnd('.', '!', '?')}."
     fun sending(name: String) = "Sending to $name."
     fun whatsappReady(name: String) = "I've opened WhatsApp with your message to $name. Please tap send."
+    /** Telegram and Instagram can't be pointed at a chat, so the user picks the person. */
+    fun shareReady(app: String, name: String) = "I've opened $app with your message. Choose $name and tap send."
+    fun appMissing(app: String) = "$app isn't installed on this device."
+    fun askChannel(name: String) = "Should I send it to $name on WhatsApp, SMS, Telegram or Instagram?"
     fun privacy(mode: PrivacyMode) = when (mode) {
         PrivacyMode.ON -> "Privacy is on. I'll only say who messaged."
         PrivacyMode.OFF -> "Privacy is off. I'll read messages aloud."

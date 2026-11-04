@@ -3,6 +3,7 @@ package com.vega.brain
 import android.Manifest
 import android.content.Context
 import android.os.SystemClock
+import android.util.Log
 import com.vega.actions.ActionExecutor
 import com.vega.actions.CarSimActions
 import com.vega.actions.has
@@ -10,13 +11,17 @@ import com.vega.audio.AudioFocus
 import com.vega.data.Trace
 import com.vega.data.TraceLog
 import com.vega.data.VegaSettings
+import com.vega.llm.HybridLlm
 import com.vega.llm.LlmEngine
 import com.vega.llm.PatternLlm
+import com.vega.llm.RemoteLlm
 import com.vega.llm.VegaLine
 import com.vega.speech.AndroidSpeechToText
 import com.vega.speech.AndroidTts
+import com.vega.speech.BargeIn
 import com.vega.speech.SpeechToText
 import com.vega.speech.TextToSpeechEngine
+import com.vega.speech.WakeWord
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -43,12 +48,20 @@ class Assistant(private val app: Context) {
     val car = CarSimActions()
     private val contacts = ContactResolver(app)
     private val dialog = DialogContext()
-    private val llm: LlmEngine = PatternLlm() // replaced by llama.cpp + Qwen on day 8
+    // Rules and patterns on the device; conversation and the car manual from the Vega server (server/).
+    private val llm: LlmEngine = HybridLlm(PatternLlm(), RemoteLlm.fromBuildConfig())
     private val brain = Brain(llm)
     private val executor = ActionExecutor(app, settings, contacts, car)
     private val tts: TextToSpeechEngine = AndroidTts(app)
     private val focus = AudioFocus(app)
     private var stt: SpeechToText? = null
+    private val wake = WakeWord(app) { onWake() }
+    private val barge = BargeIn(app) { onBarge() }
+    private var serviceRunning = false
+
+    private val _wakeListening = MutableStateFlow(false)
+    /** True while "Hello Vega" can wake Vega (service on, setting on, Vega idle). */
+    val wakeListening: StateFlow<Boolean> = _wakeListening.asStateFlow()
 
     @Volatile private var hotwords: List<String> = emptyList()
     private var listening = false
@@ -69,8 +82,45 @@ class Assistant(private val app: Context) {
 
     init {
         tts.setVoice(settings.voice)
-        scope.launch { state.collect { if (it.holdsAudioFocus) focus.acquire() else focus.release() } }
+        scope.launch {
+            state.collect {
+                if (it.holdsAudioFocus) focus.acquire() else focus.release()
+                updateWake()
+                if (it == VegaState.SPEAKING && serviceRunning) barge.start() else barge.stop()
+            }
+        }
         refreshHotwords()
+    }
+
+    /** The service owns the microphone in the background, so the wake word runs only while it does. */
+    fun setServiceRunning(running: Boolean) {
+        serviceRunning = running
+        updateWake()
+    }
+
+    fun setWakeWord(enabled: Boolean) {
+        settings.wakeWord = enabled
+        updateWake()
+    }
+
+    // Only while idle: the mic belongs to speech-to-text while listening, and Vega must not wake itself while speaking.
+    private fun updateWake() {
+        val on = serviceRunning && settings.wakeWord && !listening && _state.value == VegaState.IDLE
+        if (on) wake.start() else wake.stop()
+        _wakeListening.value = on
+    }
+
+    private fun onWake() {
+        if (listening || !serviceRunning) return
+        turn?.cancel()
+        startListening(followUp = false)
+    }
+
+    /** The driver started talking while Vega was speaking: stop Vega and listen. */
+    private fun onBarge() {
+        if (_state.value != VegaState.SPEAKING || listening) return
+        turn?.cancel()
+        startListening(followUp = false)
     }
 
     /** A typed command (setup screen or adb) goes through exactly the same path as speech. */
@@ -107,12 +157,20 @@ class Assistant(private val app: Context) {
         tts.stop()
         val recognizer = stt ?: AndroidSpeechToText(app).also { stt = it }
         listening = true
+        updateWake() // hand the mic to speech-to-text
         // Follow-ups keep CONFIRMING / CHOOSING on the orb so the user knows what Vega is waiting for.
         if (!followUp) _state.value = VegaState.LISTENING
         _caption.value = if (followUp) _caption.value.copy(user = "", userFinal = false) else Caption(userFinal = false)
 
         var speechEndAt = 0L
-        recognizer.start(hotwords, object : SpeechToText.Listener {
+        // The wake-word loop must have let go of the mic first, or the recognizer hears silence.
+        scope.launch {
+            withContext(Dispatchers.IO) {
+                wake.awaitStopped()
+                barge.awaitStopped()
+            }
+            if (!listening) return@launch // cancelled while waiting
+            recognizer.start(hotwords, object : SpeechToText.Listener {
             override fun onPartial(text: String) {
                 _caption.value = Caption(user = text, userFinal = false)
             }
@@ -138,11 +196,13 @@ class Assistant(private val app: Context) {
             }
 
             override fun onError(noSpeech: Boolean, message: String) {
+                Log.d("Vega", "Speech recognition ended: $message (noSpeech=$noSpeech)")
                 listening = false
                 _level.value = 0f
                 if (noSpeech) nothingHeard(followUp) else showError(message)
             }
-        })
+            })
+        }
         refreshHotwords()
     }
 
@@ -176,6 +236,11 @@ class Assistant(private val app: Context) {
             dialog.choosing = null
             dialog.pendingContact = null
         }
+        // Safety: a new, unrelated command drops the open draft, so a later "yes" can't send a forgotten message.
+        // Misheard speech (escalate) and Vega's own questions about the draft keep it.
+        if (dialog.draft != null && decision.lines.none { it is VegaLine.Tool && it.name.startsWith("msg.") || it is VegaLine.Ask || it == VegaLine.Escalate }) {
+            dialog.draft = null
+        }
 
         val speech = mutableListOf<String>()
         val toasts = mutableListOf<String>()
@@ -206,6 +271,7 @@ class Assistant(private val app: Context) {
 
         val reply = speech.joinToString(" ")
         _caption.value = _caption.value.copy(vega = reply.ifEmpty { toasts.joinToString(" · ") })
+        Log.d("Vega", "[${trace.id}] reply: ${_caption.value.vega}")
         if (reply.isNotEmpty()) {
             _state.value = VegaState.SPEAKING
             tts.speak(reply)
@@ -231,6 +297,7 @@ class Assistant(private val app: Context) {
         turn?.cancel()
         turn = scope.launch {
             _caption.value = Caption(vega = text)
+            Log.d("Vega", "reply: $text")
             _state.value = VegaState.SPEAKING
             tts.speak(text)
             _state.value = VegaState.IDLE

@@ -9,7 +9,7 @@ enum class ChoiceKind { MEDIA, NAV, CONTACT }
 data class Contact(val name: String, val number: String)
 
 data class MessageDraft(
-    val channel: String, // "sms" or "whatsapp"
+    val channel: String, // "sms", "whatsapp", "telegram", "instagram", or "" until the driver picks one
     val contactName: String,
     val number: String,
     val body: String,
@@ -17,7 +17,7 @@ data class MessageDraft(
 )
 
 /** Two contacts matched; the original call or message waits for "number two" or a name. */
-data class PendingContact(val kind: Kind, val options: List<Contact>, val body: String = "", val channel: String = "sms") {
+data class PendingContact(val kind: Kind, val options: List<Contact>, val body: String = "", val channel: String = "") {
     enum class Kind { CALL, MESSAGE }
 }
 

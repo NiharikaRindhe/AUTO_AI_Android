@@ -15,3 +15,12 @@
 *.gguf
 *.onnx
 models/**/*.bin
+# Small wake-word model (6 MB) ships inside the APK
+!app/src/main/assets/kws/*.onnx
+# Voice-activity model (0.6 MB) ships inside the APK
+!app/src/main/assets/vad/*.onnx
+
+# Vega server: secrets and generated manual index
+server/.env
+server/index/
+__pycache__/

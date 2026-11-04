@@ -22,6 +22,10 @@ object Packages {
     const val SPOTIFY = "com.spotify.music"
     const val MAPS = "com.google.android.apps.maps"
     const val WHATSAPP = "com.whatsapp"
+    const val WHATSAPP_BUSINESS = "com.whatsapp.w4b"
+    const val TELEGRAM = "org.telegram.messenger"
+    const val INSTAGRAM = "com.instagram.android"
+    const val MESSAGES = "com.google.android.apps.messaging"
 }
 
 /** Starting activities from the service is allowed because Vega holds the overlay permission. */

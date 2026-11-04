@@ -1,15 +1,28 @@
+<!-- App icon: the copper orb with its sound-wave mark on charcoal. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="48dp"
     android:height="48dp"
     android:viewportWidth="48"
     android:viewportHeight="48">
     <path
-        android:fillColor="#FF111827"
+        android:fillColor="#FF141416"
         android:pathData="M24,0a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
+    <path android:pathData="M24,8a16,16 0,1 1,0 32a16,16 0,1 1,0 -32z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="18"
+                android:centerY="15"
+                android:gradientRadius="26">
+                <item android:offset="0" android:color="#FFF7D3A2" />
+                <item android:offset="0.45" android:color="#FFD08A45" />
+                <item android:offset="0.8" android:color="#FF7A4219" />
+                <item android:offset="1" android:color="#FF3A200D" />
+            </gradient>
+        </aapt:attr>
+    </path>
     <path
-        android:fillColor="#FF22D3EE"
-        android:pathData="M24,10a14,14 0,1 1,0 28a14,14 0,1 1,0 -28z" />
-    <path
-        android:fillColor="#FF111827"
-        android:pathData="M24,17a7,7 0,1 1,0 14a7,7 0,1 1,0 -14z" />
+        android:fillColor="#EBFFF3E2"
+        android:pathData="M16.6,22.2h1.6v3.6h-1.6z M19.8,19.6h1.6v8.8h-1.6z M23.2,17.6h1.6v12.8h-1.6z M26.6,19.6h1.6v8.8h-1.6z M29.8,22.2h1.6v3.6h-1.6z" />
 </vector>

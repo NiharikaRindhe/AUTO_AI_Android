@@ -29,6 +29,11 @@ class VegaSettings(context: Context) {
         get() = prefs.getString("voice", "female") ?: "female"
         set(value) = prefs.edit().putString("voice", value).apply()
 
+    /** Listen for "Hello Vega" while the service runs. */
+    var wakeWord: Boolean
+        get() = prefs.getBoolean("wake_word", true)
+        set(value) = prefs.edit().putBoolean("wake_word", value).apply()
+
     var privacy: PrivacyMode
         get() = PrivacyMode.entries.firstOrNull { it.key == prefs.getString("privacy", null) } ?: PrivacyMode.ASK
         set(value) = prefs.edit().putString("privacy", value.key).apply()

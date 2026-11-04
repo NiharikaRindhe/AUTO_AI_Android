@@ -1,0 +1,72 @@
+"""Offline tests (no model needed):  python -m pytest server/tests   or   python server/tests/test_server.py"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from vega_server.manual import read_manual, split_into_chunks  # noqa: E402
+from vega_server.prompt import to_vega_dsl  # noqa: E402
+
+SAMPLE = Path(__file__).resolve().parents[1] / "sample_manual" / "sample_manual.md"
+
+
+def test_copied_example_tags_are_dropped():
+    # Real 0.8b output for "how do I open the sunroof": it copied the prompt's examples.
+    dsl, dropped = to_vega_dsl("<t>win.set pos=all pct=100</t><t>light.ambient color=blue</t><say>hvac.fan level=3</say>",
+                               "how do I open the sunroof")
+    assert "<t>" not in dsl and set(dropped) == {"win.set", "light.ambient", "hvac.fan"}
+
+
+def test_calls_and_messages_never_come_from_the_model():
+    for raw in ("<t>call.place to=rohan</t><say>Calling.</say>", "<t>msg.send</t><say>Sent.</say>", "<t>msg.draft to=rohan</t>"):
+        dsl, _ = to_vega_dsl(raw, "call rohan and message him")
+        assert "<t>" not in dsl
+
+
+def test_requested_command_is_kept_and_not_spoken():
+    assert to_vega_dsl("<say>hvac.temp delta=-2</say>", "it's stuffy in here")[0] == "<t>hvac.temp delta=-2</t>"
+    dsl, _ = to_vega_dsl("<say>Opening it.</say><t>win.set pos=driver pct=50</t>", "open my window halfway")
+    assert dsl == "<t>win.set pos=driver pct=50</t><say>Opening it.</say>"
+
+
+def test_only_one_command_per_reply():
+    dsl, _ = to_vega_dsl("<t>hvac.power on=true</t><t>hvac.temp val=20</t><say>Done.</say>", "it's hot, turn on the ac")
+    assert dsl.count("<t>") == 1
+
+
+def test_markdown_and_citations_are_not_read_aloud():
+    assert to_vega_dsl("Press the red **triangle** button [1].", "hazard lights")[0] == "<say>Press the red triangle button.</say>"
+
+
+def test_garbled_say_tag_keeps_the_answer():
+    # Real qwen3.5:4b output.
+    dsl, _ = to_vega_dsl('<pune is known as the Oxford of the East.</say>', "tell me a fun fact about Pune")
+    assert dsl == "<say>Pune is known as the Oxford of the East.</say>"
+
+
+def test_empty_output_gets_a_fallback():
+    assert "say it again" in to_vega_dsl("", "hmm")[0]
+
+
+def test_follow_up_searches_with_the_previous_question():
+    from vega_server.app import ChatRequest, Turn, search_text
+
+    first = ChatRequest(text="what tyre pressure should I keep")
+    assert search_text(first) == "what tyre pressure should I keep"
+    follow = ChatRequest(text="and with a full load", history=[Turn(role="user", content="what tyre pressure should I keep"),
+                                                               Turn(role="assistant", content="33 psi front.")])
+    assert search_text(follow) == "what tyre pressure should I keep and with a full load"
+
+
+def test_sample_manual_splits_by_section():
+    chunks = split_into_chunks(read_manual(SAMPLE))
+    sections = {c.section for c in chunks}
+    assert {"Hazard Warning Lights", "Tyre Pressure", "Child Safety Lock"} <= sections
+    assert all(c.text.startswith(c.section) for c in chunks)
+
+
+if __name__ == "__main__":
+    tests = [f for name, f in sorted(globals().items()) if name.startswith("test_")]
+    for t in tests:
+        t()
+    print(f"{len(tests)} passed")

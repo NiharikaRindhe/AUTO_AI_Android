@@ -29,6 +29,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -89,6 +90,8 @@ class OrbOverlay(private val context: Context, private val assistant: Assistant)
         val s = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate).also { scope = it }
         s.launch { assistant.state.collect { orb.state = it } }
         s.launch { assistant.level.collect { orb.level = it } }
+        // Vega's own screen has the big orb and the conversation, so the floating one steps aside there.
+        s.launch { appOnScreen.collect { row.visibility = if (it) View.GONE else View.VISIBLE } }
         s.launch {
             var hideJob: Job? = null
             combine(assistant.caption, assistant.state) { c, st -> c to st }.collect { (c, st) ->
@@ -117,5 +120,10 @@ class OrbOverlay(private val context: Context, private val assistant: Assistant)
         scope = null
         root?.let { windowManager.removeView(it) }
         root = null
+    }
+
+    companion object {
+        /** Set by MainActivity while its screen is in front. */
+        val appOnScreen = MutableStateFlow(false)
     }
 }

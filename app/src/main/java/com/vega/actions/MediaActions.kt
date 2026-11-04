@@ -32,12 +32,14 @@ class MediaActions(private val context: Context, private val settings: VegaSetti
         ctx.mediaApp = app
 
         if (app == "spotify") {
-            // Spotify plays the top match directly, so there is nothing to choose.
+            // Spotify plays the top match directly, so there is nothing to choose. CLEAR_TOP: if Spotify is
+            // already open, Android would only bring it forward and drop this search.
             context.launch(
                 Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH)
                     .setPackage(Packages.SPOTIFY)
                     .putExtra(SearchManager.QUERY, query)
-                    .putExtra(MediaStore.EXTRA_MEDIA_FOCUS, "vnd.android.cursor.item/*"),
+                    .putExtra(MediaStore.EXTRA_MEDIA_FOCUS, "vnd.android.cursor.item/*")
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP),
             )
             return ActionResult(true, Replies.playingOn(query, "Spotify"))
         }

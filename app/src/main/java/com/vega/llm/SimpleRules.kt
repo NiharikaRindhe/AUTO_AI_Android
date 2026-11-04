@@ -15,40 +15,69 @@ object SimpleRules {
         val cleaned = TextNorm.clean(text)
         val key = TextNorm.key(text)
         if (key.isEmpty()) return null
+        // Same request without "hey / can you / please / for me": "can you pause the music please" → "pause the music".
+        val stripped = TextNorm.strip(text)
+        val looseKey = TextNorm.key(stripped)
 
         when (ctx.choosing) {
             ChoiceKind.CONTACT -> {
                 val options = ctx.pendingContact?.options.orEmpty()
-                val index = pickIndex(key)
-                    ?: options.indexOfFirst { NameMatcher.closeness(key, it.name) >= 0.85 }.takeIf { it >= 0 }?.plus(1)
+                val index = pickIndex(key) ?: pickIndex(looseKey)
+                    ?: options.indexOfFirst { NameMatcher.closeness(looseKey, it.name) >= 0.85 }.takeIf { it >= 0 }?.plus(1)
                 if (index != null) return listOf(tool("contact.select", "index" to "$index"))
             }
-            ChoiceKind.MEDIA -> pickIndex(key)?.let { return listOf(tool("media.select", "index" to "$it")) }
-            ChoiceKind.NAV -> pickIndex(key)?.let { return listOf(tool("nav.select", "index" to "$it")) }
+            ChoiceKind.MEDIA -> (pickIndex(key) ?: pickIndex(looseKey))?.let { return listOf(tool("media.select", "index" to "$it")) }
+            ChoiceKind.NAV -> (pickIndex(key) ?: pickIndex(looseKey))?.let { return listOf(tool("nav.select", "index" to "$it")) }
             null -> Unit
         }
 
-        ctx.draft?.let { draft -> draftRule(cleaned, key, draft)?.let { return it } }
+        ctx.draft?.let { draft ->
+            // Vega asked "WhatsApp, SMS, Telegram or Instagram?"
+            val askedApp = draft.channel.isEmpty()
+            if (askedApp) {
+                channelAnswer(looseKey)?.let { return listOf(tool("msg.channel", "app" to it)) }
+                if (key in CANCEL || looseKey in CANCEL) return listOf(tool("msg.cancel"))
+            }
+            // Anything else while the app is unknown and nothing is dictated yet is an unrelated command.
+            if (!(askedApp && draft.body.isBlank())) {
+                (draftRule(cleaned, key, draft, exact = true) ?: draftRule(stripped, looseKey, draft, exact = false))?.let { return it }
+                // Vega asked "What should the message say?" — the whole answer is the body.
+                if (draft.body.isBlank()) return listOf(tool("msg.edit", "op" to "replace", "text" to cleaned))
+            }
+        }
 
-        return FIXED[key]
+        return FIXED[key] ?: FIXED[looseKey]
     }
 
-    private fun draftRule(cleaned: String, key: String, draft: MessageDraft): List<VegaLine>? {
+    private fun draftRule(cleaned: String, key: String, draft: MessageDraft, exact: Boolean): List<VegaLine>? {
         if (key in SEND) return listOf(tool("msg.send"))
         if (key in CANCEL) return listOf(tool("msg.cancel"))
         if (key in READ_BACK) return listOf(tool("msg.read", "target" to "draft"))
         if (key in EDIT_ONLY) return listOf(VegaLine.Ask("What should I add or change?"))
+        // An empty draft takes the whole answer as its body, so only the exact wording may read it as an edit.
+        if (!exact && draft.body.isBlank()) return null
         APPEND.matchEntire(cleaned)?.let { return listOf(tool("msg.edit", "op" to "append", "text" to it.groupValues[1])) }
         REPLACE.matchEntire(cleaned)?.let { return listOf(tool("msg.edit", "op" to "replace", "text" to it.groupValues[1])) }
-        // Vega asked "What should the message say?" — the whole answer is the body.
-        if (draft.body.isBlank()) return listOf(tool("msg.edit", "op" to "replace", "text" to cleaned))
         return null
+    }
+
+    private fun channelAnswer(key: String): String? = CHANNEL.matchEntire(key)?.groupValues?.get(1)?.let {
+        when {
+            it.startsWith("whats") -> "whatsapp"
+            it == "telegram" -> "telegram"
+            it.startsWith("insta") -> "instagram"
+            else -> "sms"
+        }
     }
 
     private fun pickIndex(key: String): Int? = PICK.matchEntire(key)?.groupValues?.get(1)?.let { ORDINALS[it] }
 
     private fun tool(name: String, vararg args: Pair<String, String>) = VegaLine.Tool(name, mapOf(*args))
 
+    private val CHANNEL = Regex(
+        """(?:(?:send it |send |do it |use )?(?:on |via |by |through |using |in |over |as )?(?:a |an )?)?""" +
+            """(whatsapp|whats app|sms|text message|text|normal message|telegram|instagram|insta)(?: message| please| one| app)?""",
+    )
     private val PICK = Regex("""(?:number |option |the )?(one|two|three|four|five|first|second|third|fourth|fifth|[1-5])(?: one| option)?""")
     private val ORDINALS = mapOf(
         "one" to 1, "first" to 1, "1" to 1,

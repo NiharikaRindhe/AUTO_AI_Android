@@ -10,15 +10,49 @@ class PatternLlm : LlmEngine {
     override suspend fun generate(ctxLine: String, userText: String): String {
         val driver = DRIVER.find(ctxLine)?.groupValues?.get(1) ?: "there"
         val text = TextNorm.clean(userText)
+        // Without "hey / can you / please / for me" first, so catch-all rules like "call (.+)" don't swallow
+        // the filler; then the exact wording ("hey there" is small talk, not "there").
+        val stripped = TextNorm.strip(text)
+        return stripped.takeIf { it.isNotBlank() && it != text }?.let { understand(it, driver) }
+            ?: understand(text, driver)
+            ?: sentences(text, driver)
+            ?: VegaLine.Escalate.toDsl()
+    }
 
+    // "it's so hot in here, can you cool down the car": several sentences in one go. Keep the ones
+    // understood; a later request for the same control replaces an earlier one.
+    private fun sentences(text: String, driver: String): String? {
+        val parts = text.split(SENTENCE).map { it.trim() }.filter { it.isNotEmpty() }
+        if (parts.size < 2) return null
+        val lines = parts
+            .mapNotNull { understand(TextNorm.strip(it), driver) ?: understand(it, driver) }
+            .flatMap { CommandParser.parse(it) }
+        if (lines.isEmpty()) return null
+        return lines
+            .filterIndexed { i, line -> line !is VegaLine.Tool || lines.drop(i + 1).none { it is VegaLine.Tool && it.name == line.name } }
+            .joinToString("") { it.toDsl() }
+    }
+
+    private fun understand(text: String, driver: String): String? {
+        // "open youtube and play X" is one search, not "open youtube" + "play X".
+        MEDIA_IN_APP.matchEntire(text)?.let { m ->
+            return t("media.search", "app" to mediaApp(m.groupValues[1]), "query" to m.groupValues[2])
+        }
+        // "open whatsapp and message rohan I'll be late" is one WhatsApp message, not "open whatsapp" + an SMS.
+        MSG_IN_APP.matchEntire(text)?.let { m ->
+            return t("msg.draft", "to" to m.groupValues[2], "body" to m.groupValues[3], "app" to msgApp(m.groupValues[1]))
+        }
         // "open my window halfway and switch off the AC" → one command per clause,
         // but only when every clause is understood ("play tom and jerry" stays whole).
         val clauses = text.split(AND)
         if (clauses.size > 1) {
-            val each = clauses.map { translate(it.trim(), driver) }
+            val each = clauses.map { clause ->
+                val c = clause.trim()
+                translate(TextNorm.strip(c), driver) ?: translate(c, driver)
+            }
             if (each.all { it != null }) return each.joinToString("")
         }
-        return translate(text, driver) ?: VegaLine.Escalate.toDsl()
+        return translate(text, driver)
     }
 
     private fun translate(text: String, driver: String): String? {
@@ -35,12 +69,23 @@ class PatternLlm : LlmEngine {
 
     private companion object {
         val DRIVER = Regex("""drv=(\S+)""")
+        val SENTENCE = Regex("""\s*[,;.!?]\s*|\s+also\s+""", RegexOption.IGNORE_CASE)
         val AND = Regex("""\s+and\s+(?:then\s+)?""", RegexOption.IGNORE_CASE)
         val PERCENT = Regex("""(\d{1,3})\s*(?:%|percent|per cent)?""")
 
         const val POS = """(driver|passenger|rear left|rear right|back left|back right|front|rear|back|all)"""
         const val AC = """(?:the\s+)?(?:ac|a\.c\.?|air\s*con(?:ditioner|ditioning)?|climate)"""
-        const val GO = """(?:take me|navigate|drive|go|head|directions|route|get me|let'?s go|start navigation)"""
+        const val GO = """(?:take me|navigate|drive|go|head|directions|route|get me|let'?s go|start navigation|how (?:do i|can i|to) (?:get|go)|show me the (?:way|route)|guide me)"""
+        const val MEDIA_APP = """(youtube|you tube|spotify)"""
+        const val PLAY = """(?:play|search(?:\s+for)?|find|put on|listen to|hear|stream|watch)(?:\s+me)?"""
+        // "the song …", "a video of …" in front of the title.
+        const val SONG = """(?:(?:the\s+|a\s+)?(?:song|songs|video|videos|track|music)\s+(?:called\s+|of\s+|named\s+)?)?"""
+        const val HINDI_PLAY = """(?:chalao|chala do|bajao|baja do|lagao|laga do|play karo|play kar do|sunao)"""
+        const val MSG_APP = """(whatsapp|whats app|telegram|instagram|insta|sms|text messages?|messages)"""
+        const val MSG_VERB = """(?:send\s+(?:an?\s+)?(?:message|msg|text)\s+to|message|msg|text|send|tell|write to|ping)"""
+        const val SAYING = """(?:\s+(?:that|saying|say))?[,:]?"""
+        val MSG_IN_APP = Regex("""(?:open|launch|start|go to|on|in|use|using)\s+$MSG_APP\s+(?:and\s+)?(?:then\s+)?$MSG_VERB\s+(?!me\b)(\w+)$SAYING(?:\s+(.+))?""", RegexOption.IGNORE_CASE)
+        val MEDIA_IN_APP = Regex("""(?:open|launch|start|go to|on|in)\s+$MEDIA_APP\s+(?:and\s+)?(?:then\s+)?$PLAY\s+$SONG(.+)""", RegexOption.IGNORE_CASE)
 
         fun t(name: String, vararg args: Pair<String, Any?>): String =
             VegaLine.Tool(name, args.mapNotNull { (k, v) -> v?.toString()?.takeIf { it.isNotBlank() }?.let { k to it } }.toMap()).toDsl()
@@ -67,7 +112,16 @@ class PatternLlm : LlmEngine {
         }
 
         fun mediaApp(name: String) = if (name.lowercase().startsWith("spot")) "spotify" else "youtube"
-        fun msgApp(word: String) = if (word.equals("whatsapp", ignoreCase = true)) "whatsapp" else "sms"
+        // Only an app the driver named. Plain "message / text / tell rohan …" leaves it open, and Vega asks.
+        fun msgApp(word: String): String? = word.lowercase().let {
+            when {
+                it.startsWith("whats") -> "whatsapp"
+                it == "telegram" -> "telegram"
+                it.startsWith("insta") -> "instagram"
+                it == "sms" || it == "messages" || it.startsWith("text message") -> "sms"
+                else -> null
+            }
+        }
 
         // Order matters: specific patterns first, "open <anything>" near the end.
         val RULES = listOf(
@@ -81,11 +135,14 @@ class PatternLlm : LlmEngine {
             // Car (simulated until the CAN-box SDK)
             Rule("""(?:open|lower|roll down|put down)\s+(?:the\s+|my\s+)?(?:$POS\s+)?(?:side\s+)?(windows?)(?:\s+(.+))?""") { g, _ -> window(g[1], g[2], g[3], opening = true) },
             Rule("""(?:close|raise|roll up|put up)\s+(?:the\s+|my\s+)?(?:$POS\s+)?(?:side\s+)?(windows?)(?:\s+(.+))?""") { g, _ -> window(g[1], g[2], g[3], opening = false) },
-            Rule("""(?:turn|switch)\s+(on|off)\s+$AC""") { g, _ -> t("hvac.power", "on" to g[1].equals("on", true)) },
-            Rule("""(?:turn|switch)\s+$AC\s+(on|off)""") { g, _ -> t("hvac.power", "on" to g[1].equals("on", true)) },
+            Rule("""(?:turn|switch|put|start)\s+(on|off)\s+$AC""") { g, _ -> t("hvac.power", "on" to g[1].equals("on", true)) },
+            Rule("""(?:turn|switch|put)\s+$AC\s+(on|off)""") { g, _ -> t("hvac.power", "on" to g[1].equals("on", true)) },
+            Rule("""$AC\s+(on|off)\s+(?:karo|kar do)""") { g, _ -> t("hvac.power", "on" to g[1].equals("on", true)) },
+            Rule("""(?:make\s+it|make\s+the\s+car|cool\s+(?:it|the\s+car))\s+(?:a\s+bit\s+|a\s+little\s+|little\s+)?(?:cooler|colder|down)|cool\s+down(?:\s+the\s+car)?""") { _, _ -> t("hvac.temp", "delta" to -2) },
+            Rule("""(?:make\s+it|make\s+the\s+car|warm\s+(?:it|the\s+car))\s+(?:a\s+bit\s+|a\s+little\s+|little\s+)?(?:warmer|hotter|up)|warm\s+up(?:\s+the\s+car)?""") { _, _ -> t("hvac.temp", "delta" to 2) },
             Rule("""(?:set\s+)?(?:the\s+)?(?:ac|temperature|temp)(?:\s+temperature)?\s+(?:to\s+)?(\d{2})(?:\s*(?:degrees?|°)(?:\s*c(?:elsius)?)?)?""") { g, _ -> t("hvac.temp", "val" to g[1]) },
-            Rule("""(?:it'?s|it is|i'?m|i am|feeling)\s+(?:very\s+|too\s+|so\s+|really\s+|a bit\s+)?hot(?:\s+in here)?""") { _, _ -> t("hvac.temp", "val" to 22) },
-            Rule("""(?:it'?s|it is|i'?m|i am|feeling)\s+(?:very\s+|too\s+|so\s+|really\s+|a bit\s+)?cold(?:\s+in here)?""") { _, _ -> t("hvac.temp", "val" to 26) },
+            Rule("""(?:it'?s(?:\s+getting)?|it is(?:\s+getting)?|i'?m(?:\s+feeling)?|i am(?:\s+feeling)?|i feel|feeling|getting)\s+(?:very\s+|too\s+|so\s+|really\s+|a bit\s+|quite\s+|bahut\s+)?(?:hot|warm|stuffy|garam)(?:\s+in here)?(?:\s+(?:here|inside|in the car))?|(?:bahut\s+)?garmi\s+(?:hai|ho rahi hai|lag rahi hai)""") { _, _ -> t("hvac.temp", "val" to 22) },
+            Rule("""(?:it'?s(?:\s+getting)?|it is(?:\s+getting)?|i'?m(?:\s+feeling)?|i am(?:\s+feeling)?|i feel|feeling|getting)\s+(?:very\s+|too\s+|so\s+|really\s+|a bit\s+|quite\s+|bahut\s+)?(?:cold|chilly|freezing|thanda)(?:\s+in here)?(?:\s+(?:here|inside|in the car))?|(?:bahut\s+)?thand\s+(?:hai|ho rahi hai|lag rahi hai)""") { _, _ -> t("hvac.temp", "val" to 26) },
             Rule("""(?:increase|raise|turn up)\s+(?:the\s+)?fan(?:\s+speed)?|fan\s+up""") { _, _ -> t("hvac.fan", "dir" to "up") },
             Rule("""(?:decrease|lower|reduce|turn down)\s+(?:the\s+)?fan(?:\s+speed)?|fan\s+down""") { _, _ -> t("hvac.fan", "dir" to "down") },
             Rule("""(?:set\s+)?(?:the\s+)?fan(?:\s+speed)?\s+(?:to\s+)?([0-5])""") { g, _ -> t("hvac.fan", "level" to g[1]) },
@@ -99,8 +156,13 @@ class PatternLlm : LlmEngine {
             Rule("""(?:decrease|lower|reduce|turn down|dim)\s+(?:the\s+)?(?:brightness|screen)|brightness\s+down""") { _, _ -> t("set.brightness", "dir" to "down") },
 
             // Media
-            Rule("""(?:play|search(?:\s+for)?|find|put on|show(?:\s+me)?)\s+(.+?)\s+(?:on|in|from|using)\s+(youtube|you tube|spotify)""") { g, _ -> t("media.search", "app" to mediaApp(g[2]), "query" to g[1]) },
-            Rule("""play\s+(?:some\s+)?(.+)""") { g, _ -> t("media.search", "app" to "auto", "query" to g[1]) },
+            Rule("""(?:$PLAY|show(?:\s+me)?)\s+$SONG(.+?)\s+(?:on|in|from|using|via)\s+$MEDIA_APP""") { g, _ -> t("media.search", "app" to mediaApp(g[2]), "query" to g[1]) },
+            Rule("""$PLAY\s+(?:on|in)\s+$MEDIA_APP\s+$SONG(.+)""") { g, _ -> t("media.search", "app" to mediaApp(g[1]), "query" to g[2]) },
+            Rule("""(?:search|look up|find)\s+$MEDIA_APP\s+for\s+(.+)""") { g, _ -> t("media.search", "app" to mediaApp(g[1]), "query" to g[2]) },
+            Rule("""$MEDIA_APP\s+(?:pe|par|par se|mein)\s+(.+?)\s+$HINDI_PLAY""") { g, _ -> t("media.search", "app" to mediaApp(g[1]), "query" to g[2]) },
+            Rule("""(.+?)\s+$MEDIA_APP\s+(?:pe|par|mein)\s+$HINDI_PLAY""") { g, _ -> t("media.search", "app" to mediaApp(g[2]), "query" to g[1]) },
+            Rule("""(?:play|put on|listen to|hear|stream)(?:\s+me)?\s+(?:some\s+)?$SONG(.+)""") { g, _ -> t("media.search", "app" to "auto", "query" to g[1]) },
+            Rule("""(.+?)\s+$HINDI_PLAY""") { g, _ -> t("media.search", "app" to "auto", "query" to g[1]) },
 
             // Navigation
             Rule("""$GO\s+(?:back\s+)?(?:to\s+)?(?:my\s+|the\s+)?(home|office|work)""") { g, _ -> t("nav.saved", "name" to g[1].lowercase().let { if (it == "work") "office" else it }) },
@@ -112,13 +174,20 @@ class PatternLlm : LlmEngine {
 
             // Calls
             Rule("""(?:call|dial|phone)\s+([+\d][\d\s-]{5,})""") { g, _ -> t("call.dial", "number" to g[1].filter { it.isDigit() || it == '+' }) },
-            Rule("""(?:call|phone|ring)\s+(?:up\s+)?(.+?)(?:\s+(?:now|please))?""") { g, _ -> t("call.place", "to" to g[1]) },
+            Rule("""(?:make|place|start)\s+an?\s+(?:phone\s+|voice\s+)?call\s+to\s+(.+)""") { g, _ -> t("call.place", "to" to g[1]) },
+            Rule("""give\s+(.+?)\s+an?\s+(?:call|ring)""") { g, _ -> t("call.place", "to" to g[1]) },
+            Rule("""(.+?)\s+ko\s+(?:call|phone)\s+(?:karo|kar do|lagao|laga do)""") { g, _ -> t("call.place", "to" to g[1]) },
+            Rule("""(?:call|phone|ring|dial)\s+(?:up\s+|to\s+)?(.+?)(?:\s+(?:now|please))?""") { g, _ -> t("call.place", "to" to g[1]) },
 
             // Messages
-            Rule("""(?:send\s+)?(?:an?\s+)?(sms|text|message|msg|whatsapp)(?:\s+message)?\s+(?:to\s+)?(\w+)(?:\s+(?:that|saying|say))?\s+(.+)""") { g, _ -> t("msg.draft", "to" to g[2], "body" to g[3], "app" to msgApp(g[1])) },
-            Rule("""send\s+(\w+)\s+an?\s+(sms|text|message|whatsapp)(?:\s+message)?(?:\s+(?:that|saying))?\s+(.+)""") { g, _ -> t("msg.draft", "to" to g[1], "body" to g[3], "app" to msgApp(g[2])) },
-            Rule("""tell\s+(?!me\b)(\w+)\s+(?:that\s+)?(.+)""") { g, _ -> t("msg.draft", "to" to g[1], "body" to g[2], "app" to "sms") },
-            Rule("""(?:send\s+)?(?:an?\s+)?(sms|text|message|whatsapp)(?:\s+message)?\s+(?:to\s+)?(\w+)""") { g, _ -> t("msg.draft", "to" to g[2], "app" to msgApp(g[1])) },
+            // "message rohan on whatsapp I'll be late": the app goes to the channel, not into the message.
+            Rule("""(?:send\s+)?(?:an?\s+)?(?:message|msg|text|sms)\s+(?:to\s+)?(\w+(?:\s+\w+){0,2}?)\s+(?:on|via|in|using|through|over)\s+$MSG_APP$SAYING\s+(.+)""") { g, _ -> t("msg.draft", "to" to g[1], "body" to g[3], "app" to msgApp(g[2])) },
+            Rule("""send\s+(\w+(?:\s+\w+){0,2}?)\s+an?\s+(?:message|msg|text)\s+(?:on|via|in|using|through|over)\s+$MSG_APP$SAYING\s+(.+)""") { g, _ -> t("msg.draft", "to" to g[1], "body" to g[3], "app" to msgApp(g[2])) },
+            Rule("""(?:send\s+)?(?:an?\s+)?(?:message|msg|text)\s+(?:to\s+)?(\w+(?:\s+\w+){0,2}?)\s+(?:on|via|in|using|through|over)\s+$MSG_APP""") { g, _ -> t("msg.draft", "to" to g[1], "app" to msgApp(g[2])) },
+            Rule("""(?:send\s+)?(?:an?\s+)?(sms|text|message|msg|whatsapp|telegram|instagram|insta)(?:\s+message)?\s+(?:to\s+)?(\w+),?(?:\s+(?:that|saying|say))?[,:]?\s+(.+)""") { g, _ -> t("msg.draft", "to" to g[2], "body" to g[3], "app" to msgApp(g[1])) },
+            Rule("""send\s+(\w+)\s+an?\s+(sms|text|message|whatsapp|telegram|instagram|insta)(?:\s+message)?(?:\s+(?:that|saying))?\s+(.+)""") { g, _ -> t("msg.draft", "to" to g[1], "body" to g[3], "app" to msgApp(g[2])) },
+            Rule("""tell\s+(?!me\b)(\w+),?\s+(?:that\s+)?(.+)""") { g, _ -> t("msg.draft", "to" to g[1], "body" to g[2]) },
+            Rule("""(?:send\s+)?(?:an?\s+)?(sms|text|message|whatsapp|telegram|instagram|insta)(?:\s+message)?\s+(?:to\s+)?(\w+)""") { g, _ -> t("msg.draft", "to" to g[2], "app" to msgApp(g[1])) },
             Rule("""read\s+(?:out\s+)?(?:my\s+)?(?:last\s+|new\s+|latest\s+)?(?:messages?|texts?|sms)""") { _, _ -> t("msg.read") },
 
             // Apps
