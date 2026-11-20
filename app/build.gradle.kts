@@ -18,7 +18,9 @@ android {
 
     defaultConfig {
         applicationId = "com.vega"
-        minSdk = 34 // the head unit runs Android 14 only
+        // The head unit runs Android 14; 31 lets the app also run on an Android 12 test phone.
+        // Newer APIs (AGSL orb shader, speech pack download, notification permission) are guarded.
+        minSdk = 31
         targetSdk = 34
         versionCode = 1
         versionName = "0.1.0"
@@ -72,4 +74,6 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)
+    // Real JSON parsing for tests of the bundled manual; not shipped in the APK.
+    testImplementation("org.json:json:20240303")
 }

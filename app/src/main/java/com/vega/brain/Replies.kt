@@ -4,6 +4,7 @@ package com.vega.brain
 object Replies {
     const val DIDNT_CATCH = "Sorry, I didn't catch that."
     const val CANT_YET = "Sorry, I can't do that yet."
+    const val NO_INTERNET = "That needs the internet, and I'm offline right now. I can still control the car, play music, navigate, call and message."
     const val ONLINE_UNAVAILABLE = "I can't reach my online brain right now, but I can still control the car, play music, navigate, call and message."
     const val MISSING_PERMISSION = "I need a permission for that. Please allow it in the Vega app."
     const val APP_MISSING = "That app isn't installed."
@@ -56,6 +57,8 @@ object Replies {
     fun navigatingTo(dest: String) = "Starting navigation to $dest."
     fun placeNotSaved(name: String) = "Your $name address isn't saved yet. Add it in the Vega app."
     fun nearby(what: String) = "Showing $what near you. Which one?"
+    fun traffic(place: String?) =
+        if (place == null) "Here's the traffic around you on Maps. Red means slow." else "Here's the traffic near $place on Maps. Red means slow."
 
     // Calls and contacts
     fun calling(name: String) = "Calling $name."
@@ -92,6 +95,13 @@ object Replies {
     fun acTemp(temp: Int, turnedOn: Boolean) = if (turnedOn) "AC on at $temp degrees." else "Setting the AC to $temp degrees."
     fun fan(level: Int) = "Fan speed $level."
     fun ambient(color: String) = "Ambient light set to $color."
+    fun notSupported(feature: com.vega.vehicle.Feature) = when (feature) {
+        com.vega.vehicle.Feature.WINDOWS -> "I can't control the windows in this car."
+        com.vega.vehicle.Feature.CLIMATE -> "I can't control the climate in this car."
+        com.vega.vehicle.Feature.AMBIENT -> "This car doesn't have ambient lights I can change."
+        else -> "This car doesn't share that with me."
+    }
+    fun doorsOpen(doors: Set<String>) = "Open: " + spokenList(doors.map { if (it == "boot") "the boot" else "the ${it.replace('_', ' ')} door" }) + "."
 
     private fun windowLabel(pos: String) = when (pos) {
         "all" -> "all the windows"

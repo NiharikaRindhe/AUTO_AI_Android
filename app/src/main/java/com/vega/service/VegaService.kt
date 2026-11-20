@@ -50,6 +50,12 @@ class VegaService : Service() {
             ACTION_GREET -> assistant.greet()
             ACTION_GOODBYE -> assistant.goodbye()
             ACTION_STOP -> stopSelf()
+            ACTION_SIMULATE -> assistant.simulate(
+                fuelPct = intent.getIntExtra("fuel", -1).takeIf { it >= 0 },
+                speedKmh = intent.getIntExtra("speed", -1).takeIf { it >= 0 },
+                door = intent.getStringExtra("door"),
+                doorOpen = intent.getBooleanExtra("open", true),
+            )
         }
         return START_STICKY
     }
@@ -95,6 +101,8 @@ class VegaService : Service() {
         const val ACTION_GREET = "com.vega.action.GREET"
         const val ACTION_GOODBYE = "com.vega.action.GOODBYE"
         const val ACTION_STOP = "com.vega.action.STOP"
+        /** Simulated car only: --ei fuel 12 --ei speed 60 --es door driver --ez open true */
+        const val ACTION_SIMULATE = "com.vega.action.SIMULATE"
         const val EXTRA_TEXT = "text"
 
         private const val CHANNEL_ID = "vega"

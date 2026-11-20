@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.widget.Toast
@@ -34,7 +35,7 @@ class MainActivity : ComponentActivity() {
             val tick = refresh
             val missing = remember(tick) { missingPermissions() }
             val canOverlay = remember(tick) { Settings.canDrawOverlays(this) }
-            VegaAppTheme {
+            VegaAppTheme(assistant.settings) {
                 SetupScreen(
                     assistant = assistant,
                     missingPermissions = missing,
@@ -44,7 +45,10 @@ class MainActivity : ComponentActivity() {
                         startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
                     },
                     onStartService = ::startVega,
-                    onStopService = { stopService(Intent(this, VegaService::class.java)) },
+                    onStopService = {
+                        stoppedByDriver = true
+                        stopService(Intent(this, VegaService::class.java))
+                    },
                 )
             }
         }
@@ -54,6 +58,15 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         refresh++ // overlay permission is granted on a separate settings screen
         OrbOverlay.appOnScreen.value = true
+        startIfNeeded()
+    }
+
+    // Android refuses a microphone service started in the background, which includes the start at boot.
+    // The wake word runs inside that service, so start it now that the app is on screen.
+    private fun startIfNeeded() {
+        if (stoppedByDriver || VegaService.running.value) return
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return
+        startForegroundService(Intent(this, VegaService::class.java))
     }
 
     override fun onPause() {
@@ -67,6 +80,7 @@ class MainActivity : ComponentActivity() {
             permissionRequest.launch(RUNTIME_PERMISSIONS.toTypedArray())
             return
         }
+        stoppedByDriver = false
         startForegroundService(Intent(this, VegaService::class.java).setAction(VegaService.ACTION_GREET))
     }
 
@@ -74,9 +88,12 @@ class MainActivity : ComponentActivity() {
         RUNTIME_PERMISSIONS.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
 
     private companion object {
-        val RUNTIME_PERMISSIONS = listOf(
+        var stoppedByDriver = false // the Power button; lasts until the app process ends
+
+        val RUNTIME_PERMISSIONS = listOfNotNull(
             Manifest.permission.RECORD_AUDIO,
-            Manifest.permission.POST_NOTIFICATIONS,
+            // Android 12 has no notification permission; asking for it there would never be granted.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Manifest.permission.POST_NOTIFICATIONS else null,
             Manifest.permission.READ_CONTACTS,
             Manifest.permission.CALL_PHONE,
             Manifest.permission.ANSWER_PHONE_CALLS,

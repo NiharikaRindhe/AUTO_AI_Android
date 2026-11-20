@@ -16,7 +16,15 @@ class PatternLlm : LlmEngine {
         return stripped.takeIf { it.isNotBlank() && it != text }?.let { understand(it, driver) }
             ?: understand(text, driver)
             ?: sentences(text, driver)
+            ?: anotherTitle(ctxLine, stripped.ifBlank { text })
             ?: VegaLine.Escalate.toDsl()
+    }
+
+    // Right after "Here's X on YouTube. Which one?", a short reply nothing else understood is another title
+    // ("Lamha Lamha"). Chat like "aap kaise ho" is understood first, so it never gets here.
+    private fun anotherTitle(ctxLine: String, text: String): String? {
+        if (" pick=media" !in ctxLine || text.split(' ').size > 6) return null
+        return t("media.search", "app" to "auto", "query" to text)
     }
 
     // "it's so hot in here, can you cool down the car": several sentences in one go. Keep the ones
@@ -33,7 +41,26 @@ class PatternLlm : LlmEngine {
             .joinToString("") { it.toDsl() }
     }
 
-    private fun understand(text: String, driver: String): String? {
+    private fun understand(spoken: String, driver: String): String? {
+        // Hindi order: "whatsapp open kariye aur …" → "open whatsapp aur …".
+        val text = HINDI_OPEN.matchEntire(spoken)?.let { "open ${it.groupValues[1]}${it.groupValues[2]}" } ?: spoken
+        // "open youtube aur hum saath saath hain gaana chalaiye": the title before the Hindi verb.
+        HINDI_MEDIA_IN_APP.matchEntire(text)?.let { m ->
+            return t("media.search", "app" to mediaApp(m.groupValues[1]), "query" to m.groupValues[2])
+        }
+        // "open whatsapp aur Rohan ko message karo hello": the rest is a command for that app.
+        IN_APP.matchEntire(text)?.let { m ->
+            val rest = translate(TextNorm.strip(m.groupValues[2]), driver) ?: translate(m.groupValues[2], driver)
+            val tool = rest?.let { CommandParser.parse(it).singleOrNull() as? VegaLine.Tool }
+            val app = when (tool?.name) {
+                "msg.draft" -> msgApp(m.groupValues[1])
+                "media.search" -> mediaApp(m.groupValues[1])
+                else -> null
+            }
+            if (tool != null && app != null && tool.arg("app").let { it == null || it == "auto" }) {
+                return VegaLine.Tool(tool.name, tool.args + ("app" to app)).toDsl()
+            }
+        }
         // "open youtube and play X" is one search, not "open youtube" + "play X".
         MEDIA_IN_APP.matchEntire(text)?.let { m ->
             return t("media.search", "app" to mediaApp(m.groupValues[1]), "query" to m.groupValues[2])
@@ -56,6 +83,7 @@ class PatternLlm : LlmEngine {
     }
 
     private fun translate(text: String, driver: String): String? {
+        HinglishRules.match(text)?.let { return it }
         for (rule in RULES) {
             val m = rule.regex.matchEntire(text) ?: continue
             rule.build(m.groupValues, driver)?.let { return it }
@@ -70,22 +98,34 @@ class PatternLlm : LlmEngine {
     private companion object {
         val DRIVER = Regex("""drv=(\S+)""")
         val SENTENCE = Regex("""\s*[,;.!?]\s*|\s+also\s+""", RegexOption.IGNORE_CASE)
-        val AND = Regex("""\s+and\s+(?:then\s+)?""", RegexOption.IGNORE_CASE)
+        // "aur" / "phir": Hindi "and" / "then" ("open spotify aur play Sahib").
+        val AND = Regex("""\s+(?:and|aur|or\s+phir|phir)\s+(?:then\s+|phir\s+)?""", RegexOption.IGNORE_CASE)
         val PERCENT = Regex("""(\d{1,3})\s*(?:%|percent|per cent)?""")
 
         const val POS = """(driver|passenger|rear left|rear right|back left|back right|front|rear|back|all)"""
         const val AC = """(?:the\s+)?(?:ac|a\.c\.?|air\s*con(?:ditioner|ditioning)?|climate)"""
-        const val GO = """(?:take me|navigate|drive|go|head|directions|route|get me|let'?s go|start navigation|how (?:do i|can i|to) (?:get|go)|show me the (?:way|route)|guide me)"""
-        const val MEDIA_APP = """(youtube|you tube|spotify)"""
+        const val GO = """(?:(?:i\s+am\s+|i'?m\s+|we\s+are\s+)?(?:heading|going|driving)|take me|navigate(?:\s+me)?|drive|go|head|directions|route|get me|let'?s go|start navigation|how (?:do i|can i|to) (?:get|go)|show me the (?:way|route)|guide me)"""
+        // The Hindi recognizer spells YouTube as "Yutub" and similar.
+        const val MEDIA_APP = """(youtube|you tube|yutub|yutube|you tub|yu tube|spotify|spotifi)"""
         const val PLAY = """(?:play|search(?:\s+for)?|find|put on|listen to|hear|stream|watch)(?:\s+me)?"""
         // "the song …", "a video of …" in front of the title.
         const val SONG = """(?:(?:the\s+|a\s+)?(?:song|songs|video|videos|track|music)\s+(?:called\s+|of\s+|named\s+)?)?"""
-        const val HINDI_PLAY = """(?:chalao|chala do|bajao|baja do|lagao|laga do|play karo|play kar do|sunao)"""
+        const val HINDI_PLAY = """(?:chalao|chala do|chalaiye|chala dijiye|bajao|baja do|bajaiye|lagao|laga do|laga dijiye|play karo|play kar do|play kariye|play kijiye|play karein|play kar dijiye|sunao|sunaiye)"""
         const val MSG_APP = """(whatsapp|whats app|telegram|instagram|insta|sms|text messages?|messages)"""
         const val MSG_VERB = """(?:send\s+(?:an?\s+)?(?:message|msg|text)\s+to|message|msg|text|send|tell|write to|ping)"""
         const val SAYING = """(?:\s+(?:that|saying|say))?[,:]?"""
-        val MSG_IN_APP = Regex("""(?:open|launch|start|go to|on|in|use|using)\s+$MSG_APP\s+(?:and\s+)?(?:then\s+)?$MSG_VERB\s+(?!me\b)(\w+)$SAYING(?:\s+(.+))?""", RegexOption.IGNORE_CASE)
-        val MEDIA_IN_APP = Regex("""(?:open|launch|start|go to|on|in)\s+$MEDIA_APP\s+(?:and\s+)?(?:then\s+)?$PLAY\s+$SONG(.+)""", RegexOption.IGNORE_CASE)
+        val MSG_IN_APP = Regex("""(?:open|launch|start|go to|on|in|use|using)\s+$MSG_APP\s+(?:(?:and|aur)\s+)?(?:(?:then|phir)\s+)?$MSG_VERB\s+(?!me\b)(\w+)$SAYING(?:\s+(.+))?""", RegexOption.IGNORE_CASE)
+        // Only for apps: "khidki khol do" is the window, not an app called khidki.
+        const val APP_NAME = """(whatsapp|whats app|telegram|instagram|insta|youtube|you tube|yutub|yutube|spotify|spotifi|maps|google maps|snapchat|uber|ola|rapido|chrome|gmail|camera|settings)"""
+        val HINDI_OPEN = Regex("""$APP_NAME\s+(?:open|khol|kholo|kholiye|khol\s+do|khol\s+dijiye)\s*(?:karo|kar\s+do|kariye|kijiye|karein|kar\s+dijiye)?(\s+(?:and|aur|phir)\s+.+)?""", RegexOption.IGNORE_CASE)
+        val HINDI_MEDIA_IN_APP = Regex("""(?:open|launch|start|go to|on|in)\s+$MEDIA_APP\s+(?:and|aur|phir)\s+(?:phir\s+)?(.+?)(?:\s+(?:gaana|gana|song|video))?\s+$HINDI_PLAY""", RegexOption.IGNORE_CASE)
+        val IN_APP = Regex("""(?:open|launch|start)\s+(whatsapp|whats app|telegram|instagram|insta|youtube|you tube|yutub|spotify)\s+(?:and|aur|phir)\s+(?:then\s+|phir\s+)?(.+)""", RegexOption.IGNORE_CASE)
+        val MEDIA_IN_APP = Regex("""(?:open|launch|start|go to|on|in)\s+$MEDIA_APP\s+(?:(?:and|aur)\s+)?(?:(?:then|phir)\s+)?$PLAY\s+$SONG(.+)""", RegexOption.IGNORE_CASE)
+
+        // "Leela hospital today so can you navigate me to that" → "Leela hospital".
+        private val DEST_TAIL = Regex("""\s+(?:today|tomorrow|now|right now|please|so|and then|because|as soon as|can you|could you|it is|it's)\b.*$""", RegexOption.IGNORE_CASE)
+
+        fun place(raw: String): String? = raw.replace(DEST_TAIL, "").trim().trimEnd('.', ',', '?').takeIf { it.isNotBlank() }
 
         fun t(name: String, vararg args: Pair<String, Any?>): String =
             VegaLine.Tool(name, args.mapNotNull { (k, v) -> v?.toString()?.takeIf { it.isNotBlank() }?.let { k to it } }.toMap()).toDsl()
@@ -133,8 +173,8 @@ class PatternLlm : LlmEngine {
             Rule("""tell\s+me\s+a\s+joke""") { _, _ -> say("Why did the car get a puncture? There was a fork in the road!") },
 
             // Car (simulated until the CAN-box SDK)
-            Rule("""(?:open|lower|roll down|put down)\s+(?:the\s+|my\s+)?(?:$POS\s+)?(?:side\s+)?(windows?)(?:\s+(.+))?""") { g, _ -> window(g[1], g[2], g[3], opening = true) },
-            Rule("""(?:close|raise|roll up|put up)\s+(?:the\s+|my\s+)?(?:$POS\s+)?(?:side\s+)?(windows?)(?:\s+(.+))?""") { g, _ -> window(g[1], g[2], g[3], opening = false) },
+            Rule("""(?:open|lower|roll down|put down)\s+(?:the\s+|my\s+)?(?:$POS\s+)?(?:the\s+)?(?:side\s+)?(windows?)(?:\s+(.+))?""") { g, _ -> window(g[1], g[2], g[3], opening = true) },
+            Rule("""(?:close|raise|roll up|put up)\s+(?:the\s+|my\s+)?(?:$POS\s+)?(?:the\s+)?(?:side\s+)?(windows?)(?:\s+(.+))?""") { g, _ -> window(g[1], g[2], g[3], opening = false) },
             Rule("""(?:turn|switch|put|start)\s+(on|off)\s+$AC""") { g, _ -> t("hvac.power", "on" to g[1].equals("on", true)) },
             Rule("""(?:turn|switch|put)\s+$AC\s+(on|off)""") { g, _ -> t("hvac.power", "on" to g[1].equals("on", true)) },
             Rule("""$AC\s+(on|off)\s+(?:karo|kar do)""") { g, _ -> t("hvac.power", "on" to g[1].equals("on", true)) },
@@ -146,7 +186,7 @@ class PatternLlm : LlmEngine {
             Rule("""(?:increase|raise|turn up)\s+(?:the\s+)?fan(?:\s+speed)?|fan\s+up""") { _, _ -> t("hvac.fan", "dir" to "up") },
             Rule("""(?:decrease|lower|reduce|turn down)\s+(?:the\s+)?fan(?:\s+speed)?|fan\s+down""") { _, _ -> t("hvac.fan", "dir" to "down") },
             Rule("""(?:set\s+)?(?:the\s+)?fan(?:\s+speed)?\s+(?:to\s+)?([0-5])""") { g, _ -> t("hvac.fan", "level" to g[1]) },
-            Rule("""(?:set|change|make)?\s*(?:the\s+)?ambient\s+(?:light(?:s|ing)?\s+)?(?:colou?r\s+)?(?:to\s+)?([a-z]+)""") { g, _ -> t("light.ambient", "color" to g[1].lowercase()) },
+            Rule("""(?:set|change|make|turn)?\s*(?:the\s+)?(?:ambient|mood|cabin|interior)\s+(?:light(?:s|ing)?\s+)?(?:colou?r\s+)?(?:to\s+)?([a-z]+)""") { g, _ -> t("light.ambient", "color" to g[1].lowercase()) },
 
             // System
             Rule("""(?:open\s+|show\s+|go to\s+)?(?:the\s+)?(wi-?fi|bluetooth|display|sound|hotspot)(?:\s+settings?)?(?:\s+page)?""") { g, _ -> t("set.page", "page" to g[1].lowercase().replace("-", "")) },
@@ -162,21 +202,31 @@ class PatternLlm : LlmEngine {
             Rule("""$MEDIA_APP\s+(?:pe|par|par se|mein)\s+(.+?)\s+$HINDI_PLAY""") { g, _ -> t("media.search", "app" to mediaApp(g[1]), "query" to g[2]) },
             Rule("""(.+?)\s+$MEDIA_APP\s+(?:pe|par|mein)\s+$HINDI_PLAY""") { g, _ -> t("media.search", "app" to mediaApp(g[2]), "query" to g[1]) },
             Rule("""(?:play|put on|listen to|hear|stream)(?:\s+me)?\s+(?:some\s+)?$SONG(.+)""") { g, _ -> t("media.search", "app" to "auto", "query" to g[1]) },
-            Rule("""(.+?)\s+$HINDI_PLAY""") { g, _ -> t("media.search", "app" to "auto", "query" to g[1]) },
+            // "ek chutkula sunao" is a request for a joke, not a song.
+            Rule("""(.+?)\s+$HINDI_PLAY\s+$MEDIA_APP\s+(?:pe|par|pr|mein)""") { g, _ -> t("media.search", "app" to mediaApp(g[2]), "query" to g[1]) },
+            // "Le Hum Aapke Hain Kaun on YouTube": "play" misheard, but "<title> on YouTube" is clear enough.
+            Rule("""(?:play|le|plays|pay)\s+(.+?)\s+(?:on|in)\s+$MEDIA_APP""") { g, _ -> t("media.search", "app" to mediaApp(g[2]), "query" to g[1]) },
+            // Not "aaj ki khabar sunao": news is for the online assistant, not a song search.
+            Rule("""(?!.*\b(?:joke|chutkula|chutkule|kahani|story|shayari|kavita|khabar|khabre\w*|news|samachar|headlines?)\b)(.+?)(?:\s+(?:gaana|gana|song|wala gaana))?\s+$HINDI_PLAY""") { g, _ -> t("media.search", "app" to "auto", "query" to g[1]) },
 
             // Navigation
             Rule("""$GO\s+(?:back\s+)?(?:to\s+)?(?:my\s+|the\s+)?(home|office|work)""") { g, _ -> t("nav.saved", "name" to g[1].lowercase().let { if (it == "work") "office" else it }) },
-            Rule("""$GO\s+to\s+(.+)""") { g, _ -> t("nav.to", "dest" to g[1]) },
+            Rule("""$GO\s+(?:to|towards?|till|until|upto|up to)\s+(?:the\s+)?(.+)""") { g, _ -> place(g[1])?.let { t("nav.to", "dest" to it) } },
             Rule("""navigate\s+(.+)""") { g, _ -> t("nav.to", "dest" to g[1]) },
-            Rule("""(?:find|show(?:\s+me)?|search(?:\s+for)?|where(?:'s|\s+is)|locate)\s+(?:the\s+|a\s+|an\s+|me\s+)?(?:nearest|nearby|closest)\s+(.+)""") { g, _ -> t("nav.nearby", "what" to g[1]) },
+            Rule("""(?:find|faind|show(?:\s+me)?|search(?:\s+for)?|where(?:'s|\s+is)|locate)\s+(?:the\s+|a\s+|an\s+|me\s+|mein\s+)?(?:nearest|nearby|near by|nearbi|closest)\s+(.+)""") { g, _ -> t("nav.nearby", "what" to g[1]) },
             Rule("""(?:nearest|closest)\s+(.+)""") { g, _ -> t("nav.nearby", "what" to g[1]) },
+            // "nearby restaurants", "find me a nearby hospital"
+            Rule("""(?:find\s+|show\s+|search\s+)?(?:me\s+)?(?:a\s+|an\s+|some\s+|the\s+)?(?:nearby|near by|nearbi)\s+(.+)""") { g, _ -> t("nav.nearby", "what" to g[1]) },
+            // "can you check if there is a traffic near Hinjewadi road", "how is the traffic on the way to office"
+            Rule(""".*\btraffic\b.*?\b(?:near|on|at|in|around|towards?|to)\s+(?:the\s+)?(.+)""") { g, _ -> t("nav.traffic", "place" to place(g[1])) },
+            Rule(""".*\btraffic\b.*""") { _, _ -> t("nav.traffic") },
             Rule("""(?:find\s+|show\s+me\s+|search\s+for\s+)?(?:a\s+|an\s+|some\s+)?(.+?)\s+(?:near me|nearby|around here|close by)""") { g, _ -> t("nav.nearby", "what" to g[1]) },
 
             // Calls
             Rule("""(?:call|dial|phone)\s+([+\d][\d\s-]{5,})""") { g, _ -> t("call.dial", "number" to g[1].filter { it.isDigit() || it == '+' }) },
             Rule("""(?:make|place|start)\s+an?\s+(?:phone\s+|voice\s+)?call\s+to\s+(.+)""") { g, _ -> t("call.place", "to" to g[1]) },
             Rule("""give\s+(.+?)\s+an?\s+(?:call|ring)""") { g, _ -> t("call.place", "to" to g[1]) },
-            Rule("""(.+?)\s+ko\s+(?:call|phone)\s+(?:karo|kar do|lagao|laga do)""") { g, _ -> t("call.place", "to" to g[1]) },
+            Rule("""(.+?)\s+ko\s+(?:call|phone)\s+(?:karo|kar do|kariye|kijiye|karein|kar dijiye|lagao|laga do|lagaiye)""") { g, _ -> t("call.place", "to" to g[1]) },
             Rule("""(?:call|phone|ring|dial)\s+(?:up\s+|to\s+)?(.+?)(?:\s+(?:now|please))?""") { g, _ -> t("call.place", "to" to g[1]) },
 
             // Messages
@@ -194,8 +244,8 @@ class PatternLlm : LlmEngine {
             Rule("""(?:open|launch|start)\s+(?:the\s+)?(.+?)(?:\s+app)?""") { g, _ -> t("app.open", "name" to g[1]) },
             Rule("""(?:close|exit|quit)\s+(?:the\s+)?(.+?)(?:\s+app)?""") { g, _ -> t("app.close", "name" to g[1]) },
 
-            // Online (after day 15)
-            Rule(""".*\b(?:weather|raining|rain today|forecast)\b.*""") { _, _ -> t("weather.get") },
+            // Online: the app asks Open-Meteo itself.
+            Rule("""(?!.*\b(?:ac|a\.c)\b).*\b(?:weather|vedar|wedar|vether|wether|raining|rain today|will it rain|forecast)\b.*""") { g, _ -> WeatherAsk.tool(g[0]) },
         )
     }
 }

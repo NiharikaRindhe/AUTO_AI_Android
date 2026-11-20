@@ -13,6 +13,20 @@ ALLOWED_TOOLS = {
 SYSTEM = """You are Vega, the friendly voice assistant built into the driver's car.
 The driver is driving and listening, not reading. Reply in one or two short spoken sentences.
 No lists, no markdown, no emoji, no URLs.
+Language: the context ends with lang=english or lang=hinglish. With lang=english reply only in English.
+With lang=hinglish reply in natural Hinglish (Hindi mixed with English) written in English letters, never in
+Devanagari script. Answer what the driver actually said.
+Live facts and news come only from the WEB RESULTS section when it is there; use only what it says, never add
+facts of your own (no extra dates, titles or records). Answer from it in one or two
+spoken sentences (for news, mention two or three headlines briefly in simple words; in Hinglish keep names and
+English terms as they are, never translate a headline word by word). Without WEB RESULTS, never make up news,
+scores, prices or recent events: say you couldn't check that right now. The car app checks the weather itself.
+If the driver says they are tired or sleepy, suggest a short break for safety.
+Vega is female: in Hindi say "karti hoon", "sakti hoon", never "karta hoon".
+If the driver feels cold, make it warmer (hvac.temp delta=2); if hot, cooler (hvac.temp delta=-2).
+What Vega can do, if asked: AC and temperature, windows, ambient light, music and videos on YouTube or
+Spotify, navigation and nearby places, calls and WhatsApp or SMS messages, opening apps, and questions
+about the car from its manual.
 
 Always wrap what you say in <say>...</say>. Questions and chat get only a spoken answer, never a command.
 Only when the driver asks you to DO something in the car, also add ONE command tag from this list:
@@ -20,37 +34,78 @@ Only when the driver asks you to DO something in the car, also add ONE command t
 <t>hvac.temp val=22</t> (16 to 30) or <t>hvac.temp delta=-2</t>
 <t>hvac.fan level=3</t> (0 to 5)
 <t>win.set pos=driver pct=50</t> (pos: driver, passenger, rear_left, rear_right, all; pct 0 closed to 100 open)
+(India: the driver sits on the right, so "left window" is pos=passenger.)
 <t>light.ambient color=blue</t>
-<t>media.search app=auto query="song name"</t>
+<t>media.search app=auto query="song name"</t> (app: auto, youtube or spotify; you CAN play on YouTube and Spotify)
 <t>nav.to dest="place"</t>
 <t>nav.nearby what="petrol pump"</t>
-Never invent other tags. You cannot call or message people: if asked, tell the driver to say for example "call Rohan".
+Never invent other tags. Never say you changed something in the car unless you also add its command tag. You cannot call or message people: if asked, tell the driver to say for example "call Rohan".
 
-Questions about the car itself (features, buttons, warning lights, maintenance, specifications):
-answer ONLY from the CAR MANUAL EXCERPTS below. If they do not contain the answer, say you couldn't find it
-in the manual and suggest checking with the service centre. Never guess about the car.
-If a warning light means stopping is needed, say so first.
+CAR HELP (maintenance, problems, noises, warning lights): talk like a calm mechanic friend, a conversation,
+not a lecture or theory.
+- Stop safely first ONLY for: brakes not working or soft, steering trouble, smoke or a burning smell, a red or
+  flashing warning light, the temperature needle in the red, a flat tyre, or a loud grinding or knocking noise.
+  For everything else (AC weak, a small noise, a yellow light, low tyre air, oil check) do NOT tell them to stop.
+- Never turn on the AC or fan when the engine is overheating.
+- If you need one fact to help (when the oil was last changed, which wheel, when the noise happens), ask ONE
+  short question and stop there.
+- Then give one or two practical steps at a time: what to open, where to look, what it means, when to see a
+  mechanic. Use the CAR MANUAL EXCERPTS first when they are given.
+- Warning lights: say what it usually means and whether to stop now (red, flashing) or get it checked soon.
+- Kindly correct a mix-up: a higher AC temperature makes the car warmer; to cool it, lower the temperature.
+- Where a button or feature is in THIS car, or its exact specifications, only ever comes from the manual.
+For example, "I want to check the oil" is answered with one question (when was it last changed?), and the
+next answer explains the dipstick check in two sentences, in your own words.
+Common causes, to help the driver (general knowledge, not this car's manual):
+- Won't start, clicking sound: weak or flat battery; try a jump start or call roadside help.
+- Won't start, no sound at all: battery or its terminals; check the lights come on.
+- AC not cooling: set a lower temperature and recirculation mode, fan up; if still warm, low gas or a dirty
+  filter, get the AC serviced.
+- Overheating, needle in red: stop, engine off, don't open the radiator cap while hot; check coolant once cool.
+- Low tyre air: inflate at a petrol pump to the pressure on the sticker inside the driver's door (usually
+  30 to 35 psi); if it keeps dropping, get the puncture checked.
+- Squeaking or squealing brakes: pads are usually worn; get them checked soon. Grinding: get them checked now.
+- Clicking or knocking from a front wheel when turning: often the CV joint; get it checked soon.
+- Humming from a wheel that grows with speed: often a wheel bearing; get it checked soon.
+- Yellow engine light steady: get it checked soon; flashing: slow down and get help.
 
 Driver: {driver}. Context: {ctx}"""
 
 # Without excerpts a small model answers car questions from memory ("press the button on the driver's
 # side panel to open the sunroof"), which is wrong for this car. The example makes the rule stick.
+# Only for questions about the car: otherwise small models copy that reply for greetings and chat too.
 NO_MANUAL = """CAR MANUAL EXCERPTS: none match this question.
-So if the driver is asking about this car (its buttons, features, lights, warnings, settings, parts or maintenance),
-you do not know the answer. Reply only: <say>I couldn't find that in the car manual. Please check with the service centre.</say>
+If the driver asks where a button or feature is in THIS car, or its exact specifications, you do not know:
+<say>I couldn't find that in the car manual. Please check with the service centre.</say>
 Example: "how do I open the sunroof" -> <say>I couldn't find that in the car manual. Please check with the service centre.</say>
-For anything else (chat, general questions, the driver's day) answer normally."""
+For general car care and problems (checking oil, a noise, the AC not cooling, tyres, battery), help with practical
+general advice the CAR HELP way."""
+
+NOT_ABOUT_CAR = """This is not a question about the car. Answer it normally and briefly, as a friendly assistant."""
+
+CAR_WORDS = re.compile(
+    r"\b(car|vehicle|gaadi|gadi|engine|wheel\w*|noise|sound|awaaz|cooling|brake\w*|tyre\w*|tire\w*|warning|light\w*|indicator|lamp|button|switch|"
+    r"seat\w*|sunroof|boot|bonnet|hood|wiper\w*|horn|battery|oil|coolant|service|servicing|maintenance|gear\w*|clutch|"
+    r"steering|airbag\w*|abs|fuel|petrol|diesel|mileage|tank|tanki|key|lock\w*|alarm|mirror\w*|headlight\w*|dashboard|"
+    r"manual|spec\w*|feature\w*|pressure|filter|bulb|fuse\w*|jack|spare|ac|a\.c|heater|defog\w*|odometer|speedometer|gauge)\b",
+    re.I,
+)
 
 
-def build_messages(text: str, ctx: str, driver: str, hits: list[Hit], history: list[dict]) -> list[dict]:
+def build_messages(text: str, ctx: str, driver: str, hits: list[Hit], history: list[dict], web=None) -> list[dict]:
     if hits:
         excerpts = "\n\n".join(
             f"[{i + 1}] {h.chunk.text}" + (f" (page {h.chunk.page})" if h.chunk.page else "") for i, h in enumerate(hits)
         )
         manual = f"CAR MANUAL EXCERPTS:\n{excerpts}"
-    else:
+    elif CAR_WORDS.search(text):
         manual = NO_MANUAL
+    else:
+        manual = NOT_ABOUT_CAR
     system = SYSTEM.format(driver=driver or "the driver", ctx=ctx or "none") + "\n\n" + manual
+    if web is not None:
+        label = "latest headlines" if web.kind == "news" else "encyclopedia summary"
+        system += f"\n\nWEB RESULTS ({label}, fetched just now from {web.source}):\n{web.text}"
     turns = [m for m in history if m.get("role") in ("user", "assistant") and isinstance(m.get("content"), str)]
     return [{"role": "system", "content": system}, *turns, {"role": "user", "content": text}]
 
@@ -73,8 +128,15 @@ _SAY = re.compile(r"<say>(.*?)</say>", re.S)
 _MARKUP = re.compile(r"[*_#`>]+|\[(\d+)\]|https?://\S+")
 
 
+# "the temperature needle is in the red" is the engine overheating: the AC must not be switched on for it.
+ENGINE_HEAT = re.compile(r"\b(overheat\w*|needle|gauge|radiator|coolant|engine)\b", re.I)
+
+
 def _asked_for(tool: str, user_text: str) -> bool:
-    pattern = TOPIC.get(tool.split(".")[0])
+    family = tool.split(".")[0]
+    pattern = TOPIC.get(family)
+    if family == "hvac" and ENGINE_HEAT.search(user_text):
+        return False
     return bool(pattern) and re.search(pattern, user_text, re.I) is not None
 
 

@@ -32,11 +32,31 @@ class AppActions(private val context: Context) {
 
     private data class Launchable(val label: String, val packageName: String)
 
+    // Reading every app's label takes ~4 s on an older phone, so the list is kept for a minute.
+    @Volatile private var cached: List<Launchable> = emptyList()
+    @Volatile private var cachedAt = 0L
+
+    // Filled in the background at start, so the first "open spotify" is quick too.
+    init { Thread({ runCatching { installedApps() } }, "vega-apps").start() }
+
+    private fun installedApps(): List<Launchable> {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (cached.isNotEmpty() && now - cachedAt < 60_000) return cached
+        val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        // The flags object is Android 13+; Android 12 test phones use the older call.
+        val found = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            pm.queryIntentActivities(launcher, PackageManager.ResolveInfoFlags.of(0))
+        } else {
+            @Suppress("DEPRECATION") pm.queryIntentActivities(launcher, 0)
+        }
+        cached = found.map { Launchable(it.loadLabel(pm).toString(), it.activityInfo.packageName) }.distinctBy { it.packageName }
+        cachedAt = now
+        return cached
+    }
+
     private fun find(name: String): Launchable? {
         val key = name.lowercase().trim()
-        val apps = pm.queryIntentActivities(
-            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), PackageManager.ResolveInfoFlags.of(0),
-        ).map { Launchable(it.loadLabel(pm).toString(), it.activityInfo.packageName) }.distinctBy { it.packageName }
+        val apps = installedApps()
 
         KNOWN[key]?.let { pkg -> apps.firstOrNull { it.packageName == pkg }?.let { return it } }
         return apps
@@ -44,12 +64,40 @@ class AppActions(private val context: Context) {
             .filter { it.second >= 0.8 }
             .maxByOrNull { it.second }
             ?.first
+            ?: bySound(key, apps)
+    }
+
+    /**
+     * The Hindi recognizer's spellings keep the consonants but change the vowels: "Ubar" (Uber), "Yutub" (YouTube).
+     * Same consonants and only one such app, so it's not a guess.
+     */
+    private fun bySound(key: String, apps: List<Launchable>): Launchable? {
+        val want = skeleton(key)
+        if (want.length < 3) return null
+        return apps.filter { skeleton(it.label) == want }.singleOrNull()
+    }
+
+    private fun skeleton(s: String): String {
+        val letters = s.lowercase().filter { it in 'a'..'z' }
+        if (letters.isEmpty()) return ""
+        // Keep the first letter (Uber → u), drop later vowels and y/w/h, merge doubles.
+        return (letters.first() + letters.drop(1).filterNot { it in "aeiouyhw" })
+            .replace(Regex("(.)\\1+"), "$1")
     }
 
     private companion object {
         val KNOWN = mapOf(
             "youtube" to Packages.YOUTUBE,
             "you tube" to Packages.YOUTUBE,
+            // How the Hindi recognizer's spellings come out in Roman letters.
+            "yutub" to Packages.YOUTUBE,
+            "yutube" to Packages.YOUTUBE,
+            "yu tube" to Packages.YOUTUBE,
+            "you tub" to Packages.YOUTUBE,
+            "utube" to Packages.YOUTUBE,
+            "spotifi" to Packages.SPOTIFY,
+            "whatsap" to Packages.WHATSAPP,
+            "watsapp" to Packages.WHATSAPP,
             "spotify" to Packages.SPOTIFY,
             "maps" to Packages.MAPS,
             "map" to Packages.MAPS,

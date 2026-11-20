@@ -1,5 +1,6 @@
 *.iml
 .gradle/
+/.kotlin/
 /local.properties
 /.idea/
 .DS_Store
@@ -24,3 +25,8 @@ models/**/*.bin
 server/.env
 server/index/
 __pycache__/
+
+# Car makers' manual PDFs are copyrighted; the app ships only the extracted pack in assets/manuals
+server/sample_manual/*.pdf
+# Design reference videos (not used by the app)
+/*.mp4

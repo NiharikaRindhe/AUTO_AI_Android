@@ -34,7 +34,12 @@ internal fun Context.launch(intent: Intent) {
 }
 
 internal fun Context.isInstalled(packageName: String): Boolean = try {
-    packageManager.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0))
+    // The flags object is Android 13+; Android 12 test phones use the older call.
+    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+        packageManager.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0))
+    } else {
+        @Suppress("DEPRECATION") packageManager.getPackageInfo(packageName, 0)
+    }
     true
 } catch (e: PackageManager.NameNotFoundException) {
     false

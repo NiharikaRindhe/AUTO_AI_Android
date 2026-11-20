@@ -9,8 +9,14 @@ object TextNorm {
     // "hey, can you please play …", "Vega play …", "I want to listen to … for me".
     private val LEAD = Regex(
         """^(?:""" +
-            """(?:hey|hi|hello|ok|okay|yes|yeah|yep|haan|yo|oye|arre|so|well|um+|uh+)[,\s]+(?:vega\b[,\s]*)?""" +
+            // "okay no, navigate to X" is a fresh request; a bare "no driver" stays an answer.
+            """(?:ok|okay|acha|accha)[,\s]+(?:no|nahi)\b[,\s]*""" +
+            """|(?:hey|hi|hai|hello|ok|okay|yes|yeah|yep|haan|han|yo|oye|arre|so|well|um+|uh+|acha|accha|achha|great|"""
+            + """theek\s+hai|thik\s+hai|chalo|chaliye|to|toh)[,\s]+(?:vega\b[,\s]*)?""" +
             """|vega\b[,\s]*""" +
+            // "okay okay so before that I want to call Yash" → "call Yash".
+            """|(?:so|also|and|then|and then|before that|after that|first|now)\b[,\s]+""" +
+            """|(?:i\s+(?:want|need|would\s+like|wanna|have)\s+to|i'?d\s+like\s+to|let\s+me|let'?s)\b[,\s]*""" +
             """|(?:please|pls|plz|kindly|just|quickly|now|also)\b[,\s]*""" +
             """|(?:can|could|would|will)\s+(?:you|u)\b[,\s]*""" +
             """|(?:are\s+you|would\s+you\s+be)\s+able\s+to\b\s*""" +

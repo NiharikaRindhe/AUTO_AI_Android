@@ -21,8 +21,10 @@ import com.vega.brain.VegaState
 import com.vega.ui.MainActivity
 import com.vega.ui.theme.VegaMotion
 import com.vega.ui.theme.VegaNight
+import com.vega.ui.theme.VegaDay
 import com.vega.ui.theme.VegaSize
 import com.vega.ui.theme.VegaType
+import com.vega.ui.theme.VegaFonts
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -48,7 +50,7 @@ class OrbOverlay(private val context: Context, private val assistant: Assistant)
         fun px(value: Dp) = (value.value * density).toInt()
         val palette = VegaNight
 
-        val orb = OrbView(context).apply {
+        val orb = CopperOrbView(context).apply {
             setOnClickListener { assistant.toggleListening() }
             setOnLongClickListener {
                 context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -56,6 +58,7 @@ class OrbOverlay(private val context: Context, private val assistant: Assistant)
             }
         }
         val caption = TextView(context).apply {
+            typeface = VegaFonts.typeface(context)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, VegaType.Caption.fontSize.value)
             maxLines = 2
             ellipsize = TextUtils.TruncateAt.END
@@ -77,7 +80,7 @@ class OrbOverlay(private val context: Context, private val assistant: Assistant)
         val params = WindowManager.LayoutParams(
             WRAP_CONTENT, WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.BOTTOM or Gravity.END
@@ -90,6 +93,13 @@ class OrbOverlay(private val context: Context, private val assistant: Assistant)
         val s = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate).also { scope = it }
         s.launch { assistant.state.collect { orb.state = it } }
         s.launch { assistant.level.collect { orb.level = it } }
+        s.launch { assistant.caption.collect { orb.reply = it.vega; orb.heard = it.user } }
+        s.launch { assistant.settings.daylight.collect { day ->
+            val p = if (day) VegaDay else VegaNight
+            orb.palette = p
+            caption.setTextColor(p.text.toArgb())
+            (caption.background as GradientDrawable).setColor(p.surface.toArgb())
+        } }
         // Vega's own screen has the big orb and the conversation, so the floating one steps aside there.
         s.launch { appOnScreen.collect { row.visibility = if (it) View.GONE else View.VISIBLE } }
         s.launch {
@@ -103,7 +113,8 @@ class OrbOverlay(private val context: Context, private val assistant: Assistant)
                 }
                 caption.text = if (c.vega.isEmpty()) "“$text”" else text
                 val partial = c.vega.isEmpty() && !c.userFinal
-                caption.setTextColor((if (partial) palette.textSecondary else palette.text).toArgb())
+                val currentPalette = if (assistant.settings.daylight.value) VegaDay else VegaNight
+                caption.setTextColor((if (partial) currentPalette.textSecondary else currentPalette.text).toArgb())
                 caption.visibility = View.VISIBLE
                 if (st == VegaState.IDLE) {
                     hideJob = launch {

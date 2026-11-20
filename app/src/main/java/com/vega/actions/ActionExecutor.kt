@@ -15,10 +15,11 @@ class ActionExecutor(
     context: Context,
     settings: VegaSettings,
     contacts: ContactResolver,
-    private val car: CarSimActions,
+    private val car: CarActions,
 ) {
     private val apps = AppActions(context)
     private val system = SystemActions(context)
+    private val weather = WeatherActions(context)
     private val media = MediaActions(context, settings)
     private val nav = NavActions(context, settings)
     private val calls = CallActions(context, contacts)
@@ -29,11 +30,12 @@ class ActionExecutor(
             "app" -> apps.handle(tool)
             "media" -> media.handle(tool, ctx)
             "nav" -> if (tool.name == "nav.ui") system.handle(tool) else nav.handle(tool, ctx)
-            "volume", "set", "weather", "help" -> system.handle(tool)
+            "weather" -> weather.handle(tool, ctx)
+            "volume", "set", "help" -> system.handle(tool)
             "call" -> calls.handle(tool, ctx)
             "msg", "privacy" -> messages.handle(tool, ctx)
             "contact" -> selectContact(tool, ctx)
-            "win", "hvac", "light" -> car.handle(tool)
+            "win", "hvac", "light", "car" -> car.handle(tool, ctx)
             else -> ActionResult(false, Replies.CANT_YET)
         }
     } catch (e: SecurityException) {

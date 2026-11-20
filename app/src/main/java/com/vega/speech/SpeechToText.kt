@@ -24,7 +24,7 @@ interface SpeechToText {
 /** Implemented by Android TextToSpeech now and by Piper (sherpa-onnx) later. */
 interface TextToSpeechEngine {
     /** Suspends until the text has been spoken or [stop] is called. */
-    suspend fun speak(text: String)
+    suspend fun speak(text: String, hindi: Boolean = false)
     fun stop()
     fun setVoice(gender: String)
     fun release()

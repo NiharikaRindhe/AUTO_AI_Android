@@ -1,9 +1,31 @@
 package com.vega.ui.theme
 
+import android.content.Context
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.os.Handler
+import android.os.Looper
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.vega.data.VegaSettings
+import com.vega.R
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -28,17 +50,17 @@ val VegaNight = VegaPalette(
 )
 
 val VegaDay = VegaPalette(
-    listening = Color(0xFF0891B2), thinkingStart = Color(0xFF7C3AED), thinkingEnd = Color(0xFF2563EB),
-    speaking = Color(0xFF0D9488), success = Color(0xFF16A34A), warning = Color(0xFFD97706),
-    danger = Color(0xFFDC2626), surface = Color(0xF0F8FAFC) /* 94% */, text = Color(0xFF0F172A),
-    textSecondary = Color(0xFF475569), outline = Color(0x140F172A) /* 8% ink */,
+    listening = Color(0xFF8D491B), thinkingStart = Color(0xFFA65A27), thinkingEnd = Color(0xFFAD642A),
+    speaking = Color(0xFF865737), success = Color(0xFF267143), warning = Color(0xFF956000),
+    danger = Color(0xFFB52E26), surface = Color(0xFFFFFCF7), text = Color(0xFF25231F),
+    textSecondary = Color(0xFF656159), outline = Color(0x2425231F),
 )
 
-val VegaBackground = Color(0xFF0E0E0F)
+val LocalVegaPalette = staticCompositionLocalOf { VegaNight }
+val VegaBackground: Color @Composable get() = if (LocalVegaPalette.current == VegaDay) Color(0xFFF0EDE6) else Color(0xFF121416)
 
-// The guide uses Noto Sans. Drop noto_sans_regular/medium/semibold.ttf into res/font and switch to
-// FontFamily(Font(R.font.noto_sans_regular, FontWeight.Normal), …); until then the system sans is used.
-val NotoSans: FontFamily = FontFamily.SansSerif
+// Bundled SIL Open Font License families; no network font downloads at runtime.
+val NotoSans = FontFamily(Font(R.font.noto_sans), Font(R.font.noto_sans_devanagari))
 
 object VegaType {
     val Greeting = TextStyle(fontFamily = NotoSans, fontWeight = FontWeight.SemiBold, fontSize = 40.sp, lineHeight = 48.sp)
@@ -77,21 +99,62 @@ object VegaMotion {
 }
 
 @Composable
-fun VegaAppTheme(content: @Composable () -> Unit) {
-    val p = VegaNight
-    MaterialTheme(
-        colorScheme = darkColorScheme(
+fun VegaAppTheme(settings: VegaSettings, content: @Composable () -> Unit) {
+    val day by settings.daylight.collectAsStateWithLifecycle()
+    val appearance by settings.appearance.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val family = remember(context) { FontFamily(VegaFonts.typeface(context)) }
+    val owner = LocalLifecycleOwner.current
+    val systemDay = !isSystemInDarkTheme()
+    DisposableEffect(appearance, owner, systemDay) {
+        val manager = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
+        val light = manager.getDefaultSensor(Sensor.TYPE_LIGHT)
+        var candidate: Boolean? = null
+        val handler = Handler(Looper.getMainLooper())
+        var pending: Runnable? = null
+        val listener = object : SensorEventListener {
+            override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
+            override fun onSensorChanged(event: SensorEvent) {
+                val desired = when { event.values[0] > 600f -> true; event.values[0] < 200f -> false; else -> null }
+                if (candidate == desired) return
+                pending?.let(handler::removeCallbacks)
+                candidate = desired
+                // Also works with sensors that emit only when the light changes.
+                pending = desired?.let { day -> Runnable { settings.updateDaylight(day) }.also { handler.postDelayed(it, 2500) } }
+            }
+        }
+        fun register() {
+            if (appearance == "auto" && light != null) manager.registerListener(listener, light, SensorManager.SENSOR_DELAY_NORMAL)
+        }
+        settings.updateDaylight(systemDay)
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) register()
+            if (event == Lifecycle.Event.ON_PAUSE) { manager.unregisterListener(listener); pending?.let(handler::removeCallbacks); candidate = null }
+        }
+        owner.lifecycle.addObserver(observer)
+        if (owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) register()
+        onDispose { manager.unregisterListener(listener); pending?.let(handler::removeCallbacks); owner.lifecycle.removeObserver(observer) }
+    }
+    val p = if (day) VegaDay else VegaNight
+    val background = if (day) Color(0xFFF0EDE6) else Color(0xFF121416)
+    val colors = if (day) lightColorScheme(primary = p.listening, onPrimary = p.surface, background = background, onBackground = p.text, surface = p.surface, onSurface = p.text, onSurfaceVariant = p.textSecondary, error = p.danger, outline = p.outline)
+    else darkColorScheme(
             primary = p.listening,
-            onPrimary = VegaBackground,
+            onPrimary = background,
             secondary = p.speaking,
-            background = VegaBackground,
+            background = background,
             onBackground = p.text,
             surface = Color(0xFF161618),
             onSurface = p.text,
             onSurfaceVariant = p.textSecondary,
             error = p.danger,
             outline = p.textSecondary,
-        ),
-        content = content,
-    )
+        )
+    CompositionLocalProvider(LocalVegaPalette provides p) {
+        MaterialTheme(colorScheme = colors, typography = androidx.compose.material3.Typography(
+            bodyLarge = VegaType.CardBody.copy(fontFamily = family, fontSize = 20.sp, lineHeight = 28.sp),
+            bodySmall = VegaType.Hint.copy(fontFamily = family, fontSize = 16.sp, lineHeight = 24.sp),
+            labelLarge = VegaType.Button.copy(fontFamily = family, fontSize = 18.sp),
+        ), content = content)
+    }
 }

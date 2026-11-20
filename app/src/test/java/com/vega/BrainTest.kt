@@ -48,7 +48,7 @@ class BrainTest {
     @Test
     fun contextHeaderMatchesTheGuide() {
         assertEquals(
-            "[ctx t=18:40 spd=0 drv=Niharika priv=ask net=0 media=none draft=none]",
+            "[ctx t=18:40 spd=0 drv=Niharika priv=ask net=0 media=none draft=none lang=english]",
             DialogContext().toCtxLine(LocalTime.of(18, 40)),
         )
     }

@@ -19,7 +19,8 @@ from pydantic import BaseModel, Field
 from .config import settings
 from .llm import LlmClient, LlmError
 from .manual import ManualIndex
-from .prompt import build_messages, to_vega_dsl
+from . import web
+from .prompt import CAR_WORDS, build_messages, to_vega_dsl
 
 log = logging.getLogger("vega")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -109,9 +110,13 @@ def chat(req: ChatRequest, device: str = Depends(require_device)):
         if index is not None:
             qvec = llm.embed([settings.embed_query_prefix + search_text(req)])[0]
             hits = index.search(qvec, settings.top_k, settings.min_score)
+        # Live facts: never for car questions (the manual answers those) or chat.
+        # A short follow-up ("it comes when I take a turn") belongs to the question before it.
+        kind = web.wanted(req.text, about_car=bool(hits) or CAR_WORDS.search(search_text(req)) is not None)
+        found = web.lookup(req.text, kind) if kind else None
         t1 = time.perf_counter()
         history = [t.model_dump() for t in req.history[-settings.max_history:]]
-        raw = llm.chat(build_messages(req.text, req.ctx, req.driver, hits, history))
+        raw = llm.chat(build_messages(req.text, req.ctx, req.driver, hits, history, found))
     except LlmError as e:
         log.error("llm failed: %s", e)
         raise HTTPException(status_code=503, detail="assistant unavailable") from e
@@ -120,9 +125,11 @@ def chat(req: ChatRequest, device: str = Depends(require_device)):
     if dropped:
         log.warning("dropped tools from model output: %s", dropped)
     # Timings and sizes only: what the driver said is not logged.
-    log.info("chat car=%s hits=%d search=%dms llm=%dms", car, len(hits), (t1 - t0) * 1000, (t2 - t1) * 1000)
+    log.info("chat car=%s hits=%d web=%s search=%dms llm=%dms", car, len(hits), found.kind if found else "-",
+             (t1 - t0) * 1000, (t2 - t1) * 1000)
     return {
         "dsl": dsl,
-        "sources": [{"section": h.chunk.section, "page": h.chunk.page, "score": round(h.score, 3)} for h in hits],
+        "sources": [{"section": h.chunk.section, "page": h.chunk.page, "score": round(h.score, 3)} for h in hits]
+        + ([{"web": found.source}] if found else []),
         "ms": {"search": round((t1 - t0) * 1000), "llm": round((t2 - t1) * 1000)},
     }
