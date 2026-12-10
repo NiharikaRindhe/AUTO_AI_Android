@@ -96,7 +96,7 @@ object WebFacts {
             connectTimeout = 2_500
             readTimeout = 3_000
             instanceFollowRedirects = true
-            setRequestProperty("User-Agent", "VegaCarAssistant/0.1 (in-car voice assistant)")
+            setRequestProperty("User-Agent", "GemAICarAssistant/0.1 (in-car voice assistant)")
         }
         try {
             if (conn.responseCode != 200) throw java.io.IOException("HTTP ${conn.responseCode}")

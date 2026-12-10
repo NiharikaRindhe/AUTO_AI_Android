@@ -1,4 +1,4 @@
-# Vega — Hardware Dependencies
+# Gem AI — Hardware Dependencies
 
 Features that depend on the head unit, the car or the phone, and are not fully tested.
 So far everything has run on a phone emulator, with a simulated car, fake messaging apps and typed commands.
@@ -13,7 +13,7 @@ Not tested on a real car.
 
 - Windows, AC, temperature, fan, ambient light: only `SimulatedVehicle` changes. Nothing reaches the car until the vendor's CAN-box adapter is written.
 - Fuel, range, speed, doors: fake values sent with the `SIMULATE` test hook. Real units, update rate and noise are unknown.
-- Supported features per car: Vega must refuse controls the car does not have. Covered only by unit tests.
+- Supported features per car: Gem AI must refuse controls the car does not have. Covered only by unit tests.
 - Not read yet: ignition, gear, parking brake, headlights, reverse, warning lights.
 - Needed: head unit vendor name, CAN-box SDK or protocol document.
 
@@ -22,12 +22,12 @@ Not tested on a real car.
 Partly tested.
 
 - Car microphone: never used. Position, distance to the driver, mic count and audio input type are unknown.
-- Wake word "Hello Vega": tried only with the PC mic on the emulator. Not tested with road noise, AC fan, music, open windows or passengers talking.
-- Barge-in (talking over Vega): needs the head unit's echo canceller to remove Vega's voice from the car speakers. Not tested.
+- Wake word "Hey Gem": tried only with the PC mic on the emulator. Not tested with road noise, AC fan, music, open windows or passengers talking.
+- Barge-in (talking over Gem AI): needs the head unit's echo canceller to remove Gem AI's voice from the car speakers. Not tested.
 - Speech recognition: needs the Hindi (India) offline speech pack on the head unit, with English (India) as the fallback. Without the Hindi pack, Hindi works only with internet. Not confirmed.
 - Hindi voice: needs a Hindi (India) TTS voice on the head unit. Without it, Hindi replies use the English (India) voice. Not confirmed.
 - Text to speech: en-IN voice and its volume through the car amplifier and speakers not checked.
-- Audio focus (music ducks while Vega speaks): tested only on the phone emulator. Head units often handle focus differently.
+- Audio focus (music ducks while Gem AI speaks): tested only on the phone emulator. Head units often handle focus differently.
 - Load: wake word and VAD run all the time. CPU, heat and memory use on the SM6225 not measured.
 
 ## 3. Phone and Bluetooth

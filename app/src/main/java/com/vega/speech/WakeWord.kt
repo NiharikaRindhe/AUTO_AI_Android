@@ -307,7 +307,7 @@ private class DebugTap(private val file: java.io.RandomAccessFile) {
     }
 
     /**
-     * The 3 s before a wake as a .wav, to hear what woke Vega (and train on false wakes). Newest 40 kept.
+     * The 3 s before a wake as a .wav, to hear what woke Gem AI (and train on false wakes). Newest 40 kept.
      *   adb pull /sdcard/Android/data/com.vega/files/wakes
      */
     fun saveClip(context: Context, score: Float, music: Boolean) = runCatching {

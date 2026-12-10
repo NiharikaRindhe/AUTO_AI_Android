@@ -1,4 +1,4 @@
-# Vega UI
+# Gem AI UI
 
 ## Current implementation — 16 November 2026
 
@@ -75,7 +75,7 @@ The original plan suggested Filament and estimated 10–15 MB without a measurem
 ## Decisions used
 
 - Generic car illustration first; vehicle-specific models can be added later.
-- Vega remains its own app with a floating overlay over other apps. It does not replace the vendor launcher.
+- Gem AI remains its own app with a floating overlay over other apps. It does not replace the vendor launcher.
 - Day mode is included, with manual selection and ambient-light Auto mode.
 
 ## Sources

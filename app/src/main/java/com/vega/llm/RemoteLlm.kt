@@ -10,7 +10,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * The Vega server (server/ in this repo): conversation and car-manual answers. The LLM key lives only on
+ * The Gem AI server (server/ in this repo): conversation and car-manual answers. The LLM key lives only on
  * the server; the app holds the server address and its own device token (local.properties, not in git).
  */
 class RemoteLlm(
@@ -40,7 +40,7 @@ class RemoteLlm(
         }
         try {
             conn.outputStream.use { it.write(body.toString().toByteArray()) }
-            if (conn.responseCode != HttpURLConnection.HTTP_OK) throw IOException("Vega server: HTTP ${conn.responseCode}")
+            if (conn.responseCode != HttpURLConnection.HTTP_OK) throw IOException("Gem AI server: HTTP ${conn.responseCode}")
             JSONObject(conn.inputStream.bufferedReader().use { it.readText() }).getString("dsl")
         } finally {
             conn.disconnect()
@@ -52,7 +52,7 @@ class RemoteLlm(
         private const val READ_TIMEOUT_MS = 6_000
         private val DRIVER = Regex("""drv=(\S+)""")
 
-        /** Null when no server is configured: Vega then runs fully offline on its rules. */
+        /** Null when no server is configured: Gem AI then runs fully offline on its rules. */
         fun fromBuildConfig(memory: ConversationMemory): RemoteLlm? = BuildConfig.VEGA_SERVER_URL.trimEnd('/').takeIf { it.isNotBlank() }
             ?.let { RemoteLlm(it, BuildConfig.VEGA_DEVICE_TOKEN, BuildConfig.VEGA_CAR, memory) }
     }

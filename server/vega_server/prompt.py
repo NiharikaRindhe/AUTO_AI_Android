@@ -1,4 +1,4 @@
-"""The system prompt, and the filter that turns the model's text into Vega's command format safely."""
+"""The system prompt, and the filter that turns the model's text into Gem AI's command format safely."""
 import re
 from pathlib import Path
 
@@ -121,7 +121,7 @@ def _spoken_length(speech: str) -> str:
 
 
 def to_vega_dsl(raw: str, user_text: str) -> tuple[str, list[str]]:
-    """Model text -> (Vega DSL, dropped tool names). Unknown, forbidden or unasked-for tools are removed, never run."""
+    """Model text -> (Gem AI DSL, dropped tool names). Unknown, forbidden or unasked-for tools are removed, never run."""
     says = _SAY.findall(raw)
     speech = " ".join(says) if says else re.sub(r"<t>.*?</t>", " ", raw, flags=re.S)  # small models forget tags
     candidates = _TAG.findall(raw) + _BARE_TOOL.findall(speech)  # also commands written into the speech

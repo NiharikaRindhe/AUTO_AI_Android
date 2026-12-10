@@ -5,7 +5,7 @@ import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 
-/** Lowers music while Vega listens or talks, restores it afterwards. */
+/** Lowers music while Gem AI listens or talks, restores it afterwards. */
 class AudioFocus(context: Context) {
     private val audio = context.getSystemService(AudioManager::class.java)
     private val request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)

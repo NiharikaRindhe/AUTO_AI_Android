@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Release: the Vega server must be reached over HTTPS. -->
+<!-- Release: the Gem AI server must be reached over HTTPS. -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false" />
 </network-security-config>

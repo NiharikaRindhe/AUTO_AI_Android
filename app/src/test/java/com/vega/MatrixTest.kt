@@ -17,7 +17,7 @@ import org.junit.Test
 
 /**
  * Every feature in English, Roman Hindi (how the en-IN + hi-IN recognizer writes Hindi), Devanagari and mixed
- * Hinglish. Each line: what the driver said → the command Vega must pick ("chat" = goes to the assistant).
+ * Hinglish. Each line: what the driver said → the command Gem AI must pick ("chat" = goes to the assistant).
  * All mismatches are listed together, so one run shows the whole picture.
  */
 class MatrixTest {

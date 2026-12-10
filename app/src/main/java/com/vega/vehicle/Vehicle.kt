@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.StateFlow
 val CAR_WINDOWS = listOf("driver", "passenger", "rear_left", "rear_right")
 val CAR_DOORS = listOf("driver", "passenger", "rear_left", "rear_right", "boot")
 
-/** Everything Vega knows about the car. Controls (windows, climate, light) and read-only signals. */
+/** Everything Gem AI knows about the car. Controls (windows, climate, light) and read-only signals. */
 data class CarState(
     val windows: Map<String, Int> = CAR_WINDOWS.associateWith { 0 },
     val acOn: Boolean = false,
@@ -21,7 +21,7 @@ data class CarState(
 enum class Feature { WINDOWS, CLIMATE, AMBIENT, FUEL, SPEED, DOORS }
 
 /**
- * The only way Vega talks to the car. [SimulatedVehicle] today; the head unit's CAN-box SDK (or the
+ * The only way Gem AI talks to the car. [SimulatedVehicle] today; the head unit's CAN-box SDK (or the
  * vendor's MCU broadcasts) goes behind this same interface, so the brain, alerts and UI stay unchanged.
  *
  * Commands are requests: the car may refuse or clamp them, and [state] always shows what the car reports.

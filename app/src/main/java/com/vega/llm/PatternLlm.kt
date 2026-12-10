@@ -219,7 +219,7 @@ class PatternLlm : LlmEngine {
         }
 
         fun mediaApp(name: String) = if (name.lowercase().startsWith("spot")) "spotify" else "youtube"
-        // Only an app the driver named. Plain "message / text / tell rohan …" leaves it open, and Vega asks.
+        // Only an app the driver named. Plain "message / text / tell rohan …" leaves it open, and Gem AI asks.
         fun msgApp(word: String): String? = word.lowercase().let {
             when {
                 it.startsWith("whats") -> "whatsapp"

@@ -190,7 +190,7 @@ class OrbOverlay(private val context: Context, private val assistant: Assistant)
             caption.setTextColor(p.text.toArgb())
             (caption.background as GradientDrawable).setColor(p.surface.toArgb())
         } }
-        // Vega's own screen has the big orb and the conversation, so the floating one steps aside there.
+        // Gem AI's own screen has the big orb and the conversation, so the floating one steps aside there.
         s.launch { appOnScreen.collect { row.visibility = if (it) View.GONE else View.VISIBLE } }
 
         // While idle the orb glides slowly to a new spot every few seconds, so it never covers one part of

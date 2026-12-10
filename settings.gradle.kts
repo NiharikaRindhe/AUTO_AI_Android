@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Vega"
+rootProject.name = "GemAI"
 include(":app")

@@ -168,7 +168,7 @@ class BrainTest {
             "send an sms to rohan i will come in 5 min",
             "sms rohan i will come in 5 min",
         )
-        // No app named: Vega must not pick one itself.
+        // No app named: Gem AI must not pick one itself.
         assertAllMean(
             tool("msg.draft", "to" to "rohan", "body" to "i will come in 5 min"),
             "text rohan i will come in 5 min",

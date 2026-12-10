@@ -1,6 +1,6 @@
 package com.vega.llm
 
-/** Parses LLM output in Vega's command format. Anything outside the tags is ignored. */
+/** Parses LLM output in Gem AI's command format. Anything outside the tags is ignored. */
 object CommandParser {
     private val LINE = Regex("""<t>(.*?)</t>|<say>(.*?)</say>|<ask>(.*?)</ask>|<esc\s*/>""", RegexOption.DOT_MATCHES_ALL)
     private val NAME = Regex("""^[a-z]+(?:\.[a-z_]+)?""")

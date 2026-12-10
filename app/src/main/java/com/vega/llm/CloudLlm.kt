@@ -10,7 +10,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * TEST BUILDS ONLY: the app calls the cloud model (NVIDIA Nemotron) itself, without the Vega server, so the
+ * TEST BUILDS ONLY: the app calls the cloud model (NVIDIA Nemotron) itself, without the Gem AI server, so the
  * team's own IVI can try the online assistant anywhere with internet (7 Dec). The key comes from
  * local.properties (git-ignored) into debug builds only; release builds get no key and use the server.
  * Anyone with a debug APK can read the key out of it: replace the key if such an APK ever leaves the team.

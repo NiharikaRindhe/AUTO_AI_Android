@@ -1,7 +1,7 @@
 package com.vega.llm
 
 /**
- * The cloud model's text -> Vega's command format, safely. A port of server/vega_server/prompt.py to_vega_dsl
+ * The cloud model's text -> Gem AI's command format, safely. A port of server/vega_server/prompt.py to_vega_dsl
  * (ReplyFilterTest carries the server's tests): unknown, forbidden or unasked-for commands are dropped, never run;
  * markup, page numbers and "web results" talk are not read aloud; long answers are cut to whole sentences.
  */
@@ -63,7 +63,7 @@ object ReplyFilter {
         return out.joinToString(" ")
     }
 
-    /** (Vega DSL, dropped tool names). */
+    /** (Gem AI DSL, dropped tool names). */
     fun toDsl(raw: String, userText: String): Pair<String, List<String>> {
         val says = SAY.findAll(raw).map { it.groupValues[1] }.toList()
         var speech = if (says.isNotEmpty()) says.joinToString(" ") else ANY_TAG_BLOCK.replace(raw, " ") // models forget tags

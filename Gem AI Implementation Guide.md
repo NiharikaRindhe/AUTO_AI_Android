@@ -1,4 +1,4 @@
-**Vega · Build Guide**
+**Gem AI · Build Guide**
 
 15-day progress0%
 
@@ -20,9 +20,9 @@
 
 Implementation reference · v1.1
 
-# Vega Implementation Guide
+# Gem AI Implementation Guide
 
-An offline voice assistant for an Android car head unit. It wakes on Hey Vega, understands speech, decides with a small on-device language model, acts on the head unit, and replies by voice. This guide covers the first 15 days: from an empty project to a working in-car demo.
+An offline voice assistant for an Android car head unit. It wakes on Hey Gem, understands speech, decides with a small on-device language model, acts on the head unit, and replies by voice. This guide covers the first 15 days: from an empty project to a working in-car demo.
 
 *Lead* Niharika *Start* 24 Oct 2026 *Platform* Android 14 only *Goal* Working demo in 15 days
 
@@ -80,11 +80,11 @@ How it works
 
 ## Architecture
 
-One Android app with a background service. Audio flows left to right; the brain decides, actions execute, and Vega answers by voice and on screen.
+One Android app with a background service. Audio flows left to right; the brain decides, actions execute, and Gem AI answers by voice and on screen.
 
 Hear**Microphone**16 kHz mono, always on
 
-Wake**“Hey Vega”**Wake word or steering button
+Wake**“Hey Gem”**Wake word or steering button
 
 Listen**Voice detection**Finds the end of speech
 
@@ -107,7 +107,7 @@ Only weather and online searches need the internet. Everything else runs on the 
 | Thinking | Rules or LLM choose an action | Acting, Asking, or Confirming |
 | Confirming | A message draft waits for “send”, “edit” or “cancel” | Acting or Idle |
 | Choosing | Results are on screen; waiting for “number two” or a tap | Acting |
-| Speaking | Vega replies; the user can interrupt | Follow-up (6 s), then Idle |
+| Speaking | Gem AI replies; the user can interrupt | Follow-up (6 s), then Idle |
 | In call | Only call commands are active | Idle |
 
 What we use
@@ -136,7 +136,7 @@ Rows tagged 15-day are needed now. Rows tagged Later come after the demo.
 | Kotlin | The whole Android app | 15-day |
 | C / C++ via JNI | Running the models (mostly prebuilt libraries) | 15-day |
 | Python | Data generation, fine-tuning, evaluation | 15-day |
-| GBNF grammar | Forces the LLM output into Vega's command format | 15-day |
+| GBNF grammar | Forces the LLM output into Gem AI's command format | 15-day |
 
 ### Android building blocks
 
@@ -253,7 +253,7 @@ About 60 fixed phrases (“pause”, “next song”, “volume up”, “send i
 
 The LLM answers in one compact line per action. A grammar makes invalid output impossible, and short output keeps it fast on this CPU.
 
-Vega command format
+Gem AI command format
 
 ```
 user:  [ctx t=18:40 spd=35 drv=Niharika priv=ask net=1 media=none draft=none]
@@ -283,7 +283,7 @@ line := <t>tool key=value…</t> | <say>text</say> | <ask>question</ask> | <esc/
 
 ### 4. Names are resolved in code, not by the model
 
-The model outputs `to="gargi"`. Kotlin matches it against contacts and aliases (Mom, Dad), with spelling tolerance for Indian names. If two contacts match, Vega asks which one.
+The model outputs `to="gargi"`. Kotlin matches it against contacts and aliases (Mom, Dad), with spelling tolerance for Indian names. If two contacts match, Gem AI asks which one.
 
 ### 5. Spoken confirmations come from templates
 
@@ -306,11 +306,11 @@ The model outputs `to="gargi"`. Kotlin matches it against contacts and aliases (
 - OTP and bank messages are never read aloud.
 - Every action is logged with a trace ID.
 
-How Vega looks
+How Gem AI looks
 
 ## UI theme
 
-Vega's in-car look: a small orb at the screen edge, a caption beside it, and cards only when a decision is needed. Dark by default for night driving, with a day variant. These are the exact values to put into the Android theme.
+Gem AI's in-car look: a small orb at the screen edge, a caption beside it, and cards only when a decision is needed. Dark by default for night driving, with a day variant. These are the exact values to put into the Android theme.
 
 ### Screen preview
 
@@ -334,7 +334,7 @@ Say “send it”, “add …” or “cancel”
 
 You“…and add that I'll be there by 7”
 
-Scaled preview of the 2000 × 1200 screen. Google Maps keeps running underneath; Vega uses the bottom-right corner, nearest the driver in right-hand-drive cars. The newly added words in the draft are highlighted for 2 seconds.
+Scaled preview of the 2000 × 1200 screen. Google Maps keeps running underneath; Gem AI uses the bottom-right corner, nearest the driver in right-hand-drive cars. The newly added words in the draft are highlighted for 2 seconds.
 
 ### Design principles
 
@@ -360,7 +360,7 @@ Scaled preview of the 2000 × 1200 screen. Google Maps keeps running underneath;
 
 **Thinking**Violet-to-blue rotation
 
-**Speaking**Teal core moves with Vega's voice
+**Speaking**Teal core moves with Gem AI's voice
 
 *?*
 
@@ -388,7 +388,7 @@ Night theme (default)
 
 **Thinking**`#8B5CF6 → #3B82F6`Orb rotation only
 
-**Speaking**`#14B8A6`Orb while Vega talks
+**Speaking**`#14B8A6`Orb while Gem AI talks
 
 **Success**`#22C55E`Sent, done, answer call
 
@@ -408,7 +408,7 @@ Day theme
 
 **Thinking**`#7C3AED → #2563EB`Orb rotation
 
-**Speaking**`#0D9488`Orb while Vega talks
+**Speaking**`#0D9488`Orb while Gem AI talks
 
 **Success**`#16A34A`Sent, done
 
@@ -472,7 +472,7 @@ Samples are shown at about two-thirds of real size.
 | Orb position | Bottom-right, 24 dp from the edges (mirror setting for left-hand-drive cars) |
 | Action card | Max 760 px wide, 28 dp corners, 24 dp padding, above the orb, right-aligned |
 | Buttons | Pill shape, at least 76 dp high and 160 dp wide, 16 dp apart, max 3 per card |
-| Caption strip | Pill shape, left of the orb, 2 lines max, hides 3 s after Vega finishes |
+| Caption strip | Pill shape, left of the orb, 2 lines max, hides 3 s after Gem AI finishes |
 | Toast | Pill near the orb, icon + up to 5 words, hides after 2.5 s |
 | Notification banner | Top-right, max 140 dp high, never over the Maps turn instruction |
 | Spacing scale | 4 · 8 · 16 · 24 · 32 · 48 dp |
@@ -483,7 +483,7 @@ Samples are shown at about two-thirds of real size.
 | Component | Used for | Behaviour |
 | --- | --- | --- |
 | Orb | State: listening, thinking, speaking | Always present; drawn with a custom View and Canvas |
-| Caption strip | What you said and what Vega says | Grey while partial, white when final; hides message text when Privacy is ON |
+| Caption strip | What you said and what Gem AI says | Grey while partial, white when final; hides message text when Privacy is ON |
 | Action card | Message draft, choose a contact, nearby places, incoming call, step-by-step guide, risky-action confirm | One template: title row, body, up to 3 buttons, voice hint. Auto-dismiss after 20–30 s. |
 | Result badges | YouTube and Spotify results | Numbered badges ① ② ③ drawn over the app's own results |
 | Toast | Completed actions | “Driver window 50%”, “Sent to Rohan” |
@@ -498,7 +498,7 @@ Samples are shown at about two-thirds of real size.
 | Wake | Orb grows 56 → 120 dp, 250 ms ease-out | Soft “ding” |
 | Listening | Ring scale follows the mic level | — |
 | Thinking | Gradient rotates, 2.2 s per turn | — |
-| Speaking | Core scale follows Vega's voice level | — |
+| Speaking | Core scale follows Gem AI's voice level | — |
 | Card in / out | Slide up 16 dp + fade, 220 ms | — |
 | Draft edit | New words highlighted in cyan for 2 s | — |
 | Error | Amber shake, 300 ms | Low “bonk” |
@@ -679,7 +679,7 @@ Day 15
 ## Demo script
 
 1. Car starts → Good morning Niharika!
-2. Hey Vega, play Hanuman Chalisa on YouTube → results shown → number one
+2. Hey Gem, play Hanuman Chalisa on YouTube → results shown → number one
 3. Pause · play · next video
 4. Take me to Pune railway station
 5. Find the nearest petrol pump → the second one
@@ -699,7 +699,7 @@ If something goes wrong
 | Qwen too slow on this chip | Day 1 | More simple-command rules, Qwen3-0.6B, shorter output |
 | No system-app access (can't close apps or toggle Wi-Fi) | Day 1 | Go to the home screen; open the Wi-Fi panel for the user to tap |
 | Built-in mic too poor in the car | Day 3 | External mic in the headliner |
-| Vega hears its own voice | Day 4 | Pause the wake word while speaking; echo cancellation later |
+| Gem AI hears its own voice | Day 4 | Pause the wake word while speaking; echo cancellation later |
 | WhatsApp send automation breaks | Day 10 | Pre-fill the message; the user taps send |
 | YouTube result picking breaks after an app update | Day 7 | Keep the app version fixed on the test unit; tap to choose |
 | Fine-tune not better than the base model | Day 11 | Keep the base model with examples in the prompt |
@@ -711,7 +711,7 @@ Roadmap
 | Next step | Technology |
 | --- | --- |
 | Real car control | Vendor CAN-box SDK, vehicle layer with safety rules |
-| Custom “Hey Vega” wake word | openWakeWord trained on synthetic and real Indian voices |
+| Custom “Hey Gem” wake word | openWakeWord trained on synthetic and real Indian voices |
 | Better speech recognition | Zipformer fine-tuned on Indian-English in-car recordings |
 | Weather, web search, bigger model | FastAPI + Redis + Postgres on one small server |
 | Car-manual Q&A | SQLite full-text search + sqlite-vec + bge-small |
@@ -733,7 +733,7 @@ The full planning set, in the `vega-plan` folder.
 
 `03_Vega_Testing_Procedure.md`Six test levels, in-car scripts, safety suite
 
-`04_Vega_Wake_Word_Training.md`Training “Hey Vega” from prototype to production
+`04_Vega_Wake_Word_Training.md`Training “Hey Gem” from prototype to production
 
 `05_Vega_STT_Report.md`Speech-to-text choice, hotwords, fine-tuning
 
@@ -741,4 +741,4 @@ The full planning set, in the `vega-plan` folder.
 
 `07_Vega_Feature_List.md / .csv`183 features with IDs and priorities
 
-Vega · Implementation Guide v1.1 · Project lead Niharika · 24 October 2026
+Gem AI · Implementation Guide v1.1 · Project lead Niharika · 24 October 2026

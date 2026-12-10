@@ -117,7 +117,7 @@ class NavActions(private val context: Context, private val settings: VegaSetting
 
     /**
      * "is there traffic near Hinjewadi road": Maps with the traffic layer at that place. No free service reports
-     * traffic as words, so Vega shows it rather than guessing.
+     * traffic as words, so Gem AI shows it rather than guessing.
      */
     private fun traffic(place: String?): ActionResult {
         val center = place?.let { name ->

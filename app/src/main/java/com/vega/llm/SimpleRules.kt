@@ -33,7 +33,7 @@ object SimpleRules {
         }
 
         ctx.draft?.let { draft ->
-            // Vega asked "WhatsApp, SMS, Telegram or Instagram?"
+            // Gem AI asked "WhatsApp, SMS, Telegram or Instagram?"
             val askedApp = draft.channel.isEmpty()
             if (askedApp) {
                 channelAnswer(looseKey)?.let { return listOf(tool("msg.channel", "app" to it)) }
@@ -42,7 +42,7 @@ object SimpleRules {
             // Anything else while the app is unknown and nothing is dictated yet is an unrelated command.
             if (!(askedApp && draft.body.isBlank())) {
                 (draftRule(cleaned, key, draft, exact = true) ?: draftRule(stripped, looseKey, draft, exact = false))?.let { return it }
-                // Vega asked "What should the message say?" — the whole answer is the body.
+                // Gem AI asked "What should the message say?" — the whole answer is the body.
                 if (draft.body.isBlank()) return listOf(tool("msg.edit", "op" to "replace", "text" to cleaned))
             }
         }

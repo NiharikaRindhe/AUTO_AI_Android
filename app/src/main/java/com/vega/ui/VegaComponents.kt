@@ -149,7 +149,7 @@ internal fun VegaOrb(state: VegaState, level: Float, size: Dp, onClick: () -> Un
 }
 
 /**
- * Brand mark: Vega is one of the brightest stars in the night sky, so a copper four-point star
+ * Brand mark for Gem AI: a copper four-point star (a gem-like sparkle)
  * with a small companion sparkle, on a dark tile with a copper edge.
  */
 @Composable

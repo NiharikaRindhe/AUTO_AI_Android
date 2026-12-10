@@ -8,7 +8,7 @@ import androidx.core.content.ContextCompat
 /**
  * @param speech spoken reply, or null for silent actions (pause, volume)
  * @param toast short on-screen confirmation shown when nothing is spoken
- * @param followUp Vega asked something and should open the mic again
+ * @param followUp Gem AI asked something and should open the mic again
  */
 data class ActionResult(
     val ok: Boolean,
@@ -28,7 +28,7 @@ object Packages {
     const val MESSAGES = "com.google.android.apps.messaging"
 }
 
-/** Starting activities from the service is allowed because Vega holds the overlay permission. */
+/** Starting activities from the service is allowed because Gem AI holds the overlay permission. */
 internal fun Context.launch(intent: Intent) {
     startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }

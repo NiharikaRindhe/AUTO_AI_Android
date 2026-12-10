@@ -49,7 +49,7 @@ class DialogContext {
         set(value) { field = value; choosingAtMs = WindowTurn.nowMs() }
     private var choosingAtMs = 0L
 
-    /** Vega just asked "Which one?" about YouTube results, so a short unknown reply may be another title. */
+    /** Gem AI just asked "Which one?" about YouTube results, so a short unknown reply may be another title. */
     fun pickingMedia(now: Long = WindowTurn.nowMs()) = choosing == ChoiceKind.MEDIA && now - choosingAtMs in 0..PICK_MS
     var pendingContact: PendingContact? = null
     var windowTurn: WindowTurn? = null

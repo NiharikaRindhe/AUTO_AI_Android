@@ -45,7 +45,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalTime
 
-/** What the caption strip shows: the user's words (grey while partial) and Vega's reply. */
+/** What the caption strip shows: the user's words (grey while partial) and Gem AI's reply. */
 data class Caption(val user: String = "", val userFinal: Boolean = true, val vega: String = "", val manualAnswer: ManualAnswer? = null)
 
 /**
@@ -85,7 +85,7 @@ class Assistant(private val app: Context) {
     private var serviceRunning = false
 
     private val _wakeListening = MutableStateFlow(false)
-    /** True while "Hey Gem" can wake Vega (service on, setting on, Vega idle). */
+    /** True while "Hey Gem" can wake Gem AI (service on, setting on, Gem AI idle). */
     val wakeListening: StateFlow<Boolean> = _wakeListening.asStateFlow()
     /** Mic level and best score while listening, or what is wrong ("mic is silent"…), for the setup screen. */
     val wakeStatus: StateFlow<String> get() = wake.status
@@ -136,7 +136,7 @@ class Assistant(private val app: Context) {
         updateWake()
     }
 
-    // Only while idle: the mic belongs to speech-to-text while listening, and Vega must not wake itself while speaking.
+    // Only while idle: the mic belongs to speech-to-text while listening, and Gem AI must not wake itself while speaking.
     private fun updateWake() {
         val on = serviceRunning && settings.wakeWord && !listening && _state.value == VegaState.IDLE
         if (on) wake.start() else wake.stop()
@@ -153,7 +153,7 @@ class Assistant(private val app: Context) {
     // Set when "Hey Gem" opened the mic; cleared once anything is heard or the driver taps.
     private var wokenByWakeWord = false
 
-    /** The driver started talking while Vega was speaking: stop Vega and listen. */
+    /** The driver started talking while Gem AI was speaking: stop Gem AI and listen. */
     private fun onBarge() {
         if (_state.value != VegaState.SPEAKING || listening) return
         turn?.cancel()
@@ -166,7 +166,7 @@ class Assistant(private val app: Context) {
         startTurn(text.trim(), TraceLog.begin(text.trim(), "typed"))
     }
 
-    /** Orb tap or steering button: start listening, or finish listening if already on. Interrupts Vega's speech. */
+    /** Orb tap or steering button: start listening, or finish listening if already on. Interrupts Gem AI's speech. */
     fun toggleListening() {
         if (listening) {
             // A second tap, or a recognizer that ignores "stop": end it now (8 Dec, IVI offline: stuck on Listening,
@@ -213,7 +213,7 @@ class Assistant(private val app: Context) {
         val recognizer = stt ?: AndroidSpeechToText(app).also { stt = it }
         listening = true
         updateWake() // hand the mic to speech-to-text
-        // Follow-ups keep CONFIRMING / CHOOSING on the orb so the user knows what Vega is waiting for.
+        // Follow-ups keep CONFIRMING / CHOOSING on the orb so the user knows what Gem AI is waiting for.
         if (!followUp) _state.value = VegaState.LISTENING
         _caption.value = if (followUp) _caption.value.copy(user = "", userFinal = false) else Caption(userFinal = false)
 
@@ -351,7 +351,7 @@ class Assistant(private val app: Context) {
             dialog.pendingContact = null
         }
         // Safety: a new, unrelated command drops the open draft, so a later "yes" can't send a forgotten message.
-        // Misheard speech (escalate) and Vega's own questions about the draft keep it.
+        // Misheard speech (escalate) and Gem AI's own questions about the draft keep it.
         if (dialog.draft != null && decision.lines.none { it is VegaLine.Tool && it.name.startsWith("msg.") || it is VegaLine.Ask || it == VegaLine.Escalate }) {
             dialog.draft = null
         }

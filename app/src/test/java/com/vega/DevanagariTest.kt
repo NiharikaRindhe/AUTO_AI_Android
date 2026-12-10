@@ -20,7 +20,7 @@ class DevanagariTest {
             throw AssertionError("Hindi commands must work offline: $userText")
     }))
 
-    /** What the Hindi recognizer writes → the command Vega runs. */
+    /** What the Hindi recognizer writes → the command Gem AI runs. */
     private fun assertTool(hindi: String, name: String, vararg args: Pair<String, String>) {
         val roman = Devanagari.toRoman(hindi)
         val t = runBlocking { brain.decide(roman, DialogContext()) }.lines.filterIsInstance<VegaLine.Tool>().single()

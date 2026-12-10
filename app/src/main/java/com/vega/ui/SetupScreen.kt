@@ -295,7 +295,7 @@ internal fun ActivityCard(traces: List<TraceLog.Entry>) {
 
 private val STAGE = Regex("""([a-z]+(?:\.[a-z]+)?)@(\d+)ms(?:\((ok|failed)\))?""")
 
-/** Time until Vega had decided and acted; speaking the reply takes longer but isn't waiting time. */
+/** Time until Gem AI had decided and acted; speaking the reply takes longer but isn't waiting time. */
 internal fun responseMs(stages: String): Long? =
     STAGE.findAll(stages).filter { it.groupValues[1] != "spoken" }.maxOfOrNull { it.groupValues[2].toLong() }
 

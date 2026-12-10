@@ -14,9 +14,9 @@ import com.k2fsa.sherpa.onnx.Vad
 import com.k2fsa.sherpa.onnx.VadModelConfig
 
 /**
- * Lets the driver talk over Vega. While Vega speaks, Silero VAD (sherpa-onnx) watches the mic; once it
+ * Lets the driver talk over Gem AI. While Gem AI speaks, Silero VAD (sherpa-onnx) watches the mic; once it
  * hears [MIN_SPEECH_MS] of continuous speech it releases the mic and calls [onInterrupt] on the main thread.
- * VOICE_COMMUNICATION is used so the phone's echo canceller can remove Vega's own voice.
+ * VOICE_COMMUNICATION is used so the phone's echo canceller can remove Gem AI's own voice.
  * Main thread only for start/stop, like [WakeWord].
  */
 class BargeIn(private val context: Context, private val onInterrupt: () -> Unit) {
@@ -108,11 +108,11 @@ class BargeIn(private val context: Context, private val onInterrupt: () -> Unit)
                 var sum = 0.0
                 for (i in 0 until WINDOW) sum += pcm[i].toDouble() * pcm[i]
                 val rms = kotlin.math.sqrt(sum / WINDOW).toFloat() / 32768f
-                // Vega's own voice leaks into the mic, and the VAD hears it as speech. The driver has to be clearly
+                // Gem AI's own voice leaks into the mic, and the VAD hears it as speech. The driver has to be clearly
                 // louder than that echo, which is tracked as a slow average of the level.
                 val gate = maxOf(MIN_LEVEL, ECHO_MARGIN * echo)
                 echo = if (echo == 0f) rms else echo + 0.02f * (rms - echo)
-                // Skip Vega's first word, which the echo canceller hasn't settled on yet.
+                // Skip Gem AI's first word, which the echo canceller hasn't settled on yet.
                 val settled = (System.nanoTime() - startedAt) / 1_000_000 >= SETTLE_MS
                 speechMs = if (settled && rms >= gate && vad.isSpeechDetected()) speechMs + WINDOW * 1000 / RATE else 0
                 if (speechMs >= MIN_SPEECH_MS) interrupted = true
@@ -124,7 +124,7 @@ class BargeIn(private val context: Context, private val onInterrupt: () -> Unit)
         }
         if (interrupted && gen == generation) {
             running = false
-            Log.d(TAG, "Driver interrupted Vega")
+            Log.d(TAG, "Driver interrupted Gem AI")
             main.post { onInterrupt() }
         }
     }
@@ -136,7 +136,7 @@ class BargeIn(private val context: Context, private val onInterrupt: () -> Unit)
         const val THRESHOLD = 0.6f
         const val MIN_SPEECH_MS = 350
         const val SETTLE_MS = 500
-        const val MIN_LEVEL = 0.04f // RMS, 0..1: a driver's voice at the mic is well above this, Vega's echo is not
+        const val MIN_LEVEL = 0.04f // RMS, 0..1: a driver's voice at the mic is well above this, Gem AI's echo is not
         const val ECHO_MARGIN = 4f
     }
 }

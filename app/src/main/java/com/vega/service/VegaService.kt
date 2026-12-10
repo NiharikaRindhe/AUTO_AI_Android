@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * Keeps Vega alive in the background with the orb on screen.
+ * Keeps Gem AI alive in the background with the orb on screen.
  *
  * Test from a PC:
  *   adb shell am start-foreground-service -n com.vega/.service.VegaService -a com.vega.action.TEXT --es text "play hanuman chalisa on youtube"

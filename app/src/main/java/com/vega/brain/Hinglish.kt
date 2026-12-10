@@ -1,10 +1,10 @@
 package com.vega.brain
 
 /**
- * Vega answers in the driver's language. Speech recognition writes Hinglish in Roman letters, and the
+ * Gem AI answers in the driver's language. Speech recognition writes Hinglish in Roman letters, and the
  * Indian English voice reads Roman Hinglish well, so replies stay in Roman letters too (no Devanagari).
  *
- * [detect] decides per turn; [translate] rewrites Vega's fixed English replies. Names, places, song titles
+ * [detect] decides per turn; [translate] rewrites Gem AI's fixed English replies. Names, places, song titles
  * and message text pass through unchanged. A sentence without a Hinglish version stays in English.
  */
 object Hinglish {

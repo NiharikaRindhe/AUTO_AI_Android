@@ -91,7 +91,7 @@ object HinglishRules {
         rule("""(?:vega\s+)?(?:suprabhat|shubh\s+prabhat|good\s+morning\s+ji)(?:\s+vega)?""") { say("Suprabhat! Bataiye, aaj kahan chalein?") },
         rule("""(?:vega\s+)?(?:namaste|namaskar|pranam)(?:\s+(?:ji|vega))?""") { say("Namaste! Bataiye, main kya madad karoon?") },
         rule("""(?:vega\s+)?(?:shubh\s+ratri)(?:\s+vega)?""") { say("Shubh ratri! Aaram se ghar pahunchiye.") },
-        // Tired at the wheel: a break, never a claim that Vega changed something.
+        // Tired at the wheel: a break, never a claim that Gem AI changed something.
         rule(""".*\b(?:thak\s+(?:gayi|gaya|gaye|chuki|chuka)|thakaan|thakan|neend\s+(?:aa\s+rahi|aa\s+raha|aa\s+gayi)|neend\s+aa\s+rahi)\b.*""") {
             say("Thoda break le lijiye, safety pehle. Boliye 'paas mein chai dhoondo', main jagah dhoondh doongi.")
         },

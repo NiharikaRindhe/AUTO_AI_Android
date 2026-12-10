@@ -1,7 +1,7 @@
 package com.vega.llm
 
 /**
- * One line of Vega's command format:
+ * One line of Gem AI's command format:
  *
  *   line := <t>tool key=value…</t> | <say>text</say> | <ask>question</ask> | <esc/>
  */

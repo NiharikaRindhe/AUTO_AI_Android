@@ -8,7 +8,7 @@ import android.util.Log
 import com.vega.ui.MainActivity
 
 /**
- * Starts Vega and greets the driver when the head unit boots. Many head units don't reboot on ignition;
+ * Starts Gem AI and greets the driver when the head unit boots. Many head units don't reboot on ignition;
  * the vendor's ACC on/off broadcasts (found on day 1) should also be routed to GREET and GOODBYE.
  *
  * Android gives a microphone service started from the background (like here, at boot) only silence, so

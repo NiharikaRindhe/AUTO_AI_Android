@@ -1,18 +1,18 @@
-# Vega — What Works Fully Offline
+# Gem AI — What Works Fully Offline
 
 - Checked against the app code on 25 Nov 2026.
-- "Offline" means no internet, no Vega server and no cloud service.
+- "Offline" means no internet, no Gem AI server and no cloud service.
 - Every row runs on the device itself.
 
 ## Works completely offline
 
-| # | Feature | What Vega does | English examples | Hinglish examples | Notes |
+| # | Feature | What Gem AI does | English examples | Hinglish examples | Notes |
 |---|---|---|---|---|---|
-| 1 | Wake word | Starts listening on "Hello Vega" | "Hello Vega" | — | sherpa-onnx keyword spotter, on the device |
-| 2 | Interrupt Vega | Stops talking when the driver speaks | Speak while Vega is talking | Speak while Vega is talking | Voice detection on the device |
+| 1 | Wake word | Starts listening on "Hey Gem" | "Hey Gem" | — | sherpa-onnx keyword spotter, on the device |
+| 2 | Interrupt Gem AI | Stops talking when the driver speaks | Speak while Gem AI is talking | Speak while Gem AI is talking | Voice detection on the device |
 | 3 | Greetings and small talk | Fixed replies, no LLM | "hi", "hello", "how are you", "who are you", "what's your name", "good morning", "tell me a joke", "thank you" | "namaste", "suprabhat", "shubh ratri", "aap kaise ho", "kya haal hai", "aap kaun ho", "shukriya", "dhanyavaad" | Replies are fixed lines |
 | 4 | Tiredness | Suggests a break | — | "main thak gaya hoon", "neend aa rahi hai" | Reply: "Thoda break le lijiye, safety pehle." |
-| 5 | Help | Lists what Vega can do | "help", "what can you do", "what can I say" | "aap kya kar sakti ho" | — |
+| 5 | Help | Lists what Gem AI can do | "help", "what can you do", "what can I say" | "aap kya kar sakti ho" | — |
 | 6 | Stop / cancel | Ends the current request | "stop", "cancel", "never mind", "forget it" | "ruko", "rehne do", "chhodo", "kuch nahi" | — |
 | 7 | AC on / off | Turns the AC on or off | "turn on the AC", "AC off", "switch off the AC" | "AC chalu karo", "AC band kar do" | Car controls are simulated until the CAN-box SDK |
 | 8 | AC temperature | Sets or changes the temperature | "set the AC to 22", "temperature 24 degrees", "make it cooler", "warm up the car" | "AC 22 par kar do", "temperature 24 karo", "AC thoda kam karo", "car ko thanda karo" | Simulated |
@@ -33,7 +33,7 @@
 | 23 | Privacy mode | Sets whether messages may be read aloud | "privacy on", "privacy off", "ask before reading messages" | — | — |
 | 24 | Several commands at once | Splits one sentence into commands | "open the window halfway and switch off the AC" | "khidki kholo aur AC band karo" | Every part must be understood |
 | 25 | Car manual questions | Searches the bundled Nano manual and reads the page | "what tyre pressure should I keep" (p89), "which petrol should I use" (p94), "how do I open the bonnet" (p42), "how do I change a blown fuse" (p74), "the engine is overheating" (p22) | — | Text search only; see limits below |
-| 26 | Vega's voice | Speaks the reply | Every reply | Every reply | Only if an offline voice is installed on the device |
+| 26 | Gem AI's voice | Speaks the reply | Every reply | Every reply | Only if an offline voice is installed on the device |
 | 27 | Speech recognition | Turns speech into text | Every command | Every command | Only if the on-device English (India) pack is installed; not yet tested with internet off |
 
 ## Works without internet but needs mobile signal
@@ -42,11 +42,11 @@
 |---|---|---|---|---|
 | 1 | Phone calls | "call Testperson", "dial 9876543210", "give Testperson a call" | "Testperson ko call karo", "Testperson ko phone lagao" | Needs a SIM and signal |
 | 2 | Answer / reject / end calls | "answer", "pick up", "reject the call", "hang up" | — | Needs a SIM and signal |
-| 3 | Send an SMS | "send an SMS to Testperson saying I'm late", then "send it" | "Testperson ko SMS pe message bhejo ki main late hoon", "haan bhej do" | Sent directly by Vega |
+| 3 | Send an SMS | "send an SMS to Testperson saying I'm late", then "send it" | "Testperson ko SMS pe message bhejo ki main late hoon", "haan bhej do" | Sent directly by Gem AI |
 
 ## Understood offline, but the action needs internet
 
-- Navigation: "take me to Hadapsar station", "ghar le chalo", "nearest petrol pump". Vega opens Google Maps; routing needs data unless the area is downloaded in Maps.
+- Navigation: "take me to Hadapsar station", "ghar le chalo", "nearest petrol pump". Gem AI opens Google Maps; routing needs data unless the area is downloaded in Maps.
 - Traffic: "how is the traffic to office". Needs Maps data.
 - Song search: "play Kesariya on YouTube", "Spotify pe Arijit ke gaane chalao". YouTube and Spotify need internet.
 - WhatsApp, Telegram and Instagram messages: the draft is made offline; delivery needs internet.
@@ -54,9 +54,9 @@
 
 ## Needs internet (not offline)
 
-- General questions and conversation: "who is the CM of Maharashtra", "tell me about the Eiffel Tower". Offline, Vega says it needs the internet.
+- General questions and conversation: "who is the CM of Maharashtra", "tell me about the Eiffel Tower". Offline, Gem AI says it needs the internet.
 - News: "what is the latest news", "aaj ki khabar sunao".
-- Car-help conversations with follow-up questions (for example the oil-check flow). These run on the Vega server.
+- Car-help conversations with follow-up questions (for example the oil-check flow). These run on the Gem AI server.
 
 ## Offline limits to know
 

@@ -9,7 +9,7 @@ from .manual import build_index
 
 
 def main():
-    p = argparse.ArgumentParser(description="Index a car manual (PDF, .txt or .md) for Vega.")
+    p = argparse.ArgumentParser(description="Index a car manual (PDF, .txt or .md) for Gem AI.")
     p.add_argument("manual", type=Path)
     p.add_argument("--car", required=True, help="short name the app sends, e.g. 'sample' or 'nexon-2024'")
     args = p.parse_args()

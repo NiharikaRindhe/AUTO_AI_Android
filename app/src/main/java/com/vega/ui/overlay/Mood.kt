@@ -2,7 +2,7 @@ package com.vega.ui.overlay
 
 import com.vega.brain.VegaState
 
-/** The face Vega's orb shows. Chosen from what Vega is doing and what the last reply says. */
+/** The face Gem AI's orb shows. Chosen from what Gem AI is doing and what the last reply says. */
 enum class Mood { NEUTRAL, LISTENING, THINKING, TALKING, HAPPY, CURIOUS, SAD, CONCERNED, SLEEPY }
 
 private val SORRY = Regex("""\b(sorry|couldn't|can't|cannot|unable|not available|didn't catch|no internet|offline|failed)\b""", RegexOption.IGNORE_CASE)

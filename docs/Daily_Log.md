@@ -34,6 +34,7 @@ Newest first.
 - Moved the unused 9 Dec speech models (assets/asr, asr-en, ~258 MB) out of the app to D:/VegaTest/leftovers-9Dec so they are not packed into the APK.
 - Fresh APK from the current (rolled-back) code: D:/VegaTest/apk-share/GemAI-10Dec-stable.apk (153 MB), all tests pass.
 - Pushed all work since 20 Nov to GitHub (commit bb476f5, 105 files); key scan clean; screenshots and PDF left out.
+- Renamed Vega → Gem AI in all docs, README, comments, messages and the guide file name ("Gem AI Implementation Guide.md"); old wake word mentions now say "Hey Gem". Code names (com.vega, VegaService, vega_server, log tag "Vega") kept so the app does not need a reinstall. Past log entries left as history. Tests pass; APK rebuilt.
 
 ---
 

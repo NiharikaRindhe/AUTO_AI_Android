@@ -47,7 +47,7 @@ class MessageActions(
         )
         // "… I am coming late today on whatsapp": the app said at the end is the channel, not part of the message.
         val (body, appAtEnd) = appAtEnd(spokenBody)
-        // Never picked by Vega: no app named means Vega asks (startDraft).
+        // Never picked by Gem AI: no app named means Gem AI asks (startDraft).
         val channel = (tool.arg("app")?.takeIf { it in CHANNELS } ?: appAtEnd).orEmpty()
         // Say so now, not after the driver has dictated and confirmed the whole message.
         if (channel.isNotEmpty() && channel != "sms" && installedPackage(channel) == null) {

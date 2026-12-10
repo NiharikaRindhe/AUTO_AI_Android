@@ -99,7 +99,7 @@ class AndroidSpeechToText(private val context: Context) : SpeechToText {
         }.getOrDefault(emptyList())
 
     /**
-     * The speech service went away (e.g. Google updated it while Vega was running) and the old connection is dead.
+     * The speech service went away (e.g. Google updated it while Gem AI was running) and the old connection is dead.
      * First a fresh connection; if that fails too, the next recognition app (online), kept for later turns.
      */
     private fun reconnect(error: Int): Boolean {

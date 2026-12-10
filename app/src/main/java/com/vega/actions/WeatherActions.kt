@@ -18,7 +18,7 @@ import java.util.Locale
 
 /**
  * "weather today / kal ka mausam / weather in Mumbai": Open-Meteo (free, no key) straight from the car's own
- * internet, so it works without the Vega server. Only coordinates or the asked city name leave the car.
+ * internet, so it works without the Gem AI server. Only coordinates or the asked city name leave the car.
  */
 class WeatherActions(private val context: Context) {
 

@@ -24,7 +24,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Vega's copper orb with a small face. The orb breathes when idle, swells with the driver's voice while
+ * Gem AI's copper orb with a small face. The orb breathes when idle, swells with the driver's voice while
  * listening and bobs while speaking; the eyes show a [Mood] picked from the state and the last reply.
  * Shared by the app and the floating overlay. Hidden views stop animating; frames are capped at about 30 fps.
  */
@@ -39,7 +39,7 @@ class CopperOrbView(context: Context) : View(context) {
             syncAnimation()
             invalidate()
         }
-    /** Vega's last reply and the driver's last words; they choose the expression while speaking. */
+    /** Gem AI's last reply and the driver's last words; they choose the expression while speaking. */
     var reply = ""
     var heard = ""
     var level = 0f

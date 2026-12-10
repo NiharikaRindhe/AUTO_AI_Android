@@ -3,14 +3,14 @@
 ## Core assistant
 1. Always-on background assistant
 2. Wake by orb tap or steering button
-3. Wake word "Hello Vega"
+3. Wake word "Hey Gem"
 4. Voice detection (end of speech)
 5. Live speech-to-text with captions
 6. Contact names boosted in speech-to-text
 7. Spoken replies
 8. Male / female voice
-9. Music lowers while Vega listens or talks
-10. Interrupt Vega by tapping the orb
+9. Music lowers while Gem AI listens or talks
+10. Interrupt Gem AI by tapping the orb
 11. Follow-up listening after a question
 12. Welcome and goodbye
 

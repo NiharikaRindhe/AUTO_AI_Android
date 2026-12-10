@@ -1,4 +1,4 @@
-"""Vega server: conversation and car-manual answers for the in-car app.
+"""Gem AI server: conversation and car-manual answers for the in-car app.
 
 The app's own rules still handle car commands instantly and offline; it sends here only what they don't
 understand. The LLM key stays on this server, never in the APK.
@@ -25,7 +25,7 @@ from .prompt import CAR_WORDS, build_messages, to_vega_dsl
 log = logging.getLogger("vega")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
-app = FastAPI(title="Vega server", version="0.1.0")
+app = FastAPI(title="Gem AI server", version="0.1.0")
 llm = LlmClient(settings)
 CAR_NAME = re.compile(r"^[a-z0-9_-]{1,40}$")
 

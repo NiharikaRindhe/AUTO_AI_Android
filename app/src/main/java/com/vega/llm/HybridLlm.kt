@@ -8,8 +8,8 @@ import com.vega.knowledge.ManualSearch
 
 /**
  * Local patterns first: car commands stay instant and work offline. What they can't handle goes to the
- * online model, and so does small talk, so Vega answers naturally instead of with a canned line.
- * If the online model fails, the local answer stands (canned small talk), or Vega says it's offline.
+ * online model, and so does small talk, so Gem AI answers naturally instead of with a canned line.
+ * If the online model fails, the local answer stands (canned small talk), or Gem AI says it's offline.
  */
 class HybridLlm(
     private val local: LlmEngine,
@@ -47,7 +47,7 @@ class HybridLlm(
         // Offline, only real car questions: "I do not remember" got a manual page about CD-player humidity.
         if (manual != null && !online && carQuestion) {
             val answer = manual.answer(userText)
-            // The manual's "no confident match" only answers car questions. Anything else Vega didn't understand
+            // The manual's "no confident match" only answers car questions. Anything else Gem AI didn't understand
             // ("hai please open whatsapp", a song title) goes on to the chat model instead of a manual apology.
             if (answer != null && (carQuestion || answer.text != manual.missingAnswer(hinglish).text)) return fromManual(answer)
             // A chat model without web evidence must not invent car specifications or repairs.

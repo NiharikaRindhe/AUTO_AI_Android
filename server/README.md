@@ -1,9 +1,9 @@
-# Vega server
+# Gem AI server
 
-Conversation and car-manual answers (RAG) for the Vega app. Car commands stay in the app's rules.
+Conversation and car-manual answers (RAG) for the Gem AI app. Car commands stay in the app's rules.
 
 **What it does**
-- `POST /v1/chat`: finds the manual sections that match the question, asks the LLM, returns Vega's command format.
+- `POST /v1/chat`: finds the manual sections that match the question, asks the LLM, returns Gem AI's command format.
 - The LLM may chat, answer from the manual, and use comfort commands (AC, windows, lights, media, navigation, volume).
 - It never calls or messages anyone; those stay with the app's rules, which always ask for confirmation.
 - A command is kept only if the driver's words are about it; others are dropped.

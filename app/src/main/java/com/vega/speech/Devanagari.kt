@@ -4,10 +4,10 @@ package com.vega.speech
  * Hindi in two scripts.
  *
  * [toRoman]: the Hindi recognizer (hi-IN) writes Devanagari, even for English words ("एसी ऑन कर दो"), but
- * Vega's rules match Roman Hinglish ("ac on kar do"). Common words come from a word list spelled the way
+ * Gem AI's rules match Roman Hinglish ("ac on kar do"). Common words come from a word list spelled the way
  * the rules expect; anything else (names, places) is transliterated by sound.
  *
- * [forSpeech]: Vega's Hinglish replies are written in Roman letters for the screen. The Hindi voice reads
+ * [forSpeech]: Gem AI's Hinglish replies are written in Roman letters for the screen. The Hindi voice reads
  * Devanagari properly, so the Hindi words are swapped back for speaking; English words stay as they are.
  */
 object Devanagari {
@@ -200,7 +200,7 @@ object Devanagari {
         "यूटुब" to "youtube", "यूट्यूब" to "youtube", "यूटूब" to "youtube", "गैस" to "gas", "वेगा" to "vega", "ड्राइव" to "drive", "ब्लूटूथ" to "bluetooth", "रेडियो" to "radio",
     ).associate { (dev, roman) -> key(dev) to roman }
 
-    // Roman Hinglish → Devanagari, for speaking Vega's replies. English words are left for the voice to read in English.
+    // Roman Hinglish → Devanagari, for speaking Gem AI's replies. English words are left for the voice to read in English.
     private val SPEAK: Map<String, String> = mapOf(
         "hai" to "है", "hain" to "हैं", "ho" to "हो", "hoga" to "होगा", "hoon" to "हूँ", "kar" to "कर", "diya" to "दिया",
         "di" to "दी", "do" to "दो", "doon" to "दूँ", "par" to "पर", "pe" to "पे", "ki" to "की", "ka" to "का", "ke" to "के",

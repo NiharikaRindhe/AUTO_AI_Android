@@ -1,6 +1,6 @@
-# Vega
+# Gem AI
 
-Offline voice assistant for an Android 14 car head unit. See `Vega Implementation Guide.md` and `docs/Vega_Features.md`.
+Offline voice assistant for an Android 14 car head unit. See `Gem AI Implementation Guide.md` and `docs/AutoAI_Features.md`.
 
 ## Build
 
@@ -10,9 +10,9 @@ Offline voice assistant for an Android 14 car head unit. See `Vega Implementatio
 
 ## First run on the device
 
-1. Open Vega → **Permissions** → allow all.
-2. **Allow overlay** → enable Vega.
-3. **Start Vega**. The orb appears bottom-right. Tap it and speak, or type a command on the setup screen.
+1. Open Gem AI → **Permissions** → allow all.
+2. **Allow overlay** → enable Gem AI.
+3. **Start Gem AI**. The orb appears bottom-right. Tap it and speak, or type a command on the setup screen.
 
 ## Test from a PC
 
@@ -20,7 +20,7 @@ Offline voice assistant for an Android 14 car head unit. See `Vega Implementatio
 adb shell am start-foreground-service -n com.vega/.service.VegaService -a com.vega.action.TEXT --es text "take me to pune railway station"
 adb shell am start-foreground-service -n com.vega/.service.VegaService -a com.vega.action.TALK
 adb pull /sdcard/Android/data/com.vega/files/vega-trace.log
-adb logcat -s Vega
+adb logcat -s Vega   # log tag is still "Vega" inside the code
 ```
 
 ## Code map
@@ -46,7 +46,7 @@ The app includes searchable text from the supplied 136-page Nano PDF. Car questi
 
 Try: **"What tyre pressure should I keep?"**, **"The engine is overheating"**, or **"My engine will not start"**. Replies quote related manual text; they do not establish the exact fault. Text lookup is English. Offline voice still requires an installed offline speech pack and voice on the device. Scanned pages and figures require separate OCR/interpretation.
 
-Offline, the app answers car questions from this local manual. Online, car questions go to the Vega server (manual search plus conversation), general questions get a Wikipedia summary (through DuckDuckGo) and news gets Google News headlines, and the app fetches the weather itself from Open-Meteo. None of these need an API key.
+Offline, the app answers car questions from this local manual. Online, car questions go to the Gem AI server (manual search plus conversation), general questions get a Wikipedia summary (through DuckDuckGo) and news gets Google News headlines, and the app fetches the weather itself from Open-Meteo. None of these need an API key.
 
 To prepare another PDF on Windows, use the configured Python environment and rebuild the app:
 
@@ -58,9 +58,9 @@ The car ID must equal `vega.car` in `local.properties` (default: `sample`). Prep
 
 ## Window follow-up corrections
 
-Vega remembers the recent window request locally for up to two minutes, until another topic starts:
+Gem AI remembers the recent window request locally for up to two minutes, until another topic starts:
 
-- Say **"open the windows"**, then **"not all"**. Vega asks which windows you mean.
+- Say **"open the windows"**, then **"not all"**. Gem AI asks which windows you mean.
 - Answer **"only mine"**, **"the passenger window"**, **"the front ones"**, or a specific rear window.
 - Say **"open the windows but not all"** to ask for a selection before any window changes.
 - Say **"cancel"** to stop the clarification without further changes.

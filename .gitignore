@@ -21,7 +21,7 @@ models/**/*.bin
 # Voice-activity model (0.6 MB) ships inside the APK
 !app/src/main/assets/vad/*.onnx
 
-# Vega server: secrets and generated manual index
+# Gem AI server: secrets and generated manual index
 server/.env
 server/index/
 __pycache__/
