@@ -33,6 +33,7 @@ Newest first.
 - Decision: app stays as it is (Google speech + cloud online, rules + manual cards offline). Nothing new added; Shruti is only a report for now.
 - Moved the unused 9 Dec speech models (assets/asr, asr-en, ~258 MB) out of the app to D:/VegaTest/leftovers-9Dec so they are not packed into the APK.
 - Fresh APK from the current (rolled-back) code: D:/VegaTest/apk-share/GemAI-10Dec-stable.apk (153 MB), all tests pass.
+- Pushed all work since 20 Nov to GitHub (commit bb476f5, 105 files); key scan clean; screenshots and PDF left out.
 
 ---
 
