@@ -151,7 +151,10 @@ object SimpleRules {
 
         add(tool("call.answer"), "answer", "answer it", "answer the call", "answer call", "pick up", "pick up the call", "accept the call", "accept call")
         add(tool("call.reject"), "reject", "reject it", "reject the call", "reject call", "decline", "decline the call")
-        add(tool("call.end"), "hang up", "end call", "end the call", "cut the call", "cut the phone", "disconnect")
+        add(tool("call.end"), "hang up", "end call", "end the call", "cut the call", "cut the phone", "disconnect",
+            // "phone rakh do" tried to call someone named "rakh do" (8 Dec).
+            "phone rakh do", "phone rakho", "call rakh do", "phone kaat do", "call kaat do", "phone kato", "call kato",
+            "phone band karo", "call band karo", "call khatam karo", "phone khatam karo", "phone rakh dijiye", "call kaat dijiye")
 
         add(tool("msg.read"), "read my messages", "read messages", "read my last message", "read the message")
         add(tool("privacy.set", "mode" to "on"), "privacy on", "privacy mode on", "turn on privacy", "turn on privacy mode", "enable privacy")
@@ -180,11 +183,11 @@ object SimpleRules {
         add(tool("car.status", "what" to "doors"), "darwaze band hain kya", "koi darwaza khula hai kya", "saare darwaze band hain", "darwaza khula hai kya")
         add(tool("car.status", "what" to "climate"), "ac chalu hai kya", "ac ka temperature kya hai", "ac kitne par hai",
             "ac ka status kya hai", "ac ka status", "ac status kya hai", "ac ka haal kya hai")
-        add(VegaLine.Say("Koi baat nahi!"), "shukriya", "dhanyavaad", "dhanyawad", "thank you ji", "shukriya vega", "dhanyavaad vega")
+        add(VegaLine.Say("Koi baat nahi!"), "shukriya", "dhanyavaad", "dhanyawad", "thank you ji", "shukriya vega", "dhanyavaad vega", "shukriya gem", "dhanyavaad gem")
         add(VegaLine.Say("Theek hai."), "ruko", "rehne do", "kuch nahi", "chhodo", "chodo")
 
         add(tool("help"), "help", "what can you do", "what can i say")
-        add(VegaLine.Say("You're welcome!"), "thank you", "thanks", "thank you vega", "thanks vega")
+        add(VegaLine.Say("You're welcome!"), "thank you", "thanks", "thank you vega", "thanks vega", "thank you gem", "thanks gem")
         add(VegaLine.Say("Okay."), "stop", "cancel", "never mind", "nevermind", "forget it", "nothing")
     }
 }

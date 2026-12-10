@@ -89,7 +89,16 @@ def _keep_warm():
 
 @app.on_event("startup")
 def start_keep_warm():
-    threading.Thread(target=_keep_warm, name="keep-warm", daemon=True).start()
+    if settings.keep_warm:
+        threading.Thread(target=_keep_warm, name="keep-warm", daemon=True).start()
+
+
+DRIVER_NAME = re.compile(r"\bdrv=\S+")
+
+
+def private_ctx(ctx: str) -> str:
+    """The cloud model never sees who is driving: older apps still send the first name in the context."""
+    return DRIVER_NAME.sub("drv=Driver", ctx)
 
 
 @app.get("/health")
@@ -116,7 +125,7 @@ def chat(req: ChatRequest, device: str = Depends(require_device)):
         found = web.lookup(req.text, kind) if kind else None
         t1 = time.perf_counter()
         history = [t.model_dump() for t in req.history[-settings.max_history:]]
-        raw = llm.chat(build_messages(req.text, req.ctx, req.driver, hits, history, found))
+        raw = llm.chat(build_messages(req.text, private_ctx(req.ctx), "", hits, history, found))
     except LlmError as e:
         log.error("llm failed: %s", e)
         raise HTTPException(status_code=503, detail="assistant unavailable") from e

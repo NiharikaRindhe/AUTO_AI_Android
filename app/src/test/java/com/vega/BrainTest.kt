@@ -66,6 +66,10 @@ class BrainTest {
             tool("media.search", "app" to "youtube", "query" to "Hanuman Chalisa"),
             decide("Hey Vega, play Hanuman Chalisa on YouTube").lines.single(),
         )
+        assertEquals(
+            tool("media.search", "app" to "youtube", "query" to "Hanuman Chalisa"),
+            decide("Hey Gem, play Hanuman Chalisa on YouTube").lines.single(),
+        )
     }
 
     private fun assertAllMean(expected: VegaLine, vararg phrasings: String) {

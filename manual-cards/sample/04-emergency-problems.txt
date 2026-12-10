@@ -1,0 +1,265 @@
+# Emergencies (flat tyre, jump start, towing) and troubleshooting.
+
+## warning_triangle | 61
+Q: where do I put the warning triangle
+Q: how far behind should the triangle be
+Q: car broke down on the road
+Q: my car stopped in the middle of the road
+Q: where is the warning triangle kept
+Q: where is the reflector triangle
+Q: gaadi kharab ho gayi road par kya karun
+Q: triangle kahan rakha hai
+A: Turn on the hazard lights. The warning triangle is in a bag behind the rear seat backrest; place it at least 50 metres behind the car, or 150 metres on a highway.
+AH: Hazard light on kijiye. Warning triangle rear seat ke peeche ek bag mein hai, use gaadi se kam se kam 50 metre peeche rakhiye, highway par 150 metre.
+
+## flat_tyre | 62
+Q: I have a flat tyre
+Q: tyre got punctured
+Q: what to do if a tyre bursts
+Q: tyre puncture ho gaya
+Q: tyre phat gaya kya karun
+A: Slow down gently and stop on firm, level ground away from traffic. Put on the parking brake and hazard lights, and place the warning triangle 50 metres behind. Don't drive on the flat tyre.
+AH: Dheere se speed kam karke traffic se door samtal jagah rukiye. Handbrake aur hazard light lagaiye, aur triangle 50 metre peeche rakhiye. Flat tyre par mat chalaiye.
+
+## change_tyre | 63
+Q: how do I change a tyre
+Q: steps to fit the spare wheel
+Q: tyre kaise badlein
+Q: stepney kaise lagayein
+A: Block the opposite wheel, loosen the wheel bolts a little, then jack up at the jacking point until the tyre is off the ground. Remove the bolts, fit the spare, hand tighten, lower the jack and tighten the bolts fully.
+AH: Ulti taraf ke pahiye ko rokiye, bolt thode dheele kijiye, phir jacking point par jack lagakar tyre uthaiye. Bolt nikaal kar stepney lagaiye, haath se kasiye, jack neeche karke bolt poore kas dijiye.
+
+## jacking_points | 63
+Q: where do I put the jack
+Q: jacking point location
+Q: jack kahan lagaun
+A: Place the jack between the two dimple marks on the side of the car, near the wheel you're lifting. Never get under a car held only by the jack.
+AH: Jack ko gaadi ki side par do nishaanon ke beech, uthaane wale pahiye ke paas lagaiye. Sirf jack par tiki gaadi ke neeche kabhi mat jaaiye.
+
+## jack | 63
+Q: where is the jack
+Q: jack location
+Q: how to take out the jack
+Q: jack kahan hai
+A: The jack is under the co-driver's seat. Turn its wing bolt anticlockwise to release it.
+AH: Jack co-driver ki seat ke neeche hai. Uska wing bolt ulta ghumakar nikaaliye.
+
+## spare_wheel | 63
+Q: where is the spare wheel
+Q: where is the stepney
+Q: spare tyre location
+Q: stepney kahan hai
+Q: where is the extra wheel
+Q: spare tyre kahan hai
+A: The spare wheel is inside the front hood. Open the hood and turn the mounting screw anticlockwise by hand to take it out.
+AH: Stepney front hood ke andar hai. Hood kholkar screw ko haath se ulta ghumaiye aur nikaal lijiye.
+
+## spare_speed | 62
+Q: how fast can I drive on the spare tyre
+Q: spare tyre is smaller than the rear tyre
+Q: stepney par kitni speed chalayein
+A: The spare matches the front tyres, which are narrower than the rear ones. On the rear, keep to 40 to 60 km per hour, drive gently on turns, and replace it with a proper tyre soon.
+AH: Stepney aage ke tyre jaisi hai, jo peeche se patli hai. Peeche lagi ho to 40 se 60 ki speed rakhiye, mod par dheere, aur jaldi sahi tyre lagwaiye.
+
+## tools | 63
+Q: where is the wheel spanner
+Q: where is the tool kit
+Q: where is the tow hook
+Q: spanner kahan hai
+A: The wheel spanner and tow hook are behind the rear seat, on the engine cover mat. The jack is under the co-driver's seat.
+AH: Wheel spanner aur tow hook rear seat ke peeche, engine cover ki mat par hain. Jack co-driver ki seat ke neeche hai.
+
+## jump_start | 66
+Q: battery is dead
+Q: how do I jump start the car
+Q: car won't start battery flat
+Q: battery down ho gayi
+Q: doosri gaadi se kaise start karein
+Q: battery khatam ho gayi
+Q: battery is flat
+A: Use another car's 12 volt battery. Connect plus to plus, then the good battery's minus to bare metal on your engine, never to the flat battery's minus. Start the car, then remove the leads in reverse order.
+AH: Doosri gaadi ki 12 volt battery lijiye. Plus ko plus se jodiye, phir achhi battery ka minus aapke engine ki khuli dhaatu se, flat battery ke minus se kabhi nahi. Start karke ulte kram mein taar hataiye.
+
+## jump_start_tips | 65
+Q: how long should I crank when jump starting
+Q: jump start safety
+Q: jump start ke baad kya karein
+A: Switch off everything electrical, try starting for no more than 15 seconds, waiting a minute between tries. Once it starts, let both cars idle about 3 minutes before removing the leads.
+AH: Saari electrical cheezein band kijiye, 15 second se zyada self mat maariye aur har koshish ke beech ek minute rukiye. Start hone ke baad dono gaadiyan 3 minute idle chalakar taar hataiye.
+
+## towing | 66
+Q: how should the car be towed
+Q: can I tow with a rope
+Q: towing speed
+Q: gaadi ko tow kaise karein
+A: A tow truck is best; otherwise use a rigid tow bar, not a rope. Turn on the hazard lights on both cars, keep the engine idling if possible for the brakes, and stay at 20 to 30 km per hour.
+AH: Tow truck sabse achha hai, warna rassi nahi, rigid tow bar use kijiye. Dono gaadiyon ki hazard light on rakhiye, ho sake to engine idle rakhiye, aur 20 se 30 ki speed.
+
+## tow_hook | 67
+Q: how do I fit the tow hook
+Q: where does the towing hook go
+Q: tow hook kahan lagta hai
+A: Take the hook and spanner from the tool kit, remove the cover on the front bumper, screw the hook in clockwise and tighten it with the spanner.
+AH: Tool kit se hook aur spanner nikaaliye, front bumper ka cover hataiye, hook seedha ghumakar lagaiye aur spanner se kas dijiye.
+
+## no_crank | 69
+Q: engine is not cranking
+Q: nothing happens when I turn the key
+Q: car just clicks and does not start
+Q: self nahi lag raha
+Q: chabi ghumane par kuch nahi hota
+Q: car is completely dead when I turn the key
+A: If the engine doesn't crank, the battery is usually flat or its connections are loose. Tighten the battery terminals, or jump start it from another car's 12 volt battery.
+AH: Engine crank na ho to aksar battery down hai ya uske terminal dheele hain. Terminal kas dijiye, ya doosri gaadi ki 12 volt battery se jump start kijiye.
+
+## no_start | 69
+Q: engine cranks but won't start
+Q: car is not starting
+Q: engine turns over but doesn't fire
+Q: gaadi start nahi ho rahi
+Q: self lagta hai par start nahi hoti
+Q: starter turns but engine does not start
+A: Turn the key off, wait 2 minutes and try again with the clutch pressed. If it cranks but won't start, check there's fuel; it can also be a blown fuel pump fuse or a choked fuel filter.
+AH: Key band karke 2 minute rukiye aur clutch dabakar phir try kijiye. Crank ho par start na ho to petrol check kijiye, fuel pump ka fuse ya fuel filter bhi ho sakta hai.
+
+## poor_pickup | 69
+Q: car has poor pickup
+Q: car feels slow and weak
+Q: engine has no power
+Q: gaadi pickup nahi le rahi
+Q: engine feels weak
+Q: car is not pulling
+A: Low pickup is often a clogged air or fuel filter, a loose accelerator cable, a slipping clutch or dragging brakes. Get it checked at a service centre.
+AH: Pickup kam ho to aksar air ya fuel filter band hota hai, accelerator cable dheela, clutch slip ya brake jam rahe hote hain. Service centre par check karwaiye.
+
+## no_acceleration | 69
+Q: car does not accelerate
+Q: pressing the accelerator does nothing
+Q: race dene par gaadi nahi bhaagti
+A: That's usually a broken accelerator cable or a choked fuel filter. Please get it to a service centre.
+AH: Aksar accelerator cable toot jaata hai ya fuel filter band hota hai. Service centre le jaiye.
+
+## belt_squeal | 69
+Q: squealing noise from the engine
+Q: belt making noise
+Q: engine se cheekhne ki awaaz aa rahi hai
+A: A squeal is usually a loose or glazed drive belt. Get the belt tightened or replaced.
+AH: Cheekhne ki awaaz aksar belt dheeli ya ghisi hone se aati hai. Belt kaswa lijiye ya badalwa lijiye.
+
+## clutch_slip | 70
+Q: clutch is slipping
+Q: engine revs but car doesn't speed up
+Q: clutch making noise
+Q: clutch slip ho raha hai
+A: A slipping clutch can be wrong pedal travel, a rusty clutch cable or oil on the clutch plate. A noisy clutch needs a check too. Get it looked at by a service centre.
+AH: Clutch slip ho to pedal ki setting, jang laga cable ya plate par oil ho sakta hai. Awaaz aaye tab bhi check zaroori hai. Service centre par dikhaiye.
+
+## hard_gear | 70
+Q: gears are hard to shift
+Q: gear not going in smoothly
+Q: gearbox making noise
+Q: gear daalne mein dikkat ho rahi hai
+A: Hard shifting usually means low gearbox oil or a clutch that needs adjusting. A noisy gearbox can be low oil or worn bearings. Get it checked soon.
+AH: Gear mushkil se lage to aksar gearbox oil kam hai ya clutch adjust karna hai. Gearbox se awaaz aaye to oil ya bearing ho sakti hai. Jaldi check karwaiye.
+
+## brakes_weak | 70
+Q: brakes are not working properly
+Q: brake pedal goes too deep
+Q: brakes feel spongy
+Q: brake kam lag rahe hain
+Q: brake pedal neeche tak chala jaata hai
+A: Weak brakes usually mean low brake fluid, air in the brake lines or worn linings. Drive slowly and get them fixed right away; if they fail, use the parking brake to slow down.
+AH: Brake kam lagein to aksar brake fluid kam, lines mein hawa ya lining ghisi hoti hai. Dheere chalaiye aur turant theek karwaiye, fail hon to handbrake se roko.
+
+## brake_pull | 71
+Q: car pulls to one side when braking
+Q: brakes pulling left
+Q: brake lagane par gaadi ek taraf jaati hai
+A: That's usually oil on one brake lining, unevenly worn brake shoes or a loose part on one side. Get it checked soon.
+AH: Aksar ek taraf ki lining par oil, brake shoe barabar na ghise hon ya koi part dheela ho. Jaldi check karwaiye.
+
+## brake_noise | 71
+Q: brakes are squealing
+Q: noise when I brake
+Q: brake lagane par awaaz aati hai
+A: A brake squeal usually means worn or glazed linings that need cleaning or replacing. Get them checked soon, and right away if you hear grinding.
+AH: Brake ki cheekh aksar lining ghisne ya chikni hone se hoti hai. Jaldi check karwaiye, aur ghisne ki awaaz aaye to turant.
+
+## steering_hard_mech | 71
+Q: steering is hard all the time
+Q: steering does not come back after a turn
+Q: steering wheel is loose
+Q: steering mein khel hai
+A: Hard steering can be low tyre pressure or disturbed wheel alignment; check the tyres first. A loose steering or one that doesn't return needs a service centre check.
+AH: Steering bhaari ho to tyre ki hawa ya alignment ho sakta hai, pehle tyre check kijiye. Steering dheela ho ya wapas na aaye to service centre par dikhaiye.
+
+## wiper_streaks | 72
+Q: wipers leave streaks
+Q: wiper not cleaning properly
+Q: wiper se sheesha saaf nahi hota
+A: Clean the edge of the wiper blade. If it still streaks or leaves patches, the rubber is worn, so replace the blade.
+AH: Wiper blade ka kinara saaf kijiye. Phir bhi lakeerein rahein to rubber ghis gaya hai, blade badal dijiye.
+
+## electrical_not_working | 72
+Q: horn is not working
+Q: power windows stopped working
+Q: headlights not working
+Q: electrical items not working
+Q: horn nahi baj raha
+A: When something electrical stops working, check its fuse first, then look for a loose connector or relay. The fuse box is under the right side of the dashboard.
+AH: Koi electrical cheez band ho jaaye to pehle uska fuse check kijiye, phir dheela connector ya relay dekhiye. Fuse box dashboard ke right side neeche hai.
+
+## dash_dead | 72
+Q: no lights come on when I turn the key
+Q: dashboard is completely dead
+Q: battery and oil lights not showing at all
+Q: chabi lagane par dashboard par kuch nahi jalta
+A: That's usually a loose or disconnected battery terminal, a dead battery or a blown fuse. Check the battery connections first.
+AH: Aksar battery ka terminal dheela ya nikla hua, battery down ya fuse uda hota hai. Pehle battery ke connection dekhiye.
+
+## tyre_wear | 72
+Q: tyres are wearing unevenly
+Q: tyres wearing out fast
+Q: tyre ek taraf se ghis raha hai
+A: Uneven wear usually comes from wrong tyre pressure, wheel alignment or balancing. Check the pressure and get the alignment checked.
+AH: Ek taraf ghisaai aksar galat hawa, alignment ya balancing se hoti hai. Hawa check kijiye aur alignment karwaiye.
+
+## suspension_noise | 72
+Q: knocking noise from the front over bumps
+Q: noise from the suspension
+Q: ride feels too bumpy
+Q: gaddhe par aage se khat khat awaaz aati hai
+A: Knocks over bumps can be loose wheel or suspension bolts, worn bushes or struts. A very bumpy ride can mean worn struts or overloading. Get it checked soon.
+AH: Gaddhon par khatkhat aksar wheel ya suspension ke bolt dheele, bush ya strut ghise hone se hoti hai. Bahut uchhal ho to strut ya zyada load. Jaldi check karwaiye.
+
+## blower_not_working | 73
+Q: AC fan is not blowing
+Q: blower motor not working
+Q: no air from the vents
+Q: AC ki hawa nahi aa rahi
+A: If the blower doesn't run at all, check the blower fuse first; it can also be the fan switch, motor or wiring. If it runs but airflow is weak, the AC filter or evaporator may be blocked.
+AH: Blower bilkul na chale to pehle uska fuse dekhiye, warna switch, motor ya wiring ho sakti hai. Chale par hawa kam ho to AC filter ya evaporator band ho sakta hai.
+
+## heater_weak | 73
+Q: heater is not getting warm
+Q: not enough heating
+Q: heater garam hawa nahi de raha
+A: Weak heating is usually an air leak or a fault in the heater linkage. Get it checked at a service centre.
+AH: Heater kam garam kare to aksar hawa leak hoti hai ya linkage mein kharabi. Service centre par check karwaiye.
+
+## weekly_checks | 68
+Q: what should I check every week
+Q: regular car checks
+Q: har hafte kya check karna chahiye
+A: Once a week check the engine oil, coolant, brake fluid, washer fluid, battery and tyre pressure, and keep the radiator fins clear, especially in the rains.
+AH: Hafte mein ek baar engine oil, coolant, brake fluid, washer ka paani, battery aur tyre ki hawa dekhiye, aur baarish mein radiator ki jaali saaf rakhiye.
+
+## noise_generic | 69
+Q: my car is making a weird noise
+Q: there is a strange sound from the car
+Q: car is making a noise
+Q: I hear a noise while driving
+Q: gaadi se awaaz aa rahi hai
+Q: gaadi mein ajeeb awaaz aa rahi hai
+A: Let's figure it out. What kind of sound is it, like a squeal, a click or a knock, and does it come when you brake, turn, go over bumps or speed up?
+AH: Chaliye pata karte hain. Awaaz kaisi hai, cheekh, click ya khatkhat, aur kab aati hai: brake lagane par, mod par, gaddhon par ya speed badhane par?

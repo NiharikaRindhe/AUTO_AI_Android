@@ -141,6 +141,30 @@ class WindowConversationTest {
         assertFalse(car.state.value.acOn)
     }
 
+    /** 8 Dec: "open window, then later 'sirf driver ki'". Hinglish and typed-chat spellings, two steps, offline. */
+    @Test
+    fun hinglishCorrectionsInASecondStep() {
+        val cases = listOf(
+            listOf("window khol do", "sirf driver ki") to mapOf("driver" to 100, "passenger" to 0, "rear_left" to 0, "rear_right" to 0),
+            listOf("khidkiyan kholo", "nahi sirf meri") to mapOf("driver" to 100, "passenger" to 0, "rear_left" to 0, "rear_right" to 0),
+            listOf("saari khidkiyan khol do", "sirf passenger wali") to mapOf("driver" to 0, "passenger" to 100, "rear_left" to 0, "rear_right" to 0),
+            listOf("open the windows", "sirf peeche wali") to mapOf("driver" to 0, "passenger" to 0, "rear_left" to 100, "rear_right" to 100),
+            listOf("windows open kro", "only driver side") to mapOf("driver" to 100, "passenger" to 0, "rear_left" to 0, "rear_right" to 0),
+        )
+        val wrong = cases.mapNotNull { (said, want) ->
+            val c = DialogContext()
+            val carNow = CarActions()
+            for (text in said) runBlocking {
+                brain.decide(text, c).also { d ->
+                    WindowConversation.onDecision(c, d.lines)
+                    d.lines.filterIsInstance<VegaLine.Tool>().filter { it.name.startsWith("win.") }.forEach { carNow.handle(it, c) }
+                }
+            }
+            carNow.state.value.windows.takeIf { it != want }?.let { "${said.joinToString(" → ")}: $it" }
+        }
+        assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
+    }
+
     @Test
     fun modelCannotInventInternalCorrectionCommands() = runBlocking {
         val untrusted = Brain(object : LlmEngine {

@@ -1,0 +1,113 @@
+# Messy everyday wordings (8 Dec, "thodi thandi lag rhi hai", "thand ho rha hai"): typos the speech recognizer makes
+# ("rhi", "kro", "krdo"), half-Hindi, casual English. Written before looking at the rules. expected | said.
+
+# ---- Feeling cold -> warmer
+hvac.temp | thodi thandi lag rhi hai
+hvac.temp | thand ho rha hai
+hvac.temp | bahut thand hai yaar
+hvac.temp | mujhe thand lg rhi h
+hvac.temp | its chilly in here
+hvac.temp | im freezing
+hvac.temp | too cold
+hvac.temp | thoda garam kro
+hvac.temp | AC thoda kam kro thand lag rhi
+hvac.temp | i am feeling a bit cold
+# ---- Feeling hot -> cooler
+hvac.temp | garmi ho rhi hai
+hvac.temp | bahut garmi h
+hvac.temp | thoda thanda kro
+hvac.temp | its so hot
+hvac.temp | im sweating
+hvac.temp | too hot in here
+hvac.temp | gaadi thandi kro
+hvac.temp | it's boiling in the car
+# ---- AC on / off
+hvac.power on=true | AC chala do
+hvac.power on=true | ac on kro
+hvac.power on=true | ac chalu krdo
+hvac.power on=true | start ac
+hvac.power on=true | switch on air con
+hvac.power on=false | ac band kro
+hvac.power on=false | AC bnd kr do
+hvac.power on=false | turn ac off
+hvac.power on=false | stop the ac
+hvac.power on=false | ac nahi chahiye
+# ---- AC temperature
+hvac.temp val=22 | ac 22 pe kro
+hvac.temp val=24 | temperature 24 kr do
+hvac.temp val=20 | set temp twenty
+hvac.temp val=18 | ac ko 18 degree pe rakho
+hvac.temp val=25 | make it 25 degrees
+# ---- Fan
+hvac.fan level=5 | fan full kro
+hvac.fan level=5 | blower full speed
+hvac.fan | fan thoda tez kro
+hvac.fan | fan kam kro
+hvac.fan level=2 | fan 2 pe kr do
+# ---- Windows
+win.set pct=100 | window khol do
+win.set pct=100 | khidki kholo
+win.set pct=100 | open the windows
+win.set pct=0 | window band kro
+win.set pct=0 | close window
+win.set pct=0 | sheesha band kr do
+win.set pos=driver pct=100 | driver wali khidki kholo
+win.set pos=driver pct=0 | driver side window close kro
+win.set pos=passenger pct=100 | passenger ki khidki khol do
+win.set pos=passenger | baju wali khidki kholo
+win.adjust | window thoda neeche kro
+win.adjust | khidki thodi upar kro
+win.set pct=50 | window half kro
+win.set pos=all pct=0 | sab khidkiyan band kro
+win.set pos=all pct=100 | saare windows open kro
+win.set pos=rear_left pct=100 | peeche left wali khidki kholo
+# ---- Ambient light
+light.ambient color=blue | light blue kro
+light.ambient color=red | lights laal kar do
+light.ambient color=green | ambient green kro
+light.ambient color=purple | purple light lagao
+light.ambient color=blue | change light colour to blue
+light.ambient | light change kro
+# ---- Volume
+volume.set | awaaz badhao
+volume.set | awaz kam kro
+volume.set | volume thoda badha do
+volume.set | its too loud
+volume.set | louder please
+volume.set | mute kr do
+volume.set | gaana dheere kro
+# ---- Media control
+media.ctrl | gaana rok do
+media.ctrl | song pause kro
+media.ctrl | agla gaana
+media.ctrl | next song chalao
+media.ctrl | pichla gaana lagao
+media.ctrl | resume music
+media.ctrl | skip this song
+# ---- Navigation
+nav.saved name=home | ghar le chalo
+nav.saved name=home | take me home
+nav.nearby what=petrol pump | petrol pump kahan hai
+nav.nearby | paas mein petrol pump dikhao
+nav.nearby | nearest hospital
+nav.nearby | koi atm paas mein
+nav.to | pune station chalo
+nav.stop | navigation band kro
+nav.stop | stop navigation
+# ---- Calls (fake names)
+call.place | rohan ko call kro
+call.place | call rohan
+call.place | rohan ko phone lagao
+call.answer | call utha lo
+call.answer | answer kro
+call.end | call kaat do
+call.end | phone rakh do
+# ---- Messages
+msg.draft | rohan ko message kro ki main late hu
+msg.draft | send a message to rohan saying i will be late
+msg.draft | rohan ko bolo main aa rha hu
+# ---- Brightness, car status
+set.brightness | screen ki brightness badhao
+set.brightness | brightness kam kro
+car.status | petrol kitna bacha hai
+car.status | fuel kitna hai

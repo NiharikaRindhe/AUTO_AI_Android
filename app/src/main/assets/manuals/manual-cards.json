@@ -1,0 +1,3796 @@
+{
+"version": 1,
+"car": "sample",
+"title": "Nano owner manual",
+"note": "Built by manual-cards/tools/build_cards.py from manual-cards/sample; do not edit by hand.",
+"model": {
+"file": "embed/model.onnx",
+"sha256": "6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4",
+"dims": 384,
+"max_tokens": 64,
+"pooling": "cls"
+},
+"threshold": 0.8664,
+"lexical_weight": 0.1,
+"stop": [
+"a",
+"am",
+"an",
+"and",
+"are",
+"at",
+"be",
+"can",
+"car",
+"could",
+"did",
+"do",
+"does",
+"for",
+"has",
+"have",
+"how",
+"i",
+"in",
+"is",
+"it",
+"its",
+"me",
+"my",
+"not",
+"of",
+"on",
+"or",
+"please",
+"should",
+"that",
+"the",
+"there",
+"this",
+"to",
+"was",
+"were",
+"what",
+"when",
+"where",
+"which",
+"why",
+"will",
+"with",
+"would",
+"you",
+"your"
+],
+"absent": [
+{
+"name": "a sunroof",
+"regex": "\\bsun ?roof|moon ?roof"
+},
+{
+"name": "cruise control",
+"regex": "\\bcruise"
+},
+{
+"name": "airbags",
+"regex": "\\bair ?bags?\\b"
+},
+{
+"name": "a reverse camera",
+"regex": "\\b(reverse|rear|back|parking) cam(era)?\\b|\\bcamera\\b"
+},
+{
+"name": "a boot",
+"regex": "\\b(boot|trunk|dickey|dikki|diggi)\\b"
+},
+{
+"name": "ABS",
+"regex": "\\babs\\b|anti ?lock"
+},
+{
+"name": "automatic climate control",
+"regex": "climate control|auto(matic)? (ac|climate)"
+},
+{
+"name": "electric mirror folding",
+"regex": "(fold|folding).*(mirror)|mirror.*(fold|electric)"
+},
+{
+"name": "a rain sensor",
+"regex": "rain sens|auto(matic)? wipers?"
+},
+{
+"name": "automatic headlights",
+"regex": "auto(matic)? (head)?lights?|light sensor"
+},
+{
+"name": "keyless entry",
+"regex": "keyless|key ?less"
+},
+{
+"name": "push button start",
+"regex": "push (button )?start|start (stop )?button|engine start button"
+},
+{
+"name": "seat heating or cooling",
+"regex": "(heated|ventilated|cooled) seats?|seat (heater|heating|cooling|ventilation)"
+},
+{
+"name": "Android Auto or Apple CarPlay",
+"regex": "android auto|car ?play"
+},
+{
+"name": "lane assist",
+"regex": "\\blane (assist|keep\\w*|departure)"
+},
+{
+"name": "wireless charging",
+"regex": "wireless charg"
+},
+{
+"name": "a touchscreen",
+"regex": "touch ?screen"
+}
+],
+"skip": [
+"\\b(price|prices|rate|rates|cost|costs|daam|dam|bhav|keemat|kimat)\\b",
+"\\b(news|headlines?|khabar|samachar)\\b",
+"\\b(weather|mausam|forecast|temperature outside|baarish hogi)\\b",
+"\\b(score|share price|stock|sensex|nifty)\\b"
+],
+"car_words": "\\b(car|vehicle|gaadi|gadi|engine|motor|wheels?|tyres?|tires?|stepney|stepni|spare|puncture|brakes?|break|clutch|gears?|steering|battery|oil|coolant|radiator|overheat\\w*|fuel|petrol|diesel|tank|tanki|mileage|average|ac|a\\.c|heater|blower|fan|demist\\w*|defog\\w*|windscreen|windshield|wipers?|washer|horn|lights?|headlights?|lamps?|indicators?|hazard|bulbs?|fuses?|warning|dashboard|meter|gauge|needle|speedometer|odometer|trip|seats?|belt|doors?|lock\\w*|key|remote|alarm|windows?|mirrors?|bonnet|hood|boot|dikki|jack|spanner|tow\\w*|triangle|service|servicing|warranty|manual|noise|sound|awaaz|smell|smoke|leak\\w*|parking|park|handbrake|bluetooth|music system|radio|usb|aux|cd|air|warm|cold|beam|dipper|signal|indicate|blinker|reverse|charger|charging|socket|lid|tools?|kid|child|passengers?|people|weight|load|luggage|carry|horsepower|power|torque|cc|range|alignment|balancing|rain\\w*|drive|driving|road|highway|glass|sheesh\\w*|sticker|toll|fastag|scanner|obd|vin|chassis|capacity|speed|km|kilomet\\w*|litres?|liters?|emission\\w*|wax\\w*|wash\\w*|polish|rust|sunroof|accelerator|starter|cranking|spark|plug|filter|refuel|fm|stations?|documents|papers|licence|license|insurance|tired|sleepy|sun|slope|hill|flood\\w*|water|carpet|stain\\w*|cup|bottle|storage|free services?|check)\\b",
+"car_margin": 0.08,
+"rows": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+1,
+1,
+1,
+1,
+1,
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+3,
+3,
+3,
+3,
+3,
+4,
+4,
+4,
+4,
+4,
+4,
+4,
+4,
+4,
+4,
+5,
+5,
+5,
+5,
+5,
+6,
+6,
+6,
+6,
+6,
+6,
+6,
+6,
+6,
+7,
+7,
+7,
+7,
+7,
+7,
+7,
+7,
+8,
+8,
+8,
+8,
+8,
+8,
+9,
+9,
+9,
+9,
+10,
+10,
+10,
+10,
+10,
+10,
+10,
+10,
+10,
+10,
+10,
+10,
+10,
+11,
+11,
+11,
+11,
+11,
+11,
+11,
+11,
+11,
+11,
+11,
+11,
+11,
+11,
+12,
+12,
+12,
+12,
+12,
+13,
+13,
+13,
+13,
+13,
+14,
+14,
+14,
+14,
+14,
+14,
+14,
+14,
+14,
+15,
+15,
+15,
+15,
+15,
+16,
+16,
+16,
+16,
+16,
+17,
+17,
+17,
+17,
+17,
+18,
+18,
+18,
+18,
+18,
+18,
+19,
+19,
+19,
+19,
+19,
+20,
+20,
+20,
+20,
+20,
+20,
+20,
+20,
+20,
+21,
+21,
+21,
+21,
+21,
+21,
+22,
+22,
+22,
+22,
+23,
+23,
+23,
+23,
+23,
+23,
+23,
+24,
+24,
+24,
+24,
+25,
+25,
+25,
+25,
+26,
+26,
+26,
+26,
+26,
+26,
+26,
+27,
+27,
+27,
+27,
+27,
+28,
+28,
+28,
+28,
+28,
+28,
+29,
+29,
+29,
+29,
+29,
+30,
+30,
+30,
+30,
+30,
+31,
+31,
+31,
+31,
+31,
+31,
+31,
+31,
+31,
+31,
+31,
+31,
+32,
+32,
+32,
+32,
+32,
+32,
+32,
+32,
+32,
+33,
+33,
+33,
+33,
+34,
+34,
+34,
+34,
+34,
+34,
+35,
+35,
+35,
+35,
+35,
+35,
+35,
+35,
+35,
+35,
+35,
+36,
+36,
+36,
+36,
+36,
+36,
+36,
+37,
+37,
+37,
+37,
+37,
+37,
+38,
+38,
+38,
+38,
+39,
+39,
+39,
+39,
+39,
+39,
+39,
+39,
+39,
+40,
+40,
+40,
+40,
+40,
+40,
+40,
+40,
+40,
+40,
+40,
+40,
+40,
+41,
+41,
+41,
+41,
+41,
+42,
+42,
+42,
+42,
+42,
+42,
+42,
+42,
+42,
+42,
+42,
+42,
+42,
+42,
+42,
+42,
+42,
+43,
+43,
+43,
+43,
+43,
+43,
+43,
+43,
+43,
+44,
+44,
+44,
+44,
+44,
+44,
+45,
+45,
+45,
+45,
+45,
+46,
+46,
+46,
+46,
+46,
+47,
+47,
+47,
+47,
+48,
+48,
+48,
+48,
+48,
+49,
+49,
+49,
+49,
+50,
+50,
+50,
+50,
+51,
+51,
+51,
+51,
+51,
+51,
+52,
+52,
+52,
+52,
+52,
+53,
+53,
+53,
+53,
+53,
+54,
+54,
+54,
+54,
+54,
+55,
+55,
+55,
+55,
+55,
+56,
+56,
+56,
+56,
+56,
+57,
+57,
+57,
+57,
+57,
+57,
+58,
+58,
+58,
+58,
+58,
+58,
+59,
+59,
+59,
+59,
+59,
+59,
+60,
+60,
+60,
+60,
+60,
+61,
+61,
+61,
+61,
+61,
+61,
+62,
+62,
+62,
+62,
+62,
+62,
+63,
+63,
+63,
+63,
+63,
+63,
+63,
+64,
+64,
+64,
+64,
+64,
+64,
+64,
+64,
+64,
+64,
+64,
+64,
+64,
+64,
+64,
+64,
+64,
+64,
+64,
+64,
+65,
+65,
+65,
+65,
+65,
+66,
+66,
+66,
+66,
+66,
+66,
+67,
+67,
+67,
+67,
+67,
+67,
+67,
+67,
+67,
+67,
+67,
+67,
+67,
+67,
+68,
+68,
+68,
+68,
+68,
+69,
+69,
+69,
+69,
+69,
+70,
+70,
+70,
+70,
+70,
+71,
+71,
+71,
+71,
+71,
+71,
+72,
+72,
+72,
+72,
+72,
+73,
+73,
+73,
+73,
+73,
+74,
+74,
+74,
+74,
+75,
+75,
+75,
+75,
+75,
+75,
+75,
+75,
+75,
+76,
+76,
+76,
+76,
+76,
+76,
+76,
+77,
+77,
+77,
+77,
+77,
+78,
+78,
+78,
+78,
+78,
+78,
+79,
+79,
+79,
+79,
+79,
+80,
+80,
+80,
+80,
+80,
+81,
+81,
+81,
+81,
+81,
+82,
+82,
+82,
+82,
+82,
+83,
+83,
+83,
+83,
+84,
+84,
+84,
+84,
+84,
+84,
+84,
+84,
+85,
+85,
+85,
+85,
+85,
+86,
+86,
+86,
+86,
+86,
+87,
+87,
+87,
+87,
+88,
+88,
+88,
+88,
+88,
+88,
+88,
+88,
+88,
+89,
+89,
+89,
+89,
+89,
+90,
+90,
+90,
+90,
+90,
+91,
+91,
+91,
+91,
+91,
+92,
+92,
+92,
+92,
+93,
+93,
+93,
+93,
+93,
+93,
+94,
+94,
+94,
+94,
+94,
+95,
+95,
+95,
+95,
+95,
+95,
+95,
+96,
+96,
+96,
+96,
+97,
+97,
+97,
+97,
+98,
+98,
+98,
+98,
+99,
+99,
+99,
+99,
+99,
+99,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+101,
+101,
+101,
+101,
+101,
+101,
+101,
+101,
+102,
+102,
+102,
+102,
+102,
+102,
+102,
+103,
+103,
+103,
+103,
+104,
+104,
+104,
+104,
+104,
+104,
+105,
+105,
+105,
+105,
+105,
+105,
+105,
+105,
+105,
+106,
+106,
+106,
+106,
+107,
+107,
+107,
+107,
+107,
+108,
+108,
+108,
+108,
+108,
+108,
+108,
+108,
+108,
+108,
+109,
+109,
+109,
+109,
+110,
+110,
+110,
+110,
+110,
+111,
+111,
+111,
+111,
+112,
+112,
+112,
+112,
+112,
+112,
+112,
+112,
+113,
+113,
+113,
+113,
+113,
+113,
+113,
+113,
+114,
+114,
+114,
+114,
+114,
+114,
+114,
+115,
+115,
+115,
+115,
+116,
+116,
+116,
+116,
+117,
+117,
+117,
+117,
+117,
+118,
+118,
+118,
+118,
+118,
+118,
+119,
+119,
+119,
+119,
+119,
+119,
+119,
+120,
+120,
+120,
+120,
+120,
+121,
+121,
+121,
+121,
+122,
+122,
+122,
+122,
+122,
+123,
+123,
+123,
+123,
+124,
+124,
+124,
+124,
+124,
+124,
+125,
+125,
+125,
+125,
+125,
+126,
+126,
+126,
+126,
+127,
+127,
+127,
+127,
+127,
+128,
+128,
+128,
+128,
+128,
+129,
+129,
+129,
+129,
+130,
+130,
+130,
+130,
+131,
+131,
+131,
+131,
+131,
+131,
+131,
+131,
+132,
+132,
+132,
+132,
+132,
+132,
+132,
+133,
+133,
+133,
+133,
+133,
+134,
+134,
+134,
+134,
+134,
+135,
+135,
+135,
+135,
+135,
+136,
+136,
+136,
+136,
+136,
+136,
+137,
+137,
+137,
+137,
+137,
+138,
+138,
+138,
+138,
+138,
+138,
+139,
+139,
+139,
+139,
+139,
+139,
+140,
+140,
+140,
+140,
+140,
+140,
+141,
+141,
+141,
+141,
+141,
+142,
+142,
+142,
+142,
+142,
+142,
+143,
+143,
+143,
+143,
+143,
+143,
+144,
+144,
+144,
+144,
+144,
+145,
+145,
+145,
+145,
+145,
+145,
+146,
+146,
+146,
+146,
+146,
+146,
+146,
+146,
+147,
+147,
+147,
+147,
+147,
+148,
+148,
+148,
+148,
+148,
+148,
+148,
+149,
+149,
+149,
+149,
+149,
+149,
+149,
+149,
+149,
+149,
+149,
+149,
+149,
+149,
+150,
+150,
+150,
+150,
+150,
+151,
+151,
+151,
+151,
+152,
+152,
+152,
+152,
+152,
+152,
+153,
+153,
+153,
+153,
+153,
+153,
+154,
+154,
+154,
+154,
+154,
+154,
+154,
+155,
+155,
+155,
+155,
+156,
+156,
+156,
+156,
+156,
+157,
+157,
+157,
+157,
+157,
+157,
+157,
+158,
+158,
+158,
+158,
+158,
+158,
+159,
+159,
+159,
+159,
+159,
+160,
+160,
+160,
+160,
+161,
+161,
+161,
+161,
+162,
+162,
+162,
+162,
+162,
+163,
+163,
+163,
+163,
+164,
+164,
+164,
+164,
+165,
+165,
+165,
+165,
+165,
+166,
+166,
+166,
+166,
+166,
+166,
+167,
+167,
+167,
+167,
+168,
+168,
+168,
+168,
+168,
+168,
+169,
+169,
+169,
+169,
+170,
+170,
+170,
+170,
+171,
+171,
+171,
+171,
+172,
+172,
+172,
+172,
+172,
+172,
+173,
+173,
+173,
+173,
+173,
+173,
+174,
+174,
+174,
+174,
+174,
+175,
+175,
+175,
+175,
+175,
+176,
+176,
+176,
+176,
+176,
+177,
+177,
+177,
+177,
+177,
+177,
+178,
+178,
+178,
+178,
+178,
+179,
+179,
+179,
+179,
+180,
+180,
+180,
+180,
+180,
+181,
+181,
+181,
+181,
+181,
+182,
+182,
+182,
+182,
+182,
+183,
+183,
+183,
+183,
+184,
+184,
+184,
+184,
+184,
+185,
+185,
+185,
+185,
+185,
+185,
+186,
+186,
+186,
+186,
+186,
+186,
+187,
+187,
+187,
+187,
+187,
+188,
+188,
+188,
+188,
+188,
+189,
+189,
+189,
+189,
+189,
+190,
+190,
+190,
+190,
+190,
+190,
+191,
+191,
+191,
+191,
+191,
+191,
+192,
+192,
+192,
+192,
+192,
+192,
+193,
+193,
+193,
+193,
+193,
+194,
+194,
+194,
+194,
+194,
+195,
+195,
+195,
+195,
+195,
+196,
+196,
+196,
+196
+],
+"cards": [
+{
+"id": "overheat",
+"page": 22,
+"q": [
+"engine is overheating",
+"temperature needle is in the red",
+"temperature gauge showing H",
+"coolant temperature warning light is blinking",
+"car is getting too hot and a buzzer is beeping",
+"what to do if the engine gets very hot",
+"engine garam ho raha hai",
+"gaadi bahut garam ho gayi hai kya karun",
+"temperature ki light jal rahi hai",
+"car is heating up",
+"engine temperature is too high",
+"engine heat warning",
+"radiator is boiling"
+],
+"a": "Please stop somewhere safe and switch off the engine; it's too hot to drive on. Once it cools down, check the coolant, but never open the cap while it's hot, and get it checked at a Tata service centre.",
+"ah": "Kahin safe jagah gaadi rokiye aur engine band kar dijiye, engine bahut garam hai. Thanda hone ke baad coolant check kijiye, garam mein cap mat kholiye, aur service centre par dikha lijiye."
+},
+{
+"id": "overheat_causes",
+"page": 69,
+"q": [
+"why does my engine overheat",
+"what causes overheating",
+"engine keeps heating up again and again",
+"reasons for engine overheating",
+"engine baar baar garam kyun hota hai"
+],
+"a": "Usually it's low coolant, a radiator clogged with dirt, the electric fan or thermostat not working, or brakes that are dragging. Top up the coolant if it's low, and get the rest checked at a service centre.",
+"ah": "Aksar coolant kam hota hai, radiator mein gandagi hoti hai, fan ya thermostat kharab hota hai, ya brake jam rahe hote hain. Coolant kam ho to bhar dijiye, baaki service centre par check karwa lijiye."
+},
+{
+"id": "oil_light",
+"page": 21,
+"q": [
+"oil pressure light is on",
+"oil warning light came on while driving",
+"red oil can symbol on dashboard",
+"low engine oil pressure warning",
+"oil wali light jal rahi hai",
+"engine oil ki light aa gayi"
+],
+"a": "Please stop safely and switch off the engine; driving with low oil pressure can badly damage it. Check the oil level and top up if it's low. If the light stays on, get it checked right away.",
+"ah": "Safe jagah rukiye aur engine band kijiye, kam oil pressure mein chalane se engine kharab ho sakta hai. Oil level check karke kam ho to bhariye. Light phir bhi rahe to turant check karwaiye."
+},
+{
+"id": "oil_light_full",
+"page": 70,
+"q": [
+"oil light is on even though the oil level is full",
+"oil level is fine but the oil pressure light stays on",
+"oil is full but warning still showing",
+"oil poora hai phir bhi light jal rahi hai"
+],
+"a": "If the oil level is fine and the light still stays on, it could be the pressure sensor or the oil pump. Don't drive it much; take it to the nearest service centre.",
+"ah": "Oil poora hai aur light phir bhi jal rahi hai, to pressure sensor ya oil pump ki problem ho sakti hai. Zyada mat chalaiye, nazdeeki service centre le jaiye."
+},
+{
+"id": "battery_light",
+"page": 22,
+"q": [
+"battery light is on while driving",
+"charging warning light stays on",
+"battery symbol on the dashboard",
+"battery not charging",
+"battery wali light jal rahi hai",
+"battery charge nahi ho rahi",
+"battery light jal rahi hai"
+],
+"a": "If the battery light stays on while driving, the battery isn't charging. Switch off anything electrical you don't need and get it checked at a service centre soon.",
+"ah": "Chalte hue battery ki light jale to battery charge nahi ho rahi. Jo electrical cheezein zaroori nahi, band kar dijiye aur jaldi service centre par check karwaiye."
+},
+{
+"id": "battery_not_charging_causes",
+"page": 69,
+"q": [
+"why is my battery not charging",
+"charging light stays on what is the cause",
+"alternator belt loose",
+"battery charge kyun nahi ho rahi"
+],
+"a": "It's usually a loose or broken alternator belt, a loose charging terminal, or a faulty alternator. A service centre can tighten or replace it.",
+"ah": "Aksar alternator ki belt dheeli ya tooti hoti hai, terminal loose hota hai, ya alternator kharab hota hai. Service centre isse theek kar dega."
+},
+{
+"id": "brake_light",
+"page": 22,
+"q": [
+"brake warning light is on",
+"red brake light on the dashboard won't go off",
+"parking brake light stays on after releasing",
+"low brake fluid warning",
+"brake ki light jal rahi hai",
+"handbrake utaarne ke baad bhi light jal rahi hai",
+"brake warning stays on after I release the handbrake"
+],
+"a": "That light comes on when the parking brake is up or the brake fluid is low. If it stays on after you release the parking brake, drive carefully and get the brakes checked right away.",
+"ah": "Yeh light handbrake laga ho ya brake fluid kam ho tab jalti hai. Handbrake utaarne ke baad bhi jale to dheere chalaiye aur turant brakes check karwaiye."
+},
+{
+"id": "steering",
+"page": 20,
+"q": [
+"steering warning light is on",
+"EPS light on dashboard",
+"power steering stopped working",
+"steering suddenly became heavy",
+"steering bahut bhaari ho gaya",
+"power steering ki light jal rahi hai"
+],
+"a": "That's a power steering fault, so the steering feels heavy. Stop safely and restart the engine. If the light comes back, get it checked at a Tata service centre.",
+"ah": "Yeh power steering ki problem hai, isliye steering bhaari lagta hai. Safe jagah rukkar engine dobara start kijiye. Light phir aaye to service centre par check karwaiye."
+},
+{
+"id": "steering_heavy_ghat",
+"page": 20,
+"q": [
+"steering gets hard on ghat roads",
+"steering becomes heavy after lots of parking turns",
+"steering heavy in hills is it normal",
+"ghat mein steering tight ho jata hai",
+"steering gets heavy in the hills"
+],
+"a": "That's normal. After a lot of steering, like on ghat roads or tight parking, the power steering eases off to protect its motor. It comes back by itself during normal driving.",
+"ah": "Yeh normal hai. Ghat ya tight parking mein zyada steering ghumane se power steering motor ko bachane ke liye thoda halka kaam karta hai. Normal chalane par apne aap theek ho jata hai."
+},
+{
+"id": "steering_engine_off",
+"page": 20,
+"q": [
+"steering is very heavy when the engine is off",
+"why is steering hard before starting",
+"engine band hai to steering bhaari kyun hai"
+],
+"a": "The power steering only works while the engine is running, so the steering feels heavy when the engine is off. That's normal.",
+"ah": "Power steering sirf engine chalu hone par kaam karta hai, isliye engine band ho to steering bhaari lagta hai. Yeh normal hai."
+},
+{
+"id": "engine_light",
+"page": 21,
+"q": [
+"check engine light is on",
+"engine warning light came on",
+"MIL light is blinking",
+"malfunction indicator lamp on",
+"yellow engine symbol on the dashboard",
+"engine ki light jal rahi hai",
+"engine wali peeli light aa gayi",
+"engine light is flashing",
+"engine light blinking",
+"engine symbol light glowing"
+],
+"a": "The engine light means a fault in the engine system, and the car may lose some power. Get it checked at a Tata service centre soon. If it's blinking, go as soon as you can.",
+"ah": "Engine ki light ka matlab engine system mein koi fault hai, gaadi ki power thodi kam ho sakti hai. Jaldi service centre par check karwaiye, aur light blink kare to turant jaiye."
+},
+{
+"id": "fuel_light",
+"page": 19,
+"q": [
+"low fuel light is on",
+"fuel warning came on",
+"first fuel bar is flashing red",
+"E symbol is flashing on the fuel gauge",
+"petrol khatam hone wala hai",
+"fuel ki light jal rahi hai",
+"running low on fuel",
+"petrol is almost finished",
+"fuel is about to finish",
+"gaadi reserve mein hai"
+],
+"a": "The fuel is low. Please fill up as soon as you can; running the tank empty can stall the engine.",
+"ah": "Fuel kam hai. Jitni jaldi ho sake petrol bharwa lijiye, tank khaali hone se engine band ho sakta hai."
+},
+{
+"id": "fuel_light_blinking_fault",
+"page": 19,
+"q": [
+"first and last bar of the fuel gauge are flashing",
+"fuel light is blinking even after filling",
+"fuel icon flashing on the display",
+"fuel ki light blink kar rahi hai"
+],
+"a": "If the first and last fuel bars flash together, or the fuel symbol keeps blinking, there's a fault in the fuel gauge system. Please get it checked at a Tata service centre.",
+"ah": "Fuel gauge ki pehli aur aakhri bar saath mein flash ho, ya fuel symbol blink karta rahe, to gauge system mein fault hai. Service centre par check karwaiye."
+},
+{
+"id": "fuel_gauge_fluctuates",
+"page": 19,
+"q": [
+"fuel gauge goes up and down on slopes",
+"fuel reading keeps changing on turns",
+"low fuel light came on early on a hill",
+"fuel meter upar neeche ho raha hai"
+],
+"a": "That's normal. On slopes, turns or hard braking the fuel moves in the tank, so the reading can jump. Check it when the car is on level road.",
+"ah": "Yeh normal hai. Dhalaan, mod ya brake par tank mein petrol hilta hai, isliye reading badalti hai. Seedhi sadak par check kijiye."
+},
+{
+"id": "speed_limit",
+"page": 18,
+"q": [
+"what is the top speed",
+"why does the car not go above 105",
+"car stops accelerating at high speed and the engine light blinks",
+"maximum speed kitni hai",
+"gaadi 105 se upar kyun nahi jaati",
+"what's the maximum speed of this car",
+"how fast does it go"
+],
+"a": "The car is limited to a safe 105 km per hour. Above that, the engine light blinks and the fuel is cut to hold the speed down.",
+"ah": "Gaadi ki safe speed 105 km per hour tak limited hai. Usse upar engine light blink karti hai aur fuel cut ho jata hai."
+},
+{
+"id": "indicator_fast_blink",
+"page": 20,
+"q": [
+"indicator is blinking very fast",
+"turn signal flashing quickly",
+"indicator not blinking at all",
+"indicator bahut tez blink kar raha hai"
+],
+"a": "If the indicator blinks very fast, one of the indicator bulbs has failed. If it doesn't blink at all, there may be an electrical fault, so check the fuse. Get it fixed soon.",
+"ah": "Indicator bahut tez blink kare to ek bulb fuse ho gaya hai. Bilkul na blink kare to electrical fault ho sakta hai, fuse check kijiye. Jaldi theek karwaiye."
+},
+{
+"id": "high_beam_indicator",
+"page": 21,
+"q": [
+"blue light on the dashboard",
+"what is the blue headlight symbol",
+"high beam indicator",
+"neeli light kya hai dashboard par"
+],
+"a": "The blue light means the high beam is on, or you're flashing the headlights. Dip it for oncoming traffic.",
+"ah": "Neeli light ka matlab high beam chalu hai ya aap headlight flash kar rahe hain. Saamne se gaadi aaye to dipper kar dijiye."
+},
+{
+"id": "speedo_sweep",
+"page": 18,
+"q": [
+"speedometer needle goes to maximum when I start",
+"needle moves fully and comes back at startup",
+"start karte hi speedometer ki sui upar jaati hai"
+],
+"a": "That's normal. At every start the needle sweeps to max and back to zero as a quick self check.",
+"ah": "Yeh normal hai. Har start par sui max tak jaakar zero par aati hai, yeh self check hai."
+},
+{
+"id": "warning_lights_at_start",
+"page": 21,
+"q": [
+"all lights come on when I turn the key",
+"why are warning lights on before starting",
+"key ghumate hi saari lights jal jaati hain",
+"lights glow when the ignition is on",
+"dashboard lights come on at ignition"
+],
+"a": "That's normal. Most warning lights come on for a moment when you turn the key to ON and go off once the engine starts. Only a light that stays on while driving needs attention.",
+"ah": "Yeh normal hai. Key ON karte hi zyaadatar lights thodi der jalti hain aur engine start hone par band ho jaati hain. Sirf chalte waqt jalti rahe to dhyan dijiye."
+},
+{
+"id": "trip_reset",
+"page": 23,
+"q": [
+"how do I reset the trip meter",
+"reset trip to zero",
+"trip meter kaise reset karein"
+],
+"a": "Show the trip meter on the display, then hold the SET button for more than one and a half seconds. It resets to zero, along with the average mileage.",
+"ah": "Display par trip meter laiye, phir SET button ko dedh second se zyada dabaiye. Trip zero ho jayega, aur average mileage bhi reset ho jayega."
+},
+{
+"id": "mileage_display",
+"page": 23,
+"q": [
+"how do I see the average mileage",
+"where can I see fuel economy",
+"what is AFE on the display",
+"average kitna de rahi hai kaise dekhun",
+"how much mileage am I getting",
+"show my current average",
+"average kaise dekhein"
+],
+"a": "Press the MODE button briefly to switch the display to AFE, the average fuel economy since the last trip reset. It shows a new value after about 500 metres of driving.",
+"ah": "MODE button chhota sa dabaiye aur display par AFE laiye, yeh last trip reset se average mileage hai. Reset ke baad lagbhag 500 metre chalne par value aati hai."
+},
+{
+"id": "distance_to_empty",
+"page": 24,
+"q": [
+"how far can I go with the fuel left",
+"what is DTE",
+"display shows REFUEL",
+"kitne km aur chalegi petrol mein",
+"how many kilometres can I go before the fuel runs out"
+],
+"a": "Press MODE to see DTE, the estimated distance you can drive on the fuel left. Below 25 km it shows REFUEL. It's only an estimate, so fill up when the low fuel light comes on.",
+"ah": "MODE dabakar DTE dekhiye, bache fuel mein kitna chal sakte hain uska andaaza. 25 km se kam par REFUEL dikhata hai. Low fuel light aaye to petrol bharwa lijiye."
+},
+{
+"id": "mode_button",
+"page": 23,
+"q": [
+"what does the mode button do",
+"how do I change what the display shows",
+"mode button kis kaam ka hai"
+],
+"a": "The MODE button on the cluster switches the display between the trip meter, average mileage and distance to empty. A short press moves to the next one.",
+"ah": "Cluster ka MODE button display ko trip meter, average mileage aur distance to empty ke beech badalta hai. Chhota press karne par agla dikhata hai."
+},
+{
+"id": "display_brightness",
+"page": 24,
+"q": [
+"how to change dashboard brightness",
+"display is too bright at night",
+"meter ki roshni kam kaise karein",
+"dim the meter lights",
+"cluster illumination setting"
+],
+"a": "Switch on the parking lamps, then long press MODE to enter the brightness setting. Short press SET to change it, up to ten steps.",
+"ah": "Parking lamp on kijiye, phir MODE ko der tak dabakar brightness setting mein jaiye. SET chhota dabakar roshni badaliye, das step tak."
+},
+{
+"id": "clock_set",
+"page": 25,
+"q": [
+"how do I set the clock",
+"clock is showing wrong time",
+"time kaise set karein"
+],
+"a": "With the key at ON, use the SET and MODE buttons on the cluster to set the time; it supports 12 and 24 hour format. Please do it only when the car is parked.",
+"ah": "Key ON par rakhkar cluster ke SET aur MODE button se time set kijiye, 12 aur 24 ghante dono format hain. Yeh sirf gaadi khadi ho tab kijiye."
+},
+{
+"id": "clock_reset_battery",
+"page": 25,
+"q": [
+"clock reset after battery change",
+"why did my trip and clock reset",
+"battery nikaalne ke baad time reset ho gaya"
+],
+"a": "When the battery or its fuse is disconnected, the clock, average mileage and display brightness reset. Just set the clock again; the odometer and trip are kept.",
+"ah": "Battery ya uska fuse hatane par clock, average mileage aur brightness reset ho jaate hain. Bas time dobara set kar lijiye, odometer aur trip bache rehte hain."
+},
+{
+"id": "obd_port",
+"page": 26,
+"q": [
+"where is the OBD port",
+"where is the diagnostic connector",
+"where can the mechanic plug in the scanner",
+"OBD socket kahan hai",
+"where do I plug in the diagnostic scanner",
+"fault code reader port"
+],
+"a": "The diagnostic connector is below the dashboard, on the right side of the steering wheel.",
+"ah": "Diagnostic connector dashboard ke neeche, steering ke right side par hai."
+},
+{
+"id": "odometer",
+"page": 23,
+"q": [
+"how many km has the car done",
+"where do I see total kilometres",
+"what is the odometer",
+"gaadi kitne km chal chuki hai"
+],
+"a": "The odometer on the display shows the total distance the car has driven. Keep an eye on it to follow the service schedule.",
+"ah": "Display par odometer gaadi ka total chala hua distance dikhata hai. Service schedule ke liye isse dekhte rahiye."
+},
+{
+"id": "key_positions",
+"page": 27,
+"q": [
+"what are the key positions",
+"what does ACC mean on the ignition",
+"ignition switch positions",
+"where is the ignition switch",
+"chabi ki positions kya hain"
+],
+"a": "The ignition is on the right of the steering column. LOCK locks the steering, ACC runs accessories like music, ON switches everything on, and START cranks the engine; let the key spring back once it starts.",
+"ah": "Ignition steering ke right side par hai. LOCK par steering lock hota hai, ACC par music jaisi cheezein chalti hain, ON par sab chalu hota hai, aur START se engine start hota hai."
+},
+{
+"id": "crank_limit",
+"page": 27,
+"q": [
+"how long can I crank the engine",
+"engine not starting how many times can I try",
+"how long should I wait between start attempts",
+"kitni der tak self maarun"
+],
+"a": "Don't crank for more than 10 seconds at a time. If it doesn't start, wait about 15 seconds before trying again.",
+"ah": "Ek baar mein 10 second se zyada self mat maariye. Start na ho to 15 second rukkar dobara try kijiye."
+},
+{
+"id": "stop_engine",
+"page": 57,
+"q": [
+"how do I switch off the engine",
+"right way to stop the engine",
+"engine kaise band karein"
+],
+"a": "Let it idle for about 30 seconds, then turn the key back to ACC to stop the engine.",
+"ah": "Engine ko lagbhag 30 second idle chalne dijiye, phir key ko ACC par ghumakar band kijiye."
+},
+{
+"id": "headlights",
+"page": 30,
+"q": [
+"how do I turn on the headlights",
+"switch on the headlamps",
+"how to turn on the parking lights",
+"headlight kaise jalaun",
+"light kaise on karte hain",
+"headlight switch",
+"where is the light switch",
+"headlight ka switch"
+],
+"a": "Turn the outer ring on the right stalk: the first step is parking lamps, the next is headlights. They work with the key at ON.",
+"ah": "Right stalk ki bahar wali ring ghumaiye, pehle step par parking lamp aur agle par headlight jalti hai. Key ON honi chahiye."
+},
+{
+"id": "high_beam",
+"page": 30,
+"q": [
+"how do I put on high beam",
+"how to flash the headlights",
+"how do I dip the headlights",
+"upper dipper kaise karein",
+"pass light",
+"flash lights to overtake"
+],
+"a": "Push the right stalk towards the dashboard for high beam, and pull it towards you to flash. Bring it back to dip for oncoming traffic.",
+"ah": "High beam ke liye right stalk ko dashboard ki taraf dhakeliye, flash ke liye apni taraf kheenchiye. Saamne se gaadi aaye to wapas dipper kijiye."
+},
+{
+"id": "fog_lamps",
+"page": 30,
+"q": [
+"how do I turn on the fog lamps",
+"fog light switch",
+"fog lamp kaise on karein"
+],
+"a": "With the parking lamps or headlights on, turn the inner ring on the right stalk; it springs back. The fog lamps go off when the headlights go off. Not every version has them.",
+"ah": "Parking lamp ya headlight on karke right stalk ki andar wali ring ghumaiye, woh wapas aa jaati hai. Headlight band karne par fog lamp bhi band. Har model mein nahi hote."
+},
+{
+"id": "indicators",
+"page": 29,
+"q": [
+"how do I use the indicators",
+"turn signal stalk",
+"how to signal left",
+"indicator kaise dete hain"
+],
+"a": "Push the right stalk up to signal left and down to signal right. A half push gives a short lane change signal that springs back.",
+"ah": "Left indicator ke liye right stalk upar, aur right ke liye neeche kijiye. Aadha dabane par lane change ka chhota signal milta hai."
+},
+{
+"id": "hazard_lights",
+"page": 61,
+"q": [
+"how do I turn on the hazard lights",
+"where is the hazard switch",
+"parking lights blinking both sides",
+"emergency lights kaise on karein",
+"dono indicator ek saath kaise jalaun",
+"blink all the indicators together",
+"both indicators flashing at once",
+"parking light blink karni hai"
+],
+"a": "Press the red hazard knob below the instrument cluster; all indicators flash together. Press it again to switch off. It works even with the key off.",
+"ah": "Instrument cluster ke neeche laal hazard knob dabaiye, saare indicator ek saath jalenge. Band karne ke liye phir dabaiye. Key band ho tab bhi kaam karta hai."
+},
+{
+"id": "wipers",
+"page": 31,
+"q": [
+"how do I turn on the wipers",
+"how to start the wiper",
+"wiper speed",
+"intermittent wiper",
+"wiper kaise chalaun"
+],
+"a": "Use the left stalk: push it up for slow or fast wiping, push it down for wiping every few seconds. On single stalk models it's the inner ring on the right stalk.",
+"ah": "Left stalk upar kijiye to wiper dheere ya tez chalega, neeche kijiye to thodi thodi der mein. Single stalk wale model mein right stalk ki andar wali ring hai."
+},
+{
+"id": "washer",
+"page": 31,
+"q": [
+"how do I spray water on the windscreen",
+"windscreen washer",
+"how to clean the windshield while driving",
+"sheeshe par paani kaise daalun"
+],
+"a": "Pull the left stalk towards you to spray washer fluid; the wiper does a wipe after it. Don't run the wipers on a dry windscreen, it can scratch the glass.",
+"ah": "Left stalk apni taraf kheenchiye, paani spray hoga aur wiper ek baar chalega. Sookhe sheeshe par wiper mat chalaiye, scratch aa sakte hain."
+},
+{
+"id": "antenna",
+"page": 31,
+"q": [
+"where is the antenna",
+"radio antenna location",
+"antenna kahan hai"
+],
+"a": "The antenna is on the roof, just above the windscreen.",
+"ah": "Antenna chhat par, windscreen ke theek upar hai."
+},
+{
+"id": "ac_on",
+"page": 33,
+"q": [
+"how do I switch on the AC",
+"AC is not turning on",
+"AC button not working",
+"AC kaise chalu karein",
+"AC on nahi ho raha",
+"start the AC",
+"turn on the air conditioning"
+],
+"a": "Start the engine and turn the blower on first, then press the AC switch; its light shows the AC is on. The AC won't run with the blower off or the engine stopped.",
+"ah": "Pehle engine start karke blower on kijiye, phir AC switch dabaiye, uski light jalegi. Blower band ya engine band ho to AC nahi chalega."
+},
+{
+"id": "ac_cooling",
+"page": 35,
+"q": [
+"AC is not cooling",
+"how do I cool the car quickly",
+"AC cooling is weak",
+"car is too hot inside",
+"AC thanda nahi kar raha",
+"gaadi jaldi thandi kaise karein",
+"make it cooler quickly",
+"cabin is very hot",
+"AC is blowing warm air",
+"AC thandi hawa nahi de raha"
+],
+"a": "For quick cooling, turn the AC on with recirculation and the fan at full. If it still isn't cooling, get the AC checked at a service centre.",
+"ah": "Jaldi thanda karne ke liye AC on kijiye, recirculation par rakhiye aur fan full kar dijiye. Phir bhi thanda na ho to service centre par AC check karwaiye."
+},
+{
+"id": "recirculation",
+"page": 34,
+"q": [
+"what is recirculation mode",
+"fresh air or recirculation which is better",
+"when should I use fresh air mode",
+"recirculation kab use karein"
+],
+"a": "Recirculation reuses the air inside: best for quick cooling, dust or traffic smoke. Fresh air brings in outside air; switch to it when the cabin feels stuffy or to clear mist.",
+"ah": "Recirculation andar ki hawa ghumata hai, jaldi thanda karne aur dhool ya dhuen mein achha hai. Fresh air bahar ki hawa laata hai, ghutan ho ya sheesha dhundla ho tab use kijiye."
+},
+{
+"id": "demist",
+"page": 35,
+"q": [
+"windscreen is fogging up",
+"how to clear mist on the windshield",
+"glass is foggy inside",
+"how do I demist",
+"heavy fog on the windscreen",
+"how do I defrost the windshield",
+"windscreen mode on the air knob",
+"I can't see through the front glass",
+"sheeshe par bhaap jam gayi hai",
+"aage ka sheesha dhundla ho gaya",
+"bahut kohra hai sheesha saaf nahi ho raha",
+"how do I defog the glass",
+"defog the windscreen"
+],
+"a": "Switch the AC on with fresh air, not recirculation, and turn the air knob to the windscreen. Fan 2 or 3 clears light mist; for heavy fog put the fan on full.",
+"ah": "AC on kijiye, recirculation hata kar fresh air rakhiye, aur hawa ka knob windscreen par kijiye. Halki bhaap ke liye fan 2 ya 3, ghane kohre ke liye fan full."
+},
+{
+"id": "heater",
+"page": 33,
+"q": [
+"how do I make it warm inside",
+"how to use the heater",
+"car is too cold",
+"temperature knob",
+"heater kaise chalaun",
+"gaadi mein garam hawa kaise aayegi"
+],
+"a": "Turn the temperature knob towards the red dot for warmer air and towards the blue dot for cooler. Use fresh air with the fan at 2 or 3. Only some versions have a heater.",
+"ah": "Garam hawa ke liye temperature knob laal dot ki taraf, thandi ke liye neele dot ki taraf ghumaiye. Fresh air aur fan 2 ya 3 rakhiye. Heater kuch models mein hi hota hai."
+},
+{
+"id": "air_direction",
+"page": 33,
+"q": [
+"how do I send air to my feet",
+"air direction knob",
+"air is not coming from the face vents",
+"hawa pairon par kaise bhejun"
+],
+"a": "Turn the air direction knob: face, face and feet, feet, feet and windscreen, or windscreen only.",
+"ah": "Hawa wala knob ghumaiye: chehra, chehra aur pair, sirf pair, pair aur windscreen, ya sirf windscreen."
+},
+{
+"id": "blower_speed",
+"page": 33,
+"q": [
+"how do I increase the fan speed",
+"blower knob",
+"how many fan speeds are there",
+"fan tez kaise karein"
+],
+"a": "Turn the blower knob to change the fan speed; higher numbers blow harder.",
+"ah": "Fan ki speed badalne ke liye blower knob ghumaiye, bada number matlab tez hawa."
+},
+{
+"id": "ac_trips_off",
+"page": 34,
+"q": [
+"AC switches off by itself",
+"AC compressor keeps cutting off",
+"AC stopped when the engine got hot",
+"AC apne aap band ho jata hai"
+],
+"a": "That's normal. The AC compressor pauses when the cabin reaches the set temperature, and it also switches off if the engine overheats, coming back once it cools.",
+"ah": "Yeh normal hai. Tay temperature aane par AC compressor ruk jaata hai, aur engine garam ho to bhi band hota hai, thanda hone par wapas chalta hai."
+},
+{
+"id": "ac_idle_rpm",
+"page": 34,
+"q": [
+"engine RPM goes up when I switch on the AC",
+"idle speed increases with AC",
+"AC on karte hi engine ki awaaz badh jaati hai"
+],
+"a": "That's normal. The engine idles a little faster with the AC on to handle the compressor load.",
+"ah": "Yeh normal hai. AC chalu hone par compressor ka load sambhalne ke liye engine thoda tez idle karta hai."
+},
+{
+"id": "ac_gas",
+"page": 34,
+"q": [
+"which AC gas does the car use",
+"what refrigerant should be filled",
+"AC gas refill",
+"AC mein kaunsi gas padti hai"
+],
+"a": "The AC uses R134a refrigerant. Only refill it with R134a, ideally at a Tata service centre.",
+"ah": "AC mein R134a gas padti hai. Sirf R134a hi bharwaiye, behtar hai Tata service centre par."
+},
+{
+"id": "air_vents",
+"page": 34,
+"q": [
+"how do I adjust the air vents",
+"vents pointing the wrong way",
+"AC vent kaise ghumaun"
+],
+"a": "Use the small knob on each dashboard vent to change the air flow, and tilt the vent up or down to aim it.",
+"ah": "Har vent par chhote knob se hawa kam zyada kijiye, aur vent ko upar neeche karke disha badaliye."
+},
+{
+"id": "fresh_air_intake",
+"page": 34,
+"q": [
+"where does the fresh air come from",
+"air intake grill",
+"bahar ki hawa kahan se aati hai"
+],
+"a": "Fresh air comes in through the grill under the front hood at the base of the windscreen. Keep it clear of leaves and dirt.",
+"ah": "Bahar ki hawa front hood ke neeche, windscreen ke paas wali grill se aati hai. Usse patton aur gandagi se saaf rakhiye."
+},
+{
+"id": "interior_light",
+"page": 37,
+"q": [
+"how do I turn on the cabin light",
+"roof lamp switch",
+"interior light stays on",
+"andar ki light kaise jalaun",
+"inside light switch"
+],
+"a": "The roof lamp near the rear view mirror has three positions: ON stays lit, DOOR lights up when a front door opens, and OFF keeps it off.",
+"ah": "Mirror ke paas roof lamp ke teen position hain: ON par hamesha jalti hai, DOOR par darwaza khulne par, aur OFF par band rehti hai."
+},
+{
+"id": "rear_view_mirror",
+"page": 38,
+"q": [
+"how to stop headlight glare in the mirror",
+"inside mirror anti glare",
+"peeche se light aankhon mein lag rahi hai"
+],
+"a": "Flip the knob under the inside mirror to the anti-glare position. Switch back afterwards, as it makes the view less clear.",
+"ah": "Andar wale mirror ke neeche knob ko anti-glare par kar dijiye. Baad mein wapas kar lijiye, kyunki isse peeche saaf kam dikhta hai."
+},
+{
+"id": "side_mirrors",
+"page": 38,
+"q": [
+"how do I adjust the side mirrors",
+"outside mirror adjustment",
+"cars look far away in the side mirror",
+"side mirror kaise set karein"
+],
+"a": "The outside mirrors are adjusted by hand; just tilt the glass. Remember, cars in them look smaller and farther away than they really are.",
+"ah": "Bahar ke mirror haath se set hote hain, sheesha ghuma dijiye. Dhyan rahe, unmein gaadiyan asal se chhoti aur door dikhti hain."
+},
+{
+"id": "sun_visor",
+"page": 38,
+"q": [
+"sun is in my eyes",
+"how do I use the sun visor",
+"is there a vanity mirror",
+"dhoop aankhon mein aa rahi hai"
+],
+"a": "Pull the sun visor down to block the glare; it also swings to the side window. Some versions have a vanity mirror on the passenger visor. Fold it back up when you're done.",
+"ah": "Dhoop rokne ke liye sun visor neeche kijiye, woh side window ki taraf bhi ghoomta hai. Kuch models mein passenger visor par mirror hai. Baad mein wapas upar kar dijiye."
+},
+{
+"id": "cup_holder_storage",
+"page": 40,
+"q": [
+"where are the cup holders",
+"where can I keep my bottle",
+"storage spaces in the car",
+"bottle kahan rakhun"
+],
+"a": "There are two cup holders on the floor console near the gear lever, and pockets in all four doors for books and small things.",
+"ah": "Gear lever ke paas floor console mein do cup holder hain, aur chaaron darwazon mein cheezein rakhne ki pocket hai."
+},
+{
+"id": "glove_box",
+"page": 41,
+"q": [
+"how do I open the glove box",
+"where is the glove box",
+"dashboard ka dabba kaise kholun",
+"dashboard storage box"
+],
+"a": "There are glove boxes on both sides of the dashboard. Press the centre of the lid to open it, and press it gently shut to lock.",
+"ah": "Dashboard ke dono taraf glove box hain. Kholne ke liye dhakkan ke beech mein dabaiye, band karne ke liye halke se dabaiye."
+},
+{
+"id": "power_windows",
+"page": 40,
+"q": [
+"how do I open the windows",
+"power window switch",
+"windows are not working",
+"rear windows have no switch",
+"sheesha kaise neeche karun"
+],
+"a": "The front window switches are on the floor console; pull to raise, press to lower. They work with the key at ACC. The rear windows use a winder handle.",
+"ah": "Aage ke sheeshon ke switch floor console par hain, upar ke liye kheenchiye, neeche ke liye dabaiye. Key ACC par honi chahiye. Peeche ke sheeshe handle se ghoomte hain."
+},
+{
+"id": "power_socket",
+"page": 40,
+"q": [
+"where can I charge my phone",
+"is there a 12 volt socket",
+"charging point in the car",
+"cigarette lighter socket",
+"phone kahan charge karun"
+],
+"a": "There's a 12 volt power socket at the front of the floor console, up to 10 amps. The music system's USB port can also charge a phone slowly.",
+"ah": "Floor console ke aage 12 volt ka socket hai, 10 amp tak. Music system ka USB port bhi phone dheere charge karta hai."
+},
+{
+"id": "parking_brake",
+"page": 41,
+"q": [
+"how do I release the handbrake",
+"how to apply the parking brake",
+"where is the handbrake",
+"handbrake kaise chhodun"
+],
+"a": "The parking brake lever is behind the gear lever. Pull it up fully to apply. To release, lift it slightly, press the button and push it down.",
+"ah": "Handbrake gear lever ke peeche hai. Lagane ke liye poora upar kheenchiye. Chhodne ke liye thoda upar uthakar button dabaiye aur neeche kar dijiye."
+},
+{
+"id": "gear_shift",
+"page": 41,
+"q": [
+"how do I change gears",
+"where is the gear pattern",
+"gear shifting tips",
+"gear kaise badlein"
+],
+"a": "The gear pattern is on top of the gear knob. Press the clutch fully when shifting and let it out gently.",
+"ah": "Gear ka pattern gear knob ke upar bana hai. Gear badalte waqt clutch poora dabaiye aur dheere chhodiye."
+},
+{
+"id": "reverse_gear",
+"page": 58,
+"q": [
+"reverse gear is hard to engage",
+"how do I put the car in reverse",
+"grinding noise when selecting reverse",
+"reverse gear nahi lag raha"
+],
+"a": "Only select reverse when the car has fully stopped. Press the clutch and wait about 5 seconds, then engage reverse smoothly.",
+"ah": "Reverse sirf gaadi poori ruki ho tab lagaiye. Clutch dabakar lagbhag 5 second rukiye, phir aaram se reverse daaliye."
+},
+{
+"id": "bonnet",
+"page": 42,
+"q": [
+"how do I open the bonnet",
+"front hood release lever",
+"how to open the front lid",
+"bonnet kaise kholun"
+],
+"a": "Put the car in neutral with the parking brake on, then pull the hood release lever under the right corner of the dashboard. Slide the second catch under the middle of the hood, lift it, and prop it with the stay rod.",
+"ah": "Gaadi neutral mein aur handbrake lagakar, dashboard ke right kone ke neeche hood lever kheenchiye. Hood ke beech ki dusri catch sarkaiye, upar uthaiye aur rod se tika dijiye."
+},
+{
+"id": "bonnet_close",
+"page": 42,
+"q": [
+"how do I close the bonnet",
+"hood is not locking",
+"bonnet band kaise karein",
+"hood is not closing",
+"bonnet band nahi ho raha"
+],
+"a": "Unhook the stay rod and clip it back, then lower the hood and drop it from a short height to lock. Don't press it down by hand, and check it's locked before driving.",
+"ah": "Rod nikaal kar wapas clip kijiye, phir hood neeche laakar thodi oonchaai se chhod dijiye. Haath se dabaiye mat, aur chalane se pehle lock check kijiye."
+},
+{
+"id": "fuel_cap",
+"page": 43,
+"q": [
+"where is the fuel cap",
+"how do I fill petrol",
+"where is the petrol tank opening",
+"how to refuel the car",
+"petrol kahan se daalte hain",
+"tanki ka dhakkan kahan hai",
+"where does the petrol go in",
+"petrol filling point",
+"fuel kaise bharun",
+"petrol kaise bharte hain",
+"tanki kaise bharein",
+"how do I put fuel in",
+"fuel kahan se daalein"
+],
+"a": "The fuel cap is inside the front hood, so open the hood first. Turn the cap anticlockwise to open, and clockwise until it clicks to close. Switch off the engine before refuelling.",
+"ah": "Petrol ka dhakkan front hood ke andar hai, pehle hood kholiye. Dhakkan ulta ghumakar kholiye, aur seedha ghumakar click tak band kijiye. Petrol bharte waqt engine band rakhiye."
+},
+{
+"id": "refuel_safety",
+"page": 43,
+"q": [
+"fuel cap makes a hissing sound",
+"is it safe to refuel with the engine on",
+"petrol daalte waqt kya dhyan rakhein"
+],
+"a": "Always stop the engine and keep away from flames. Open the cap slowly and wait for any hissing to stop. Don't spill petrol on the battery.",
+"ah": "Hamesha engine band rakhiye aur aag se door rahiye. Dhakkan dheere kholiye aur hiss ki awaaz rukne dijiye. Battery par petrol mat girne dijiye."
+},
+{
+"id": "remote_lock",
+"page": 44,
+"q": [
+"how do I lock the car with the remote",
+"how to unlock with the key fob",
+"car flashes twice when I lock",
+"remote se gaadi kaise lock karein"
+],
+"a": "Press lock on the remote; with all doors shut, the car locks and flashes twice. Press unlock and it flashes once. Not every version has a remote.",
+"ah": "Remote par lock dabaiye, saare darwaze band hon to gaadi lock hokar do baar flash karegi. Unlock dabane par ek baar flash. Har model mein remote nahi hota."
+},
+{
+"id": "find_car",
+"page": 44,
+"q": [
+"how do I find my car in the parking",
+"vehicle seek",
+"car blink to locate it",
+"parking mein gaadi kaise dhoondun",
+"meri car nahi mil rahi",
+"gaadi nahi mil rahi",
+"car kahan park ki thi yaad nahi",
+"my car is lost in the parking",
+"where did i park my car"
+],
+"a": "When the car is already locked, press lock on the remote again; the indicators flash twice so you can spot it.",
+"ah": "Gaadi lock ho to remote ka lock button phir dabaiye, indicator do baar flash honge aur gaadi dikh jayegi."
+},
+{
+"id": "car_wont_lock",
+"page": 44,
+"q": [
+"car is not locking with the remote",
+"doors lock and unlock again immediately",
+"car beeps but does not lock",
+"gaadi lock nahi ho rahi"
+],
+"a": "A door is probably open. If the driver door is ajar, the doors lock and unlock again straight away, with a beep. Close all doors properly and press lock again.",
+"ah": "Shayad koi darwaza khula hai. Driver ka darwaza khula ho to gaadi lock hokar turant unlock ho jaati hai aur beep karti hai. Saare darwaze theek se band karke phir lock kijiye."
+},
+{
+"id": "alarm",
+"page": 46,
+"q": [
+"car alarm is going off",
+"how do I stop the alarm",
+"alarm keeps ringing",
+"alarm band kaise karein"
+],
+"a": "Press any button, lock or unlock, on the remote to stop the alarm. It arms when you lock with the remote and sounds if a door is opened or the key is turned.",
+"ah": "Alarm band karne ke liye remote ka koi bhi button dabaiye. Remote se lock karne par alarm on hota hai aur darwaza khulne ya key ghumane par bajta hai."
+},
+{
+"id": "remote_battery",
+"page": 46,
+"q": [
+"how do I change the remote battery",
+"key fob is not working",
+"remote range is low",
+"remote ki battery kaise badlein"
+],
+"a": "Snap off the back cover, take out the circuit board, and swap the battery with the plus side facing up. Then test it from about 15 metres.",
+"ah": "Peeche ka cover kholiye, circuit board nikaaliye, aur nayi battery plus side upar karke lagaiye. Phir 15 metre door se check kijiye."
+},
+{
+"id": "remote_lost",
+"page": 47,
+"q": [
+"I lost my car remote",
+"how to program a new remote",
+"how many remotes can I have",
+"remote kho gaya"
+],
+"a": "Take the car to a Tata service centre for a new coded remote. The car can learn up to four remotes, and learning a new one erases the old ones.",
+"ah": "Naye coded remote ke liye Tata service centre jaiye. Gaadi chaar remote tak yaad rakhti hai, aur naya sikhane par purane hat jaate hain."
+},
+{
+"id": "key_lock",
+"page": 48,
+"q": [
+"how to lock the door with the key",
+"remote not working how do I open the door",
+"chabi se darwaza kaise kholun"
+],
+"a": "Put the key in the driver door: turn it anticlockwise to unlock and clockwise to lock. With central locking, the other doors follow.",
+"ah": "Driver ke darwaze mein chabi daaliye, ulta ghumane par khulega aur seedha ghumane par lock. Central locking ho to baaki darwaze bhi saath mein."
+},
+{
+"id": "inside_lock",
+"page": 48,
+"q": [
+"how do I lock the doors from inside",
+"how to open the door from inside",
+"andar se darwaza kaise lock karein"
+],
+"a": "Press the door knob to lock or pull it to unlock, then pull the door lever to open. Don't leave the key inside when locking this way.",
+"ah": "Lock ke liye darwaze ka knob dabaiye, unlock ke liye kheenchiye, phir lever kheench kar kholiye. Aise lock karte waqt chabi andar mat chhodiye."
+},
+{
+"id": "roof_lamp_auto",
+"page": 45,
+"q": [
+"roof light comes on when I unlock",
+"cabin light stays on with the door open",
+"unlock karne par andar ki light jalti hai"
+],
+"a": "That's normal. After unlocking with the remote the roof lamp glows for 30 seconds, and with a door open it stays on for up to 10 minutes.",
+"ah": "Yeh normal hai. Remote se unlock karne par roof lamp 30 second jalti hai, aur darwaza khula ho to 10 minute tak jalti rehti hai."
+},
+{
+"id": "seat_adjust",
+"page": 49,
+"q": [
+"how do I move my seat forward",
+"how to adjust the driver seat",
+"seat is too far back",
+"seat aage kaise karun",
+"move the seat backward",
+"seat ko aage peeche kaise karein"
+],
+"a": "Lift the lever under the front of the seat cushion, slide the seat and let go so it locks. Only adjust it when the car is stopped.",
+"ah": "Seat ke aage neeche wala lever uthaiye, seat sarkaiye aur chhod dijiye taaki lock ho jaaye. Sirf gaadi rukne par hi seat badaliye."
+},
+{
+"id": "seat_recline",
+"page": 49,
+"q": [
+"how do I recline the seat",
+"how to tilt the backrest",
+"seat ko peeche kaise jhukaun",
+"lean the seat back",
+"lower the backrest"
+],
+"a": "Lean forward a little, raise the recliner lever, lean back to where you like and release it. Some versions have a fixed passenger seat.",
+"ah": "Thoda aage jhukiye, recliner lever uthaiye, pasand ki jagah tak peeche jhukkar lever chhod dijiye. Kuch models mein passenger seat fixed hoti hai."
+},
+{
+"id": "rear_seat_fold",
+"page": 50,
+"q": [
+"how do I fold the rear seat",
+"more luggage space",
+"rear seat backrest",
+"peeche ki seat kaise modun"
+],
+"a": "Pull the strap on the top left of the rear backrest to unlock it, then fold it down. To lock it back, lift it and press it until it clicks.",
+"ah": "Peeche ki seat ke upar left side ka strap kheenchiye aur seat mod dijiye. Wapas lagane ke liye utha kar click hone tak dabaiye."
+},
+{
+"id": "seat_belt",
+"page": 51,
+"q": [
+"how do I wear the seat belt correctly",
+"seat belt is not locking",
+"how to remove the seat belt",
+"seat belt kaise lagaun"
+],
+"a": "Pull the belt across you, click it into the buckle without twists, keep the lap part low on your hips and the shoulder part across your chest. Press the red button to release.",
+"ah": "Belt khinch kar buckle mein click kijiye, mudi hui na ho. Neeche wala hissa kamar par neeche aur upar wala seene par rahe. Kholne ke liye laal button dabaiye."
+},
+{
+"id": "child_safety",
+"page": 53,
+"q": [
+"how should a child sit in the car",
+"can a child sit in the front",
+"seat belt for a pregnant woman",
+"bachche ko kahan bithaun"
+],
+"a": "Children are safest in the rear seat, in a child seat until they're big enough for the belt. Never put one belt around a child on someone's lap. Pregnant passengers should wear the lap belt low over the hips.",
+"ah": "Bachche peeche ki seat par sabse safe hain, belt ke layak hone tak child seat mein. Kisi ki god mein bachche ke saath ek belt kabhi mat lagaiye. Pregnant hon to belt kamar par neeche rakhiye."
+},
+{
+"id": "before_drive",
+"page": 54,
+"q": [
+"what should I check before a long drive",
+"checks before driving",
+"pre trip checklist",
+"lambi trip se pehle kya check karun"
+],
+"a": "Check tyre pressure, engine oil, coolant, brake fluid, washer water and fuel. Then adjust the seat and mirrors, close all doors and put on seat belts.",
+"ah": "Tyre ki hawa, engine oil, coolant, brake fluid, washer ka paani aur petrol check kijiye. Phir seat aur mirror set karke, darwaze band aur seat belt lagaiye."
+},
+{
+"id": "documents",
+"page": 55,
+"q": [
+"which documents should I keep in the car",
+"papers to carry while driving",
+"gaadi mein kaunse kagaz rakhne chahiye"
+],
+"a": "Always carry the registration papers, insurance, a valid PUC certificate and your driving licence.",
+"ah": "Hamesha RC, insurance, valid PUC aur driving licence saath rakhiye."
+},
+{
+"id": "first_aid",
+"page": 4,
+"q": [
+"is there a first aid kit",
+"where is the first aid box",
+"what comes with the car",
+"first aid kit kahan hai"
+],
+"a": "Yes, the car comes with a first aid kit, a warning triangle, a jack and wheel spanner, a tow hook, spare headlamp bulbs and spare fuses. Check the first aid kit now and then.",
+"ah": "Haan, gaadi ke saath first aid kit, warning triangle, jack aur spanner, tow hook, extra headlamp bulb aur fuse milte hain. First aid kit samay samay par check kijiye."
+},
+{
+"id": "fatigue",
+"page": 55,
+"q": [
+"I am feeling sleepy while driving",
+"tired on a long drive",
+"neend aa rahi hai"
+],
+"a": "Please take a break somewhere safe. Tiredness slows your reactions; rest, refresh, then carry on.",
+"ah": "Kahin safe jagah rukkar thoda aaram kar lijiye. Thakaan mein reaction dheema ho jaata hai, fresh hokar phir chaliye."
+},
+{
+"id": "fuel_economy",
+"page": 56,
+"q": [
+"how do I get better mileage",
+"tips to save fuel",
+"car is giving low mileage",
+"mileage kaise badhaun",
+"petrol kam kaise khaye"
+],
+"a": "Drive smoothly without sudden starts and stops, switch off when waiting over a minute, keep the tyres at the right pressure and the air filter clean, and don't rest your foot on the clutch.",
+"ah": "Aaram se chalaiye, achanak start stop mat kijiye, ek minute se zyada rukna ho to engine band kijiye, tyre ki hawa sahi aur air filter saaf rakhiye, aur clutch par pair mat rakhiye."
+},
+{
+"id": "economy_speeds",
+"page": 56,
+"q": [
+"at what speed should I change gears",
+"best speed for each gear",
+"gear change speed for good mileage",
+"kis speed par gear badlun"
+],
+"a": "For best mileage: first gear about 10 km per hour, second 20 to 30, third 30 to 50, and fourth 50 to 70.",
+"ah": "Achhe mileage ke liye: pehla gear lagbhag 10 km per hour, doosra 20 se 30, teesra 30 se 50, aur chautha 50 se 70."
+},
+{
+"id": "gear_speed_limit",
+"page": 56,
+"q": [
+"car won't go faster in second gear",
+"speed stuck in first gear",
+"maximum speed in each gear",
+"gaadi gear mein aage speed nahi pakad rahi"
+],
+"a": "The engine limits speed in each gear: 35 in first, 60 in second, 90 in third and 105 in fourth. Shift up before you reach the limit, or the fuel is cut.",
+"ah": "Har gear mein speed limited hai: pehle mein 35, doosre mein 60, teesre mein 90 aur chauthe mein 105. Limit se pehle gear badaliye, warna fuel cut ho jaata hai."
+},
+{
+"id": "clutch_foot",
+"page": 56,
+"q": [
+"can I rest my foot on the clutch",
+"riding the clutch",
+"clutch par pair rakh sakte hain"
+],
+"a": "Better not. Resting your foot on the clutch wastes power and wears the clutch out faster.",
+"ah": "Nahi rakhiye. Clutch par pair rakhne se power kam milti hai aur clutch jaldi ghis jaata hai."
+},
+{
+"id": "how_start",
+"page": 57,
+"q": [
+"how do I start the car",
+"steps to start the engine",
+"gaadi kaise start karein",
+"engine start karne ka tarika",
+"car kaise start karein"
+],
+"a": "Put the parking brake on and the gear in neutral. Turn the key to ON, press the clutch fully, then turn the key to start. Let it idle for 30 seconds before you drive.",
+"ah": "Handbrake lagaiye aur gear neutral mein rakhiye. Key ON kijiye, clutch poora dabaiye, phir key ghumakar start kijiye. Chalane se pehle 30 second idle chalne dijiye."
+},
+{
+"id": "running_in",
+"page": 57,
+"q": [
+"new car running in speed limits",
+"how should I drive a new car",
+"first 1000 km speed",
+"nayi gaadi kaise chalayein"
+],
+"a": "For the first 1000 km, avoid hard acceleration and long high speed runs. Keep under about 15 in first, 25 in second, 40 in third and 60 in fourth gear.",
+"ah": "Pehle 1000 km tak tez acceleration aur lambi tez speed se bachiye. Pehle gear mein 15, doosre mein 25, teesre mein 40 aur chauthe mein 60 tak rakhiye."
+},
+{
+"id": "rear_engine_sound",
+"page": 57,
+"q": [
+"engine sound is different from other cars",
+"where is the engine in this car",
+"is the engine at the back",
+"engine peeche hai kya"
+],
+"a": "Yes, the engine is at the rear, under a cover behind the rear seat, so it sounds different from other cars. That's normal.",
+"ah": "Haan, engine peeche hai, rear seat ke peeche cover ke neeche, isliye iski awaaz doosri gaadiyon se alag hai. Yeh normal hai."
+},
+{
+"id": "braking_distance",
+"page": 58,
+"q": [
+"how much distance do I need to stop",
+"braking distance at high speed",
+"brake lagane par gaadi kitni door rukti hai"
+],
+"a": "Stopping distance grows fast with speed: at 60 it's about four times what it is at 30. Keep a safe gap and slow down gradually.",
+"ah": "Speed badhne par rukne ki doori bahut badhti hai, 60 par yeh 30 se lagbhag chaar guna hoti hai. Doori rakhiye aur dheere dheere speed kam kijiye."
+},
+{
+"id": "wet_brakes",
+"page": 58,
+"q": [
+"brakes are weak after driving through water",
+"brakes feel bad after washing the car",
+"paani se nikalne ke baad brake kam lag rahe hain"
+],
+"a": "Water in the brake drums makes them weak. Drive slowly and press the brakes gently a few times until they dry and work normally again.",
+"ah": "Brake drum mein paani jaane se brake kam lagte hain. Dheere chalate hue kuch baar halke brake dabaiye jab tak sookh kar theek na ho jaayein."
+},
+{
+"id": "brake_pedal_hard",
+"page": 58,
+"q": [
+"brake pedal feels hard",
+"why do I have to press the brake so hard",
+"does this car have a brake booster",
+"brake bahut zor se dabana padta hai"
+],
+"a": "Some versions don't have a brake booster, so the pedal needs more effort. Both types stop the car equally well. If the brakes feel weaker than usual, get them checked.",
+"ah": "Kuch models mein brake booster nahi hota, isliye pedal zor se dabana padta hai. Rukne ki taakat dono mein barabar hai. Brake kam lagein to check karwaiye."
+},
+{
+"id": "parking_tips",
+"page": 58,
+"q": [
+"how should I park on a slope",
+"parking on a hill",
+"any parking tips",
+"dhalaan par gaadi kaise khadi karein"
+],
+"a": "Apply the parking brake and also leave it in gear: first gear facing uphill, reverse facing downhill. Don't park over dry leaves or grass, the exhaust can start a fire.",
+"ah": "Handbrake lagaiye aur gear mein bhi chhodiye: chadhaai ki taraf muh ho to pehla gear, utaar ki taraf ho to reverse. Sookhi ghaas ya patton par mat khadi kijiye, aag lag sakti hai."
+},
+{
+"id": "water_driving",
+"page": 59,
+"q": [
+"can I drive through a flooded road",
+"water logging on the road",
+"how to cross deep water",
+"paani bhari sadak se kaise nikalun",
+"flooded road"
+],
+"a": "Avoid deep water; it can seriously damage the engine. If you must, go slowly in a low gear with the engine revving a little, then press the brakes a few times to dry them.",
+"ah": "Gehre paani se bachiye, engine kharab ho sakta hai. Zaroori ho to low gear mein dheere nikaliye, engine thoda race par rakhiye, phir kuch baar brake dabakar sukhaiye."
+},
+{
+"id": "flooded_car",
+"page": 59,
+"q": [
+"car got flooded",
+"water entered the car and it won't start",
+"gaadi paani mein doob gayi"
+],
+"a": "Don't try to start it. Tow it to a safe place and get it to a Tata workshop to check for water in the engine.",
+"ah": "Start karne ki koshish mat kijiye. Tow karke safe jagah le jaiye aur Tata workshop mein engine mein paani check karwaiye."
+},
+{
+"id": "rain_driving",
+"page": 59,
+"q": [
+"tips for driving in rain",
+"driving on a wet road",
+"baarish mein kaise chalayein"
+],
+"a": "Check the wipers and tyres, avoid hard braking and sharp turns, slow down by shifting down and braking gently, and keep the lights on if it's hard to see.",
+"ah": "Wiper aur tyre check kijiye, tez brake aur tez mod se bachiye, gear kam karke halke brake se speed ghataiye, aur kam dikhe to light on rakhiye."
+},
+{
+"id": "night_driving",
+"page": 59,
+"q": [
+"tips for night driving",
+"driving at night",
+"raat mein gaadi kaise chalayein"
+],
+"a": "Dip your headlights for oncoming traffic, drive at a speed where you can stop within what your lights show, and flash at turns to alert others.",
+"ah": "Saamne se gaadi aaye to dipper kijiye, itni speed rakhiye ki roshni ke andar ruk sakein, aur mod par light flash karke batayiye."
+},
+{
+"id": "hill_driving",
+"page": 60,
+"q": [
+"how to climb a steep hill",
+"wheels slipping going uphill",
+"driving down a steep slope",
+"pahaad par gaadi kaise chalayein"
+],
+"a": "Pick the right low gear before the slope so you don't change midway. Going down, use a low gear and brake smoothly. Never drive diagonally across a hill.",
+"ah": "Dhalaan se pehle sahi chhota gear chuniye taaki beech mein badalna na pade. Utarte waqt low gear aur halke brake use kijiye. Pahaad par tirchha kabhi mat chalaiye."
+},
+{
+"id": "warning_triangle",
+"page": 61,
+"q": [
+"where do I put the warning triangle",
+"how far behind should the triangle be",
+"car broke down on the road",
+"my car stopped in the middle of the road",
+"where is the warning triangle kept",
+"where is the reflector triangle",
+"gaadi kharab ho gayi road par kya karun",
+"triangle kahan rakha hai"
+],
+"a": "Turn on the hazard lights. The warning triangle is in a bag behind the rear seat backrest; place it at least 50 metres behind the car, or 150 metres on a highway.",
+"ah": "Hazard light on kijiye. Warning triangle rear seat ke peeche ek bag mein hai, use gaadi se kam se kam 50 metre peeche rakhiye, highway par 150 metre."
+},
+{
+"id": "flat_tyre",
+"page": 62,
+"q": [
+"I have a flat tyre",
+"tyre got punctured",
+"what to do if a tyre bursts",
+"tyre puncture ho gaya",
+"tyre phat gaya kya karun"
+],
+"a": "Slow down gently and stop on firm, level ground away from traffic. Put on the parking brake and hazard lights, and place the warning triangle 50 metres behind. Don't drive on the flat tyre.",
+"ah": "Dheere se speed kam karke traffic se door samtal jagah rukiye. Handbrake aur hazard light lagaiye, aur triangle 50 metre peeche rakhiye. Flat tyre par mat chalaiye."
+},
+{
+"id": "change_tyre",
+"page": 63,
+"q": [
+"how do I change a tyre",
+"steps to fit the spare wheel",
+"tyre kaise badlein",
+"stepney kaise lagayein"
+],
+"a": "Block the opposite wheel, loosen the wheel bolts a little, then jack up at the jacking point until the tyre is off the ground. Remove the bolts, fit the spare, hand tighten, lower the jack and tighten the bolts fully.",
+"ah": "Ulti taraf ke pahiye ko rokiye, bolt thode dheele kijiye, phir jacking point par jack lagakar tyre uthaiye. Bolt nikaal kar stepney lagaiye, haath se kasiye, jack neeche karke bolt poore kas dijiye."
+},
+{
+"id": "jacking_points",
+"page": 63,
+"q": [
+"where do I put the jack",
+"jacking point location",
+"jack kahan lagaun"
+],
+"a": "Place the jack between the two dimple marks on the side of the car, near the wheel you're lifting. Never get under a car held only by the jack.",
+"ah": "Jack ko gaadi ki side par do nishaanon ke beech, uthaane wale pahiye ke paas lagaiye. Sirf jack par tiki gaadi ke neeche kabhi mat jaaiye."
+},
+{
+"id": "jack",
+"page": 63,
+"q": [
+"where is the jack",
+"jack location",
+"how to take out the jack",
+"jack kahan hai"
+],
+"a": "The jack is under the co-driver's seat. Turn its wing bolt anticlockwise to release it.",
+"ah": "Jack co-driver ki seat ke neeche hai. Uska wing bolt ulta ghumakar nikaaliye."
+},
+{
+"id": "spare_wheel",
+"page": 63,
+"q": [
+"where is the spare wheel",
+"where is the stepney",
+"spare tyre location",
+"stepney kahan hai",
+"where is the extra wheel",
+"spare tyre kahan hai"
+],
+"a": "The spare wheel is inside the front hood. Open the hood and turn the mounting screw anticlockwise by hand to take it out.",
+"ah": "Stepney front hood ke andar hai. Hood kholkar screw ko haath se ulta ghumaiye aur nikaal lijiye."
+},
+{
+"id": "spare_speed",
+"page": 62,
+"q": [
+"how fast can I drive on the spare tyre",
+"spare tyre is smaller than the rear tyre",
+"stepney par kitni speed chalayein"
+],
+"a": "The spare matches the front tyres, which are narrower than the rear ones. On the rear, keep to 40 to 60 km per hour, drive gently on turns, and replace it with a proper tyre soon.",
+"ah": "Stepney aage ke tyre jaisi hai, jo peeche se patli hai. Peeche lagi ho to 40 se 60 ki speed rakhiye, mod par dheere, aur jaldi sahi tyre lagwaiye."
+},
+{
+"id": "tools",
+"page": 63,
+"q": [
+"where is the wheel spanner",
+"where is the tool kit",
+"where is the tow hook",
+"spanner kahan hai"
+],
+"a": "The wheel spanner and tow hook are behind the rear seat, on the engine cover mat. The jack is under the co-driver's seat.",
+"ah": "Wheel spanner aur tow hook rear seat ke peeche, engine cover ki mat par hain. Jack co-driver ki seat ke neeche hai."
+},
+{
+"id": "jump_start",
+"page": 66,
+"q": [
+"battery is dead",
+"how do I jump start the car",
+"car won't start battery flat",
+"battery down ho gayi",
+"doosri gaadi se kaise start karein",
+"battery khatam ho gayi",
+"battery is flat"
+],
+"a": "Use another car's 12 volt battery. Connect plus to plus, then the good battery's minus to bare metal on your engine, never to the flat battery's minus. Start the car, then remove the leads in reverse order.",
+"ah": "Doosri gaadi ki 12 volt battery lijiye. Plus ko plus se jodiye, phir achhi battery ka minus aapke engine ki khuli dhaatu se, flat battery ke minus se kabhi nahi. Start karke ulte kram mein taar hataiye."
+},
+{
+"id": "jump_start_tips",
+"page": 65,
+"q": [
+"how long should I crank when jump starting",
+"jump start safety",
+"jump start ke baad kya karein"
+],
+"a": "Switch off everything electrical, try starting for no more than 15 seconds, waiting a minute between tries. Once it starts, let both cars idle about 3 minutes before removing the leads.",
+"ah": "Saari electrical cheezein band kijiye, 15 second se zyada self mat maariye aur har koshish ke beech ek minute rukiye. Start hone ke baad dono gaadiyan 3 minute idle chalakar taar hataiye."
+},
+{
+"id": "towing",
+"page": 66,
+"q": [
+"how should the car be towed",
+"can I tow with a rope",
+"towing speed",
+"gaadi ko tow kaise karein"
+],
+"a": "A tow truck is best; otherwise use a rigid tow bar, not a rope. Turn on the hazard lights on both cars, keep the engine idling if possible for the brakes, and stay at 20 to 30 km per hour.",
+"ah": "Tow truck sabse achha hai, warna rassi nahi, rigid tow bar use kijiye. Dono gaadiyon ki hazard light on rakhiye, ho sake to engine idle rakhiye, aur 20 se 30 ki speed."
+},
+{
+"id": "tow_hook",
+"page": 67,
+"q": [
+"how do I fit the tow hook",
+"where does the towing hook go",
+"tow hook kahan lagta hai"
+],
+"a": "Take the hook and spanner from the tool kit, remove the cover on the front bumper, screw the hook in clockwise and tighten it with the spanner.",
+"ah": "Tool kit se hook aur spanner nikaaliye, front bumper ka cover hataiye, hook seedha ghumakar lagaiye aur spanner se kas dijiye."
+},
+{
+"id": "no_crank",
+"page": 69,
+"q": [
+"engine is not cranking",
+"nothing happens when I turn the key",
+"car just clicks and does not start",
+"self nahi lag raha",
+"chabi ghumane par kuch nahi hota",
+"car is completely dead when I turn the key"
+],
+"a": "If the engine doesn't crank, the battery is usually flat or its connections are loose. Tighten the battery terminals, or jump start it from another car's 12 volt battery.",
+"ah": "Engine crank na ho to aksar battery down hai ya uske terminal dheele hain. Terminal kas dijiye, ya doosri gaadi ki 12 volt battery se jump start kijiye."
+},
+{
+"id": "no_start",
+"page": 69,
+"q": [
+"engine cranks but won't start",
+"car is not starting",
+"engine turns over but doesn't fire",
+"gaadi start nahi ho rahi",
+"self lagta hai par start nahi hoti",
+"starter turns but engine does not start"
+],
+"a": "Turn the key off, wait 2 minutes and try again with the clutch pressed. If it cranks but won't start, check there's fuel; it can also be a blown fuel pump fuse or a choked fuel filter.",
+"ah": "Key band karke 2 minute rukiye aur clutch dabakar phir try kijiye. Crank ho par start na ho to petrol check kijiye, fuel pump ka fuse ya fuel filter bhi ho sakta hai."
+},
+{
+"id": "poor_pickup",
+"page": 69,
+"q": [
+"car has poor pickup",
+"car feels slow and weak",
+"engine has no power",
+"gaadi pickup nahi le rahi",
+"engine feels weak",
+"car is not pulling"
+],
+"a": "Low pickup is often a clogged air or fuel filter, a loose accelerator cable, a slipping clutch or dragging brakes. Get it checked at a service centre.",
+"ah": "Pickup kam ho to aksar air ya fuel filter band hota hai, accelerator cable dheela, clutch slip ya brake jam rahe hote hain. Service centre par check karwaiye."
+},
+{
+"id": "no_acceleration",
+"page": 69,
+"q": [
+"car does not accelerate",
+"pressing the accelerator does nothing",
+"race dene par gaadi nahi bhaagti"
+],
+"a": "That's usually a broken accelerator cable or a choked fuel filter. Please get it to a service centre.",
+"ah": "Aksar accelerator cable toot jaata hai ya fuel filter band hota hai. Service centre le jaiye."
+},
+{
+"id": "belt_squeal",
+"page": 69,
+"q": [
+"squealing noise from the engine",
+"belt making noise",
+"engine se cheekhne ki awaaz aa rahi hai"
+],
+"a": "A squeal is usually a loose or glazed drive belt. Get the belt tightened or replaced.",
+"ah": "Cheekhne ki awaaz aksar belt dheeli ya ghisi hone se aati hai. Belt kaswa lijiye ya badalwa lijiye."
+},
+{
+"id": "clutch_slip",
+"page": 70,
+"q": [
+"clutch is slipping",
+"engine revs but car doesn't speed up",
+"clutch making noise",
+"clutch slip ho raha hai"
+],
+"a": "A slipping clutch can be wrong pedal travel, a rusty clutch cable or oil on the clutch plate. A noisy clutch needs a check too. Get it looked at by a service centre.",
+"ah": "Clutch slip ho to pedal ki setting, jang laga cable ya plate par oil ho sakta hai. Awaaz aaye tab bhi check zaroori hai. Service centre par dikhaiye."
+},
+{
+"id": "hard_gear",
+"page": 70,
+"q": [
+"gears are hard to shift",
+"gear not going in smoothly",
+"gearbox making noise",
+"gear daalne mein dikkat ho rahi hai"
+],
+"a": "Hard shifting usually means low gearbox oil or a clutch that needs adjusting. A noisy gearbox can be low oil or worn bearings. Get it checked soon.",
+"ah": "Gear mushkil se lage to aksar gearbox oil kam hai ya clutch adjust karna hai. Gearbox se awaaz aaye to oil ya bearing ho sakti hai. Jaldi check karwaiye."
+},
+{
+"id": "brakes_weak",
+"page": 70,
+"q": [
+"brakes are not working properly",
+"brake pedal goes too deep",
+"brakes feel spongy",
+"brake kam lag rahe hain",
+"brake pedal neeche tak chala jaata hai"
+],
+"a": "Weak brakes usually mean low brake fluid, air in the brake lines or worn linings. Drive slowly and get them fixed right away; if they fail, use the parking brake to slow down.",
+"ah": "Brake kam lagein to aksar brake fluid kam, lines mein hawa ya lining ghisi hoti hai. Dheere chalaiye aur turant theek karwaiye, fail hon to handbrake se roko."
+},
+{
+"id": "brake_pull",
+"page": 71,
+"q": [
+"car pulls to one side when braking",
+"brakes pulling left",
+"brake lagane par gaadi ek taraf jaati hai"
+],
+"a": "That's usually oil on one brake lining, unevenly worn brake shoes or a loose part on one side. Get it checked soon.",
+"ah": "Aksar ek taraf ki lining par oil, brake shoe barabar na ghise hon ya koi part dheela ho. Jaldi check karwaiye."
+},
+{
+"id": "brake_noise",
+"page": 71,
+"q": [
+"brakes are squealing",
+"noise when I brake",
+"brake lagane par awaaz aati hai"
+],
+"a": "A brake squeal usually means worn or glazed linings that need cleaning or replacing. Get them checked soon, and right away if you hear grinding.",
+"ah": "Brake ki cheekh aksar lining ghisne ya chikni hone se hoti hai. Jaldi check karwaiye, aur ghisne ki awaaz aaye to turant."
+},
+{
+"id": "steering_hard_mech",
+"page": 71,
+"q": [
+"steering is hard all the time",
+"steering does not come back after a turn",
+"steering wheel is loose",
+"steering mein khel hai"
+],
+"a": "Hard steering can be low tyre pressure or disturbed wheel alignment; check the tyres first. A loose steering or one that doesn't return needs a service centre check.",
+"ah": "Steering bhaari ho to tyre ki hawa ya alignment ho sakta hai, pehle tyre check kijiye. Steering dheela ho ya wapas na aaye to service centre par dikhaiye."
+},
+{
+"id": "wiper_streaks",
+"page": 72,
+"q": [
+"wipers leave streaks",
+"wiper not cleaning properly",
+"wiper se sheesha saaf nahi hota"
+],
+"a": "Clean the edge of the wiper blade. If it still streaks or leaves patches, the rubber is worn, so replace the blade.",
+"ah": "Wiper blade ka kinara saaf kijiye. Phir bhi lakeerein rahein to rubber ghis gaya hai, blade badal dijiye."
+},
+{
+"id": "electrical_not_working",
+"page": 72,
+"q": [
+"horn is not working",
+"power windows stopped working",
+"headlights not working",
+"electrical items not working",
+"horn nahi baj raha"
+],
+"a": "When something electrical stops working, check its fuse first, then look for a loose connector or relay. The fuse box is under the right side of the dashboard.",
+"ah": "Koi electrical cheez band ho jaaye to pehle uska fuse check kijiye, phir dheela connector ya relay dekhiye. Fuse box dashboard ke right side neeche hai."
+},
+{
+"id": "dash_dead",
+"page": 72,
+"q": [
+"no lights come on when I turn the key",
+"dashboard is completely dead",
+"battery and oil lights not showing at all",
+"chabi lagane par dashboard par kuch nahi jalta"
+],
+"a": "That's usually a loose or disconnected battery terminal, a dead battery or a blown fuse. Check the battery connections first.",
+"ah": "Aksar battery ka terminal dheela ya nikla hua, battery down ya fuse uda hota hai. Pehle battery ke connection dekhiye."
+},
+{
+"id": "tyre_wear",
+"page": 72,
+"q": [
+"tyres are wearing unevenly",
+"tyres wearing out fast",
+"tyre ek taraf se ghis raha hai"
+],
+"a": "Uneven wear usually comes from wrong tyre pressure, wheel alignment or balancing. Check the pressure and get the alignment checked.",
+"ah": "Ek taraf ghisaai aksar galat hawa, alignment ya balancing se hoti hai. Hawa check kijiye aur alignment karwaiye."
+},
+{
+"id": "suspension_noise",
+"page": 72,
+"q": [
+"knocking noise from the front over bumps",
+"noise from the suspension",
+"ride feels too bumpy",
+"gaddhe par aage se khat khat awaaz aati hai"
+],
+"a": "Knocks over bumps can be loose wheel or suspension bolts, worn bushes or struts. A very bumpy ride can mean worn struts or overloading. Get it checked soon.",
+"ah": "Gaddhon par khatkhat aksar wheel ya suspension ke bolt dheele, bush ya strut ghise hone se hoti hai. Bahut uchhal ho to strut ya zyada load. Jaldi check karwaiye."
+},
+{
+"id": "blower_not_working",
+"page": 73,
+"q": [
+"AC fan is not blowing",
+"blower motor not working",
+"no air from the vents",
+"AC ki hawa nahi aa rahi"
+],
+"a": "If the blower doesn't run at all, check the blower fuse first; it can also be the fan switch, motor or wiring. If it runs but airflow is weak, the AC filter or evaporator may be blocked.",
+"ah": "Blower bilkul na chale to pehle uska fuse dekhiye, warna switch, motor ya wiring ho sakti hai. Chale par hawa kam ho to AC filter ya evaporator band ho sakta hai."
+},
+{
+"id": "heater_weak",
+"page": 73,
+"q": [
+"heater is not getting warm",
+"not enough heating",
+"heater garam hawa nahi de raha"
+],
+"a": "Weak heating is usually an air leak or a fault in the heater linkage. Get it checked at a service centre.",
+"ah": "Heater kam garam kare to aksar hawa leak hoti hai ya linkage mein kharabi. Service centre par check karwaiye."
+},
+{
+"id": "weekly_checks",
+"page": 68,
+"q": [
+"what should I check every week",
+"regular car checks",
+"har hafte kya check karna chahiye"
+],
+"a": "Once a week check the engine oil, coolant, brake fluid, washer fluid, battery and tyre pressure, and keep the radiator fins clear, especially in the rains.",
+"ah": "Hafte mein ek baar engine oil, coolant, brake fluid, washer ka paani, battery aur tyre ki hawa dekhiye, aur baarish mein radiator ki jaali saaf rakhiye."
+},
+{
+"id": "noise_generic",
+"page": 69,
+"q": [
+"my car is making a weird noise",
+"there is a strange sound from the car",
+"car is making a noise",
+"I hear a noise while driving",
+"gaadi se awaaz aa rahi hai",
+"gaadi mein ajeeb awaaz aa rahi hai"
+],
+"a": "Let's figure it out. What kind of sound is it, like a squeal, a click or a knock, and does it come when you brake, turn, go over bumps or speed up?",
+"ah": "Chaliye pata karte hain. Awaaz kaisi hai, cheekh, click ya khatkhat, aur kab aati hai: brake lagane par, mod par, gaddhon par ya speed badhane par?"
+},
+{
+"id": "fuse",
+"page": 74,
+"q": [
+"where is the fuse box",
+"how do I change a fuse",
+"blown fuse",
+"fuse box kahan hai",
+"fuse kaise badlein"
+],
+"a": "Turn the key to lock. The fuse box is under the right side of the dashboard; pull out the melted fuse with the fuse puller there and fit a spare of the same rating.",
+"ah": "Key lock par kijiye. Fuse box dashboard ke right side neeche hai, wahan ke puller se jala fuse nikaal kar usi rating ka spare lagaiye."
+},
+{
+"id": "fuse_rating",
+"page": 74,
+"q": [
+"which fuse is for the horn",
+"fuse ratings list",
+"what amp fuse should I use",
+"kaunsa fuse kis cheez ka hai"
+],
+"a": "Each fuse's job and rating is printed on the fuse box sticker on the sun visor. Always replace a fuse with the same rating, or the wiring could overheat.",
+"ah": "Har fuse ka kaam aur rating sun visor par lage sticker par likha hai. Hamesha usi rating ka fuse lagaiye, warna wiring garam ho sakti hai."
+},
+{
+"id": "bulbs",
+"page": 79,
+"q": [
+"which headlight bulb does the car use",
+"bulb specifications",
+"headlamp bulb watts",
+"headlight ka bulb kaunsa hai"
+],
+"a": "The headlamps take H4 12 volt 60/55 watt halogen bulbs. Parking and number plate lamps are 5 watt, the indicators, brake and reverse lamps 21 watt, and fog lamps 55 watt.",
+"ah": "Headlight mein H4 12 volt 60/55 watt halogen bulb lagta hai. Parking aur number plate 5 watt, indicator, brake aur reverse 21 watt, aur fog lamp 55 watt."
+},
+{
+"id": "accessories",
+"page": 80,
+"q": [
+"can I fit reverse parking sensors",
+"accessory connectors",
+"can I add fog lamps later",
+"parking sensor lag sakte hain kya"
+],
+"a": "The car has ready connectors for fog lamps, a cigar lighter, a music system, a remote lock kit, reverse parking sensors and a bonnet switch, depending on the version. A Tata dealer can fit them.",
+"ah": "Version ke hisaab se fog lamp, cigar lighter, music system, remote lock, reverse parking sensor aur bonnet switch ke connector pehle se hain. Tata dealer laga dega."
+},
+{
+"id": "car_wash",
+"page": 82,
+"q": [
+"how should I wash the car",
+"car washing tips",
+"which shampoo to use for washing",
+"gaadi kaise dhoyein"
+],
+"a": "Wash it in the shade with a mild car shampoo and a soft sponge or cloth, rinse well and dry it fully. Don't use petrol or kerosene on the paint, and keep pressure jets away from electrical parts.",
+"ah": "Chhaon mein mild car shampoo aur naram sponge se dhoiye, achhe se paani daal kar poora sukhaiye. Paint par petrol ya kerosene mat lagaiye, aur pressure jet electrical parts par mat maariye."
+},
+{
+"id": "stain_removal",
+"page": 82,
+"q": [
+"how do I remove tar from the paint",
+"bird droppings on the car",
+"stains on the body",
+"gaadi par daag kaise hatayein"
+],
+"a": "Remove bird droppings, tar and insects as soon as you can. For tar, use turpentine or a paint safe stain remover, then wash and dry.",
+"ah": "Chidiya ki beet, tar aur keede jaldi saaf kijiye. Tar ke liye turpentine ya paint safe stain remover lagaiye, phir dhokar sukhaiye."
+},
+{
+"id": "waxing",
+"page": 83,
+"q": [
+"should I wax my car",
+"paint looks dull",
+"how to polish the car",
+"wax kab karna chahiye"
+],
+"a": "Wax it when water stops beading and sits in patches. If the paint still looks dull after waxing, use a polish.",
+"ah": "Jab paani boondon mein na ruke aur phail jaaye tab wax kijiye. Wax ke baad bhi chamak na aaye to polish kijiye."
+},
+{
+"id": "rust_protection",
+"page": 83,
+"q": [
+"how do I stop rust",
+"how to protect the car from corrosion",
+"underbody wash",
+"jang se kaise bachayein"
+],
+"a": "Wash the car often, especially in coastal or polluted areas, pressure wash the underbody every three months, touch up deep scratches quickly and keep drain holes clear.",
+"ah": "Gaadi baar baar dhoiye, khaas kar samundar ke paas ya pradooshan mein, har teen mahine neeche se pressure wash karwaiye, gehre scratch jaldi theek karwaiye aur drain hole saaf rakhiye."
+},
+{
+"id": "interior_cleaning",
+"page": 82,
+"q": [
+"how to clean the carpets",
+"how do I clean the windows inside",
+"seat belt cleaning",
+"andar ki safai kaise karein"
+],
+"a": "Vacuum the carpets often and use a foam cleaner without extra water. Clean the glass with a glass cleaner and soft cloth, and seat belts with mild soapy water, never bleach.",
+"ah": "Carpet ko vacuum kijiye aur foam cleaner bina zyada paani ke lagaiye. Sheesha glass cleaner aur naram kapde se, aur seat belt halke sabun paani se, bleach kabhi nahi."
+},
+{
+"id": "fastag",
+"page": 83,
+"q": [
+"what is the sticker on the windscreen",
+"RFID tag for toll",
+"can I remove the toll tag",
+"windscreen par toll wala sticker"
+],
+"a": "That's the RFID tag for electronic toll payment. Don't peel or tamper with it, or it stops working.",
+"ah": "Woh electronic toll ka RFID tag hai. Use mat ukhaadiye, warna kaam karna band kar dega."
+},
+{
+"id": "long_parking",
+"page": 84,
+"q": [
+"car will be parked for a long time",
+"leaving the car unused for months",
+"how to store the car",
+"gaadi bahut din khadi rahegi"
+],
+"a": "Park it covered and dry in gear with the handbrake off, disconnect the battery minus cable, lift the wipers off the glass, pump the tyres 0.5 bar extra, and check the battery every six weeks.",
+"ah": "Dhaki sookhi jagah gear mein khadi kijiye, handbrake mat lagaiye, battery ka minus taar hataiye, wiper sheeshe se uthaiye, tyre mein 0.5 bar zyada hawa, aur har chhe hafte battery dekhiye."
+},
+{
+"id": "brake_fluid",
+"page": 85,
+"q": [
+"how do I check the brake fluid",
+"which brake oil to use",
+"where is the brake fluid reservoir",
+"brake oil kaunsa daalein"
+],
+"a": "The brake fluid container is under the front hood; the level should be between min and max. Top up only with DOT 4 brake fluid, and keep it off the paint and your skin.",
+"ah": "Brake fluid ka dabba front hood ke andar hai, level min aur max ke beech hona chahiye. Sirf DOT 4 brake fluid daaliye, aur paint ya haath par mat girne dijiye."
+},
+{
+"id": "washer_fluid",
+"page": 85,
+"q": [
+"where do I fill washer water",
+"windscreen washer is empty",
+"can I put soap in the washer",
+"wiper ka paani kahan daalein"
+],
+"a": "The washer reservoir is under the front hood; top it up with water or washer fluid. Don't add detergent or solvents.",
+"ah": "Washer ka dabba front hood ke andar hai, paani ya washer fluid bhariye. Usmein sabun ya detergent mat daaliye."
+},
+{
+"id": "engine_cover",
+"page": 86,
+"q": [
+"how do I reach the engine",
+"how to open the engine compartment",
+"where is the dipstick",
+"engine tak kaise pahunchein"
+],
+"a": "Fold the rear seat backrest, then remove the wing bolt on the engine cover behind it and lift the cover off. The oil dipstick, coolant tank and air filter are there.",
+"ah": "Rear seat ka backrest modiye, phir peeche engine cover ka wing bolt kholkar cover hata dijiye. Wahan oil dipstick, coolant tank aur air filter hain."
+},
+{
+"id": "oil_check",
+"page": 87,
+"q": [
+"how do I check the engine oil",
+"check oil level",
+"how to use the dipstick",
+"engine oil kaise check karein",
+"oil kitna hai kaise pata karein"
+],
+"a": "Check it on level ground with the engine cold. Pull out the dipstick, wipe it, put it back and pull it out again. If it's below the middle of the min and max marks, top up with 15W-40, never above max.",
+"ah": "Samtal jagah par thande engine mein dekhiye. Dipstick nikaal kar poochhiye, wapas daal kar phir nikaaliye. Min aur max ke beech se kam ho to 15W-40 oil daaliye, max se upar nahi."
+},
+{
+"id": "oil_topup",
+"page": 87,
+"q": [
+"how do I add engine oil",
+"oil is low how to top up",
+"engine oil kaise daalein"
+],
+"a": "Open the oil filler cap and pour slowly up to the upper mark on the dipstick, don't overfill. Then run the engine a minute, switch off, let it settle and check again.",
+"ah": "Oil filler cap kholkar dheere dheere dipstick ke upar wale nishaan tak daaliye, zyada mat bhariye. Phir ek minute engine chalakar band kijiye aur dobara check kijiye."
+},
+{
+"id": "oil_grade",
+"page": 94,
+"q": [
+"which engine oil should I use",
+"engine oil grade",
+"how much engine oil does it take",
+"kaunsa engine oil daalein",
+"engine oil grade kya hai"
+],
+"a": "Use 15W-40 engine oil of API SJ grade or better. The engine takes 2.2 litres.",
+"ah": "15W-40 API SJ ya usse behtar engine oil daaliye. Engine mein 2.2 litre oil aata hai."
+},
+{
+"id": "coolant",
+"page": 87,
+"q": [
+"how do I check the coolant",
+"coolant level is low",
+"how to top up coolant",
+"coolant kaise check karein",
+"coolant kam hai",
+"where do I put coolant",
+"where is the coolant tank",
+"coolant kahan daalte hain",
+"coolant ki tanki kahan hai"
+],
+"a": "The see-through coolant tank is under the engine cover behind the rear seat. With the engine cold, keep it between min and max; top up with 50:50 premixed coolant, never with the cap opened hot.",
+"ah": "Coolant ka transparent tank rear seat ke peeche engine cover ke neeche hai. Thande engine mein min aur max ke beech rakhiye, kam ho to 50:50 premixed coolant daaliye, garam mein cap mat kholiye."
+},
+{
+"id": "coolant_water",
+"page": 88,
+"q": [
+"can I put water instead of coolant",
+"no coolant available what to use",
+"coolant ki jagah paani daal sakte hain"
+],
+"a": "In an emergency, plain water is fine. Later, get the cooling system flushed and refilled with proper premixed coolant.",
+"ah": "Emergency mein saada paani chal jaayega. Baad mein cooling system saaf karwa kar sahi premixed coolant bharwaiye."
+},
+{
+"id": "coolant_type",
+"page": 94,
+"q": [
+"which coolant should I use",
+"coolant capacity",
+"kaunsa coolant daalein"
+],
+"a": "Use a branded 50:50 premixed coolant to JIS K 2234. The system holds about 2.4 litres, or 4 litres with a heater.",
+"ah": "Branded 50:50 premixed coolant, JIS K 2234 wala, daaliye. Isme lagbhag 2.4 litre aata hai, heater wale mein 4 litre."
+},
+{
+"id": "air_filter",
+"page": 88,
+"q": [
+"how do I clean the air filter",
+"where is the air filter",
+"when to replace the air filter",
+"air filter kab badlein"
+],
+"a": "The air filter is on the left of the engine compartment. Blow the dust off with low pressure air; clean it every 10,000 km and replace it every 30,000 km, more often in dusty areas.",
+"ah": "Air filter engine compartment ke left side hai. Halki hawa se dhool saaf kijiye, har 10,000 km par saaf aur 30,000 km par badliye, dhool wali jagah zyada jaldi."
+},
+{
+"id": "spark_plug",
+"page": 88,
+"q": [
+"which spark plug does the car use",
+"spark plug gap",
+"when to change spark plugs",
+"spark plug kaunsa lagta hai"
+],
+"a": "It uses Champion RC8YC or RC10YC plugs with a 0.8 to 0.9 mm gap. Replace them every 30,000 km, and don't overtighten.",
+"ah": "Isme Champion RC8YC ya RC10YC plug lagte hain, gap 0.8 se 0.9 mm. Har 30,000 km par badliye, aur zyada mat kasiye."
+},
+{
+"id": "tyre_pressure",
+"page": 89,
+"q": [
+"what is the tyre pressure",
+"how much air in the tyres",
+"recommended psi",
+"tyre mein kitni hawa daalein",
+"tyre pressure kitna hona chahiye"
+],
+"a": "Front tyres 26 to 28 psi, rear tyres and the spare 28 to 30 psi. Check them when the tyres are cold.",
+"ah": "Aage ke tyre mein 26 se 28 psi, peeche aur stepney mein 28 se 30 psi. Thande tyre par check kijiye."
+},
+{
+"id": "tyre_size",
+"page": 62,
+"q": [
+"what is the tyre size",
+"are front and rear tyres the same",
+"tyre ka size kya hai"
+],
+"a": "The front tyres are 135/70 R12 and the rear tyres are wider, 155/65 R12. The spare is 135/70 R12, same as the front. All are tubeless.",
+"ah": "Aage ke tyre 135/70 R12 hain aur peeche wale chaude, 155/65 R12. Stepney 135/70 R12, aage jaisi. Sab tubeless hain."
+},
+{
+"id": "tyre_replace",
+"page": 89,
+"q": [
+"when should I replace my tyres",
+"bulge on the tyre",
+"crack on the tyre side",
+"tyre kab badalna chahiye"
+],
+"a": "Replace a tyre if it has a bump or bulge, cuts or cracks on the side, visible cords, or the tread is worn out or uneven.",
+"ah": "Tyre mein ubhaar ho, side par kat ya daraar ho, andar ke dhaage dikhen, ya tread ghis gaya ho to tyre badal dijiye."
+},
+{
+"id": "tyre_comfort",
+"page": 89,
+"q": [
+"ride is too hard",
+"can I use less air for comfort",
+"over inflated tyres",
+"zyada hawa se gaadi uchhalti hai",
+"bumpy ride because of too much tyre air",
+"softer ride tyre pressure"
+],
+"a": "Too much air makes the ride bumpy. For a softer ride you can use the lower end, 26 psi front and 28 rear. Too little air wastes fuel and heats the tyres.",
+"ah": "Zyada hawa se gaadi uchhalti hai. Aaram ke liye aage 26 aur peeche 28 psi rakhiye. Bahut kam hawa se petrol zyada lagta hai aur tyre garam hote hain."
+},
+{
+"id": "tubeless_repair",
+"page": 90,
+"q": [
+"can a tubeless tyre be repaired",
+"tyre keeps losing air slowly",
+"tubeless puncture",
+"tyre dheere dheere hawa chhod raha hai"
+],
+"a": "Yes, get it repaired at a tyre shop with proper machines. Slow air loss can come from a damaged bead, a scratched inner layer or a bent rim, so get those checked too.",
+"ah": "Haan, sahi machine wali tyre shop se theek karwaiye. Dheere hawa nikalna bead, andar ki parat ya mude rim se bhi ho sakta hai, woh bhi check karwaiye."
+},
+{
+"id": "wheel_alignment",
+"page": 91,
+"q": [
+"when should I do wheel alignment",
+"wheel balancing",
+"tyre rotation",
+"alignment kab karwayein"
+],
+"a": "Get the wheel alignment checked and the tyres swapped and balanced every 10,000 km, front with front and rear with rear. Balance a wheel whenever its tyre is taken off.",
+"ah": "Har 10,000 km par alignment check aur tyre swap ke saath balancing karwaiye, aage ke aage aur peeche ke peeche. Tyre utarne par balancing zaroor karwaiye."
+},
+{
+"id": "catalytic_converter",
+"page": 91,
+"q": [
+"catalytic converter care",
+"can I use leaded petrol",
+"catalytic converter kya hai"
+],
+"a": "The catalytic converter needs no maintenance, but use only unleaded petrol; even one tank of leaded or adulterated fuel can damage it. Don't park over dry grass, the exhaust gets very hot.",
+"ah": "Catalytic converter ko maintenance nahi chahiye, bas unleaded petrol hi daaliye, ek baar ka milawati petrol bhi kharab kar sakta hai. Sookhi ghaas par mat khadi kijiye."
+},
+{
+"id": "battery_location",
+"page": 92,
+"q": [
+"where is the battery",
+"battery location",
+"battery kahan hai"
+],
+"a": "The battery is under the driver's seat.",
+"ah": "Battery driver ki seat ke neeche hai."
+},
+{
+"id": "battery_care",
+"page": 92,
+"q": [
+"white powder on the battery terminals",
+"battery terminal corrosion",
+"how do I clean the battery",
+"battery ke terminal par safed powder"
+],
+"a": "Cover the terminals with baking soda solution, let it bubble, wash with water and dry. Then coat them with petroleum jelly. Remove the minus cable first and refit it last.",
+"ah": "Terminal par baking soda ka ghol lagaiye, jhaag khatam hone par paani se dhokar sukhaiye, phir petroleum jelly lagaiye. Minus taar pehle hataiye aur aakhir mein lagaiye."
+},
+{
+"id": "battery_safety",
+"page": 92,
+"q": [
+"is the battery dangerous",
+"battery acid safety",
+"battery ke paas kya dhyan rakhein"
+],
+"a": "Battery gas can explode, so keep sparks, flames and smoking away. The acid burns skin and eyes; wear gloves and eye protection, or let a mechanic handle it.",
+"ah": "Battery ki gas phat sakti hai, aag aur cigarette door rakhiye. Acid se jalan hoti hai, gloves aur chashma pehniye, ya mechanic se karwaiye."
+},
+{
+"id": "battery_spec",
+"page": 97,
+"q": [
+"battery capacity",
+"which battery does the car use",
+"battery kitne amp ki hai"
+],
+"a": "It's a 12 volt, 35 amp hour battery, with a 70 amp alternator.",
+"ah": "Yeh 12 volt, 35 amp hour ki battery hai, aur alternator 70 amp ka."
+},
+{
+"id": "gearbox_oil",
+"page": 93,
+"q": [
+"which gear oil to use",
+"transmission oil grade",
+"gearbox mein kaunsa oil"
+],
+"a": "The gearbox takes 1.4 litres of EP 80 gear oil. It's changed every 20,000 km.",
+"ah": "Gearbox mein EP 80 gear oil, 1.4 litre aata hai. Har 20,000 km par badla jaata hai."
+},
+{
+"id": "fuel_type",
+"page": 94,
+"q": [
+"which petrol should I use",
+"can I use premium petrol",
+"octane rating",
+"kaunsa petrol daalein",
+"which fuel does it use"
+],
+"a": "Use unleaded petrol rated at least 91 octane. Never use leaded petrol; it damages the catalytic converter.",
+"ah": "Kam se kam 91 octane wala unleaded petrol daaliye. Leaded petrol kabhi nahi, catalytic converter kharab hota hai."
+},
+{
+"id": "fuel_tank",
+"page": 97,
+"q": [
+"what is the fuel tank capacity",
+"how many litres of petrol",
+"tank kitne litre ka hai"
+],
+"a": "The fuel tank holds 15 litres.",
+"ah": "Petrol tank 15 litre ka hai."
+},
+{
+"id": "engine_specs",
+"page": 96,
+"q": [
+"what is the engine capacity",
+"how powerful is the engine",
+"engine cc",
+"how many cylinders",
+"engine kitne cc ka hai"
+],
+"a": "It's a 624 cc two cylinder petrol engine with multi point fuel injection, giving 38 PS of power and 51 Nm of torque. It's at the rear and drives the rear wheels.",
+"ah": "Yeh 624 cc ka do cylinder petrol engine hai, multi point fuel injection ke saath, 38 PS power aur 51 Nm torque. Engine peeche hai aur peeche ke pahiye chalata hai."
+},
+{
+"id": "gearbox_specs",
+"page": 96,
+"q": [
+"how many gears does the car have",
+"is it manual or automatic",
+"gear kitne hain"
+],
+"a": "It has a 4 speed manual gearbox with reverse; all forward gears are synchromesh.",
+"ah": "Isme 4 speed manual gearbox hai aur ek reverse, saare aage ke gear synchromesh hain."
+},
+{
+"id": "brakes_specs",
+"page": 97,
+"q": [
+"what type of brakes does it have",
+"disc brakes or drum",
+"brake kaunse hain"
+],
+"a": "It has 180 mm drum brakes on all four wheels with a dual circuit system, and the parking brake works on the rear wheels.",
+"ah": "Chaaron pahiyon par 180 mm drum brake hain, dual circuit ke saath, aur handbrake peeche ke pahiyon par lagta hai."
+},
+{
+"id": "steering_specs",
+"page": 97,
+"q": [
+"does the car have power steering",
+"steering type",
+"power steering hai kya"
+],
+"a": "Yes, it has rack and pinion steering with electric power steering on most versions.",
+"ah": "Haan, rack and pinion steering hai, zyaadatar models mein electric power steering ke saath."
+},
+{
+"id": "dimensions",
+"page": 99,
+"q": [
+"how long is the car",
+"car width and height",
+"what is the ground clearance",
+"turning radius",
+"gaadi kitni lambi hai"
+],
+"a": "The car is about 3.1 metres long, 1.5 metres wide and 1.65 metres tall, with 180 mm ground clearance and an 8 metre turning circle.",
+"ah": "Gaadi lagbhag 3.1 metre lambi, 1.5 metre chaudi aur 1.65 metre oonchi hai, ground clearance 180 mm aur turning circle 8 metre."
+},
+{
+"id": "capacity",
+"page": 98,
+"q": [
+"how many people can sit",
+"what is the maximum load",
+"how heavy is the car",
+"luggage space",
+"kitne log baith sakte hain"
+],
+"a": "It seats four, two front and two rear, with a 300 kg payload. It weighs about 600 to 660 kg. Folding the rear seat makes much more luggage room.",
+"ah": "Isme chaar log baithte hain, do aage do peeche, aur 300 kg tak load. Gaadi ka wazan lagbhag 600 se 660 kg hai. Rear seat modne par saamaan ki jagah badh jaati hai."
+},
+{
+"id": "car_identity",
+"page": 100,
+"q": [
+"where is the chassis number",
+"where is the engine number",
+"VIN location",
+"chassis number kahan likha hai"
+],
+"a": "The chassis number is punched on the right front door pillar, and there's a chassis number plate on the front cross member under the bonnet.",
+"ah": "Chassis number right side ke aage ke darwaze ke pillar par khuda hai, aur bonnet ke neeche cross member par plate bhi hai."
+},
+{
+"id": "free_service",
+"page": 102,
+"q": [
+"when is the first free service",
+"how many free services do I get",
+"free service schedule",
+"free service kab hai"
+],
+"a": "You get three free services, labour only: at 1,000 to 1,500 km or 3 months, 10,000 km or 12 months, and 20,000 km or 24 months, whichever comes first. Bring the coupons from your invoice.",
+"ah": "Teen free service milti hain, sirf labour: 1,000 se 1,500 km ya 3 mahine, 10,000 km ya 12 mahine, aur 20,000 km ya 24 mahine, jo pehle ho. Invoice ke coupon le jaiye."
+},
+{
+"id": "service",
+"page": 101,
+"q": [
+"how often should the car be serviced",
+"service interval",
+"when is the next service due",
+"service kab karwani chahiye"
+],
+"a": "Service it every 10,000 km or once a year, whichever comes first. The free services are at 1,000 to 1,500 km, 10,000 km and 20,000 km.",
+"ah": "Har 10,000 km ya saal mein ek baar, jo pehle ho, service karwaiye. Free service 1,000 se 1,500 km, 10,000 km aur 20,000 km par hain."
+},
+{
+"id": "oil_change",
+"page": 101,
+"q": [
+"when should I change the engine oil",
+"oil change interval",
+"engine oil kab badlein",
+"engine oil change kab hota hai"
+],
+"a": "Change the engine oil and oil filter every 10,000 km or 12 months, whichever comes first.",
+"ah": "Engine oil aur oil filter har 10,000 km ya 12 mahine mein, jo pehle ho, badaliye."
+},
+{
+"id": "coolant_change",
+"page": 101,
+"q": [
+"when should the coolant be changed",
+"when to change brake fluid",
+"coolant kab badlein"
+],
+"a": "Change the coolant and the brake fluid every 40,000 km or two years, whichever comes first.",
+"ah": "Coolant aur brake fluid har 40,000 km ya do saal mein, jo pehle ho, badalwaiye."
+},
+{
+"id": "timing_belt",
+"page": 101,
+"q": [
+"when should the timing belt be replaced",
+"alternator belt replacement",
+"timing belt kab badlein"
+],
+"a": "The timing belt is checked at 40,000 km and replaced at 100,000 km. The alternator belt is replaced every 40,000 km or two years.",
+"ah": "Timing belt 40,000 km par check aur 100,000 km par badli jaati hai. Alternator belt har 40,000 km ya do saal mein."
+},
+{
+"id": "ac_filter",
+"page": 102,
+"q": [
+"when should the AC filter be changed",
+"AC smells bad",
+"cabin air filter",
+"AC filter kab badlein"
+],
+"a": "The AC filter is cleaned at every service and replaced every 30,000 km.",
+"ah": "AC filter har service par saaf hota hai aur har 30,000 km par badla jaata hai."
+},
+{
+"id": "service_where",
+"page": 102,
+"q": [
+"where can I get the car serviced",
+"authorised service centre",
+"who handles warranty repairs",
+"service kahan karwayein"
+],
+"a": "Any Tata Motors authorised dealer workshop, service centre or service point can service it. Warranty repairs go to an authorised dealer or a service centre that handles warranty.",
+"ah": "Kisi bhi Tata Motors authorised dealer workshop, service centre ya service point par service karwaiye. Warranty ka kaam dealer ya warranty wale service centre mein hota hai."
+},
+{
+"id": "warranty",
+"page": 9,
+"q": [
+"how long is the warranty",
+"warranty period",
+"is my car under warranty",
+"warranty kitne saal ki hai"
+],
+"a": "The car's warranty is 4 years or 60,000 km, whichever comes first, from the date of sale.",
+"ah": "Gaadi ki warranty bechne ki taareekh se 4 saal ya 60,000 km, jo pehle ho, tak hai."
+},
+{
+"id": "warranty_exclusions",
+"page": 9,
+"q": [
+"what is not covered by the warranty",
+"are tyres and battery covered",
+"warranty mein kya nahi aata"
+],
+"a": "Normal wear, bulbs, filters, oil changes and accident damage aren't covered. Tyres and the battery have their own makers' warranty. Servicing outside authorised centres or racing can void it.",
+"ah": "Normal ghisaai, bulb, filter, oil change aur accident ka nuksaan warranty mein nahi. Tyre aur battery ki warranty unki company deti hai. Bahar service ya racing se warranty khatam ho sakti hai."
+},
+{
+"id": "emission_tips",
+"page": 11,
+"q": [
+"how can I reduce pollution from my car",
+"emission check",
+"PUC check",
+"pradooshan kaise kam karein"
+],
+"a": "Drive smoothly, switch off at long signals, keep the filters and spark plugs serviced, fix any leaks quickly and get the emission checked regularly.",
+"ah": "Aaram se chalaiye, lambe signal par engine band kijiye, filter aur spark plug ki service samay par, leak jaldi theek, aur emission check karwate rahiye."
+},
+{
+"id": "car_overview",
+"page": 13,
+"q": [
+"tell me about this car",
+"car features",
+"which car is this",
+"is gaadi ke baare mein batao"
+],
+"a": "This is the Tata Nano: a four door, four seater with a 624 cc rear engine, electric power steering on most versions, tubeless tyres and a 15 litre tank.",
+"ah": "Yeh Tata Nano hai: chaar darwaze, chaar seat, peeche 624 cc ka engine, zyaadatar models mein electric power steering, tubeless tyre aur 15 litre ki tanki."
+},
+{
+"id": "bt_pair",
+"page": 120,
+"q": [
+"how do I connect my phone by bluetooth to the music system",
+"bluetooth pairing with the radio",
+"music system bluetooth name",
+"music system se phone kaise connect karein"
+],
+"a": "On the music system, short press the call accept button to enter Bluetooth mode. On your phone, search for \"TATA NANO\" and enter the PIN 1234.",
+"ah": "Music system par call accept button chhota dabakar Bluetooth mode mein jaiye. Phone mein \"TATA NANO\" dhoondhiye aur PIN 1234 daaliye."
+},
+{
+"id": "bt_pin",
+"page": 120,
+"q": [
+"what is the bluetooth pin",
+"music system bluetooth password",
+"bluetooth ka password kya hai",
+"bluetooth code for the music system"
+],
+"a": "The music system's default Bluetooth PIN is 1234.",
+"ah": "Music system ka Bluetooth PIN 1234 hai."
+},
+{
+"id": "bt_new_phone",
+"page": 123,
+"q": [
+"cannot pair a second phone",
+"how do I remove the paired phone",
+"delete bluetooth phone from the music system",
+"naya phone connect nahi ho raha"
+],
+"a": "The music system pairs only one phone. Exit Bluetooth mode with a short press of reject, then long press reject until it shows DELETED, and pair the new phone.",
+"ah": "Music system ek hi phone jodta hai. Reject chhota dabakar Bluetooth mode se bahar aaiye, phir DELETED aane tak reject der tak dabaiye, aur naya phone jodiye."
+},
+{
+"id": "bt_calls",
+"page": 122,
+"q": [
+"how do I answer a call on the music system",
+"reject a call from the radio",
+"take the call privately on my phone",
+"music system se call kaise uthayein"
+],
+"a": "Short press accept to answer and reject to end or decline. Long press accept during a call to move it back to your phone privately. A short press of power mutes your microphone.",
+"ah": "Call uthane ke liye accept chhota dabaiye, katne ke liye reject. Call ke beech accept der tak dabane se baat phone par private ho jaati hai. Power chhota dabane se mic mute."
+},
+{
+"id": "usb_music",
+"page": 117,
+"q": [
+"how to play songs from a pen drive",
+"USB not playing",
+"which USB formats work",
+"pen drive se gaane kaise chalayein"
+],
+"a": "Plug the pen drive into the music system's USB slot and it switches to USB. It plays MP3 and WMA, up to 16 GB, not NTFS or partitioned drives.",
+"ah": "Pen drive music system ke USB slot mein lagaiye, woh USB par chala jaayega. MP3 aur WMA chalte hain, 16 GB tak, NTFS ya partition wali drive nahi."
+},
+{
+"id": "aux",
+"page": 118,
+"q": [
+"how do I use the aux cable",
+"aux not working",
+"aux se gaane kaise chalayein",
+"aux cable lagani hai"
+],
+"a": "Plug in the aux cable, then press the source button to select AUX. If nothing is plugged in it shows NO AUX.",
+"ah": "Aux cable lagaiye, phir source button dabakar AUX chuniye. Kuch na laga ho to NO AUX dikhata hai."
+},
+{
+"id": "radio_stations",
+"page": 109,
+"q": [
+"how do I save radio stations",
+"auto store FM stations",
+"how to search radio stations",
+"radio station kaise save karein"
+],
+"a": "Long press the source button to auto store the six strongest stations. Hold the arrow keys to seek, and hold a preset button 1 to 6 to save the current station.",
+"ah": "Source button der tak dabaiye, chhe sabse achhe station save ho jaayenge. Arrow der tak dabakar station dhoondhiye, aur 1 se 6 button der tak dabakar station save kijiye."
+},
+{
+"id": "sound_settings",
+"page": 125,
+"q": [
+"how do I change the bass",
+"equalizer settings on the music system",
+"sound only from the front speakers",
+"bass kaise badhaun"
+],
+"a": "Press MENU on the music system, then choose bass, treble, balance, fader or EQ with the arrows and adjust. EQ has Normal, Jazz, Pop, Rock and Classic.",
+"ah": "Music system par MENU dabaiye, arrow se bass, treble, balance, fader ya EQ chuniye aur badaliye. EQ mein Normal, Jazz, Pop, Rock aur Classic hain."
+},
+{
+"id": "music_power",
+"page": 107,
+"q": [
+"how do I switch off the music system",
+"how to mute the radio",
+"music system on nahi ho raha"
+],
+"a": "Long press the power button to switch the music system on or off, and short press it to mute. It only works with the key at ACC or ON.",
+"ah": "Music system on ya off ke liye power button der tak dabaiye, mute ke liye chhota. Yeh key ACC ya ON par hi chalta hai."
+},
+{
+"id": "cd_error",
+"page": 113,
+"q": [
+"CD is not playing",
+"music system shows ERROR",
+"CD stuck",
+"CD nahi chal rahi"
+],
+"a": "ERROR means the disc can't be read, it's upside down or not an audio CD, and it's ejected. Don't use 8 cm discs or discs with stickers.",
+"ah": "ERROR ka matlab disc padhi nahi ja rahi, ulti lagi hai ya audio CD nahi, aur woh bahar aa jaati hai. 8 cm ya sticker wali disc mat lagaiye."
+},
+{
+"id": "usb_charging",
+"page": 118,
+"q": [
+"can I charge my phone from the music system USB",
+"phone charging slowly from USB",
+"USB se phone charge hoga kya"
+],
+"a": "Yes, but the music system's USB port gives only 0.5 amps, so it charges slowly. Use the 12 volt socket with a car charger for faster charging.",
+"ah": "Haan, par music system ka USB sirf 0.5 amp deta hai, isliye dheere charge hota hai. Jaldi charging ke liye 12 volt socket mein car charger lagaiye."
+}
+],
+"accuracy": {
+"tests": {
+"right": 253,
+"questions": 272,
+"wrong": 11,
+"none_answered": 1,
+"none": 39
+},
+"tests2": {
+"right": 135,
+"questions": 145,
+"wrong": 7,
+"none_answered": 1,
+"none": 25
+},
+"tests_quick": {
+"right": 41,
+"questions": 41,
+"wrong": 0,
+"none_answered": 0,
+"none": 10
+}
+}
+}

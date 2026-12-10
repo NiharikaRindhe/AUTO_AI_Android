@@ -1,0 +1,62 @@
+# Fresh messy wordings, written after the 8 Dec fixes and never used to change the rules: the honest score.
+# expected | said
+
+hvac.temp | yaar bahut thand lag rhi
+hvac.temp | kitni thand hai
+hvac.temp | brr its cold
+hvac.temp | feeling cold
+hvac.temp | mujhe garmi lg rhi
+hvac.temp | uff garmi
+hvac.temp | its really hot today
+hvac.temp | im feeling hot
+hvac.temp | gaadi bahut garam ho gayi andar se
+hvac.power on=true | ac chalao na
+hvac.power on=true | ac lga do
+hvac.power on=true | turn on the ac pls
+hvac.power on=false | ac off krdo
+hvac.power on=false | band kro ac
+hvac.power on=false | switch off the ac
+hvac.temp val=23 | ac 23 kr do
+hvac.temp val=21 | temp 21 pe rakho
+hvac.temp val=19 | set the temperature to 19
+hvac.temp val=22 | twenty two degrees please
+hvac.fan level=1 | fan 1 pe kro
+hvac.fan | fan slow kro
+hvac.fan | fan ki speed badhao
+win.set pct=100 | khidki khol do yaar
+win.set pct=0 | khidki band kr do
+win.set pos=driver pct=100 | meri khidki kholo
+win.set pos=passenger pct=0 | passenger side ka sheesha band kro
+win.adjust | window thoda khol do
+win.set pos=all pct=100 | sab windows khol do
+win.set pos=rear | peeche ki khidkiyan kholo
+win.set pct=50 | window aadha kholo
+light.ambient color=red | lal light kro
+light.ambient color=green | hari light lagao
+light.ambient color=pink | ambient pink kr do
+light.ambient color=blue | make the lights blue
+volume.set | volume kam krdo
+volume.set | awaaz thodi tez kro
+volume.set | turn up the volume
+volume.set | volume down
+volume.set | bahut loud hai
+media.ctrl | gaana band kro
+media.ctrl | next wala gaana
+media.ctrl | pause the song
+media.ctrl | music resume kro
+media.ctrl | previous track
+nav.nearby | atm kahan hai
+nav.nearby | paas mein koi hospital
+nav.nearby | nearest petrol pump dikhao
+nav.saved name=home | ghar chalo
+nav.saved name=office | office le chalo
+nav.stop | navigation stop kro
+call.place | priya ko call kr do
+call.end | call kaat do yaar
+call.end | phone kat do
+call.answer | phone utha lo
+msg.draft | priya ko message bhejo ki main aa rha hu
+set.brightness | screen thodi dim kro
+set.brightness | brightness badha do
+car.status | kitna petrol hai
+car.status | tank mein kitna fuel bacha hai

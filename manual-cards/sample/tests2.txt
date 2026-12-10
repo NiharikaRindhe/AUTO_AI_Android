@@ -1,0 +1,174 @@
+# Second held-out set, written after tuning on tests.txt and never used to change the cards.
+# Longer, chattier and messier, like real speech.
+
+overheat | hey gem the engine temperature light just started blinking and it's beeping
+overheat | the needle went all the way up to h
+overheat | yaar engine ka temperature red mein chala gaya
+oil_light | there is a red light that looks like a lamp with a drop
+oil_light | the oil light just came on what do i do
+battery_light | there's a battery sign glowing in the cluster
+brake_light | why is my brake light showing on the meter
+steering | power steering ka warning aa gaya
+steering | the steering is suddenly very hard to turn and a light is on
+engine_light | yellow engine light on is it safe to drive
+engine_light | check engine aa raha hai
+fuel_light | fuel almost empty
+fuel_light | low fuel warning is on
+fuel_gauge_fluctuates | the fuel needle keeps moving around
+speed_limit | the car cuts off at 105
+indicator_fast_blink | my left indicator is blinking faster than normal
+high_beam_indicator | there's a blue lamp on my dashboard what is it
+trip_reset | i want to reset the trip
+mileage_display | what's my average fuel economy
+distance_to_empty | how much range do i have left
+clock_set | set the time on the car clock
+obd_port | where is the obd connector
+key_positions | what does the on position do on the key
+crank_limit | how long can i keep cranking the engine
+headlights | i need to switch on the headlights
+headlights | lights on karne ka tarika batao
+high_beam | how to put the lights on full
+fog_lamps | where are the fog lamp controls
+indicators | how do i indicate left
+hazard_lights | how to turn on the emergency flashers
+hazard_lights | hazard light ka button kahan hai
+wipers | how do i use the wipers
+wipers | wiper ki speed kaise badhaun
+washer | how to wash the windscreen while driving
+ac_on | ac chalu kaise karte hain
+ac_cooling | the ac is not cooling properly
+ac_cooling | bahut garmi lag rahi hai gaadi mein
+recirculation | should i use recirculation or fresh air
+demist | the windscreen keeps fogging up from inside
+demist | i cant see anything the glass is all foggy
+heater | how do i get warm air
+air_direction | send the air to the windshield and feet
+ac_gas | what refrigerant does the ac use
+interior_light | the roof light stays on all the time
+side_mirrors | how do i set my side mirrors
+power_windows | front windows are not going up
+power_socket | 12v socket kahan hai
+parking_brake | how do i release the parking brake
+parking_brake | handbrake kaise chhodte hain
+reverse_gear | how do i engage reverse
+bonnet | i want to open the bonnet
+bonnet | front hood kholna hai
+fuel_cap | where is the petrol cap
+fuel_cap | fuel daalne ki jagah kahan hai
+remote_lock | how do i lock using the remote
+alarm | my car alarm won't stop
+remote_battery | my key remote battery is dead
+seat_adjust | how can i move the driver's seat
+seat_recline | how do i make the seat recline
+rear_seat_fold | i need to fold the rear seat for luggage
+seat_belt | how should i wear my seat belt
+child_safety | my child wants to sit in front is it ok
+before_drive | what to check before driving
+fuel_economy | how do i save petrol
+fuel_economy | car ka average kaise badhayein
+economy_speeds | when should i change gear for good mileage
+how_start | how do i start the engine
+running_in | the car is new how should i drive it
+rear_engine_sound | is the engine in the back of the car
+wet_brakes | brakes are weak after the car wash
+parking_tips | how do i park on a steep hill
+water_driving | the road is flooded should i go through
+rain_driving | it's raining heavily any tips
+night_driving | any tips for driving at night
+warning_triangle | where should i place the warning triangle
+warning_triangle | my car broke down on the highway
+flat_tyre | i think i have a flat tire
+flat_tyre | ek tyre ki hawa nikal gayi
+change_tyre | how do i put on the spare
+jack | where's the car jack
+spare_wheel | where do i find the spare tyre
+spare_wheel | stepney kidhar rakhi hai
+tools | where's the wheel spanner
+jump_start | the battery is dead how do i start the car
+jump_start | my car won't start the battery is flat
+towing | how do i get the car towed
+no_crank | the engine won't crank at all
+no_start | engine is turning but not starting
+no_start | car start nahi ho rahi kya karun
+poor_pickup | the car has no pickup
+belt_squeal | there's a squealing sound from the belt
+clutch_slip | my clutch is slipping
+hard_gear | gears are getting stuck
+brakes_weak | the brake pedal goes all the way down
+brakes_weak | brakes not working properly
+brake_noise | my brakes are making noise
+wiper_streaks | the wipers are not cleaning the glass
+electrical_not_working | my power windows suddenly stopped
+tyre_wear | the tyres are wearing unevenly
+suspension_noise | there's a clunking noise from the front
+blower_not_working | the ac blower is not working
+fuse | where is the fuse box located
+fuse | fuse udd gaya kya karun
+bulbs | which bulb goes in the headlamp
+car_wash | what's the right way to wash the car
+long_parking | i won't use the car for two months
+brake_fluid | where do i check the brake fluid
+washer_fluid | how to fill washer fluid
+engine_cover | how do i open the engine cover
+oil_check | how to check engine oil level
+oil_check | oil level kaise check karte hain
+oil_topup | the oil is low how do i add more
+oil_grade | what oil grade does the engine need
+coolant | how to check coolant level
+coolant_water | i don't have coolant can i use water
+air_filter | when should i clean the air filter
+spark_plug | which spark plugs should i use
+tyre_pressure | what's the correct tyre pressure
+tyre_pressure | tyre pressure batao
+tyre_pressure | how many psi in the front tyres
+tyre_size | what size tyres does it use
+tyre_replace | when do i need new tyres
+wheel_alignment | how often do i need alignment
+battery_location | where is the car battery
+battery_care | how do i clean corroded battery terminals
+fuel_type | which petrol is best for this car
+fuel_tank | how much fuel does the tank hold
+fuel_tank | petrol ki tanki kitni badi hai
+engine_specs | how many cc is the engine
+engine_specs | what's the horsepower
+gearbox_specs | how many gears are there
+dimensions | how wide is the car
+capacity | how many people can it carry
+car_identity | where is the engine number
+free_service | when are the free services due
+service | what's the service interval
+oil_change | how often should i change the oil
+coolant_change | when does the coolant need changing
+warranty | what's the warranty on this car
+warranty | warranty kab tak hai
+service_where | where can i get it serviced
+bt_pair | how to pair a phone with the music system
+usb_music | can i play songs from a usb drive
+radio_stations | how do i save my favourite fm station
+sound_settings | how to adjust bass and treble on the music system
+
+NONE | how do i turn on the sunroof
+NONE | does this car have cruise control
+NONE | where is the airbag switch
+NONE | turn on the reverse camera
+NONE | how do i open the trunk
+NONE | does it have automatic climate control
+NONE | how to fold the side mirrors electrically
+NONE | where is the rain sensor
+NONE | how do i use keyless entry
+NONE | push button start kaise use karein
+NONE | who is the prime minister of india
+NONE | what is two plus two
+NONE | tell me today's news
+NONE | play arijit singh songs
+NONE | navigate to home
+NONE | call mom
+NONE | send a message to rahul
+NONE | how is the weather in delhi
+NONE | good morning
+NONE | what can you do
+NONE | i love you
+NONE | turn up the volume
+NONE | close all windows
+NONE | set fan speed to three
+NONE | open youtube

@@ -23,7 +23,8 @@ QUESTION = re.compile(
     r"ke bare mein|ke baare mein|matlab)\b", re.I)
 # Chat that needs no lookup even though it is a question.
 SMALL_TALK = re.compile(r"\b(how are you|kaise ho|kaisi ho|your name|tumhara naam|aapka naam|who are you|"
-                        r"what can you do|kya kar sakt\w+|joke|chutkula|kahani|story)\b", re.I)
+                        r"what can you do|kya kar sakt\w+|joke|chutkula|kahani|story|who (made|built|created) you|"
+                        r"are you (a |an )?(robot|ai|human)|(tumhe|tumhein|aapko) kisne banaya)\b", re.I)
 FILLER = re.compile(
     r"\b(can|could|would|will|you|u|please|tell|me|about|what|who|whom|whose|when|where|which|why|how|is|are|was|"
     r"were|the|a|an|of|do|does|did|i|my|know|explain|define|give|some|info|information|kya|hai|hain|tha|thi|kaun|"

@@ -57,10 +57,8 @@ private enum class Page(val title: String, val icon: ImageVector) {
 @Composable
 internal fun VegaDashboard(
     assistant: Assistant,
-    missingPermissions: List<String>,
-    canDrawOverlays: Boolean,
-    onGrantPermissions: () -> Unit,
-    onGrantOverlay: () -> Unit,
+    permissions: List<PermissionRow>,
+    onAllow: (PermissionRow) -> Unit,
     onStartService: () -> Unit,
     onStopService: () -> Unit,
 ) {
@@ -74,17 +72,20 @@ internal fun VegaDashboard(
     val running by VegaService.running.collectAsStateWithLifecycle()
     val turns = rememberTurns(caption)
     val palette = LocalVegaPalette.current
+    // The microphone is the one permission Gem cannot work without, so only it earns a dot on the menu.
+    val micRow = permissions.first()
+    val attention = !micRow.granted
     BackHandler(enabled = page != Page.DRIVE) { page = Page.DRIVE }
 
     BoxWithConstraints(Modifier.fillMaxSize().background(VegaBackground).imePadding()) {
         val wide = maxWidth >= 840.dp
         Row(Modifier.fillMaxSize()) {
             val home = page == Page.DRIVE
-            if (wide && !home) NavigationRail(page) { page = it }
+            if (wide && !home) NavigationRail(page, attention) { page = it }
             Column(Modifier.weight(1f).fillMaxHeight()) {
-                DashboardHeader(running, home, wide, { page = if (home) Page.MORE else Page.DRIVE }, if (running) onStopService else onStartService)
+                DashboardHeader(running, home, wide, attention && home, { page = if (home) Page.MORE else Page.DRIVE }, if (running) onStopService else onStartService)
                 if (home) {
-                    HomePage(assistant, state, level, caption, draft, wide, missingPermissions, canDrawOverlays, onGrantPermissions, onGrantOverlay)
+                    HomePage(assistant, state, level, caption, draft, wide, micRow.granted) { onAllow(micRow) }
                 } else AnimatedContent(
                     targetState = page,
                     transitionSpec = { fadeIn(tween(240)) togetherWith fadeOut(tween(180)) },
@@ -95,7 +96,6 @@ internal fun VegaDashboard(
                         verticalArrangement = Arrangement.spacedBy(20.dp),
                     ) {
                         Spacer(Modifier.height(2.dp))
-                        if (missingPermissions.isNotEmpty() || !canDrawOverlays) SetupCard(missingPermissions, canDrawOverlays, onGrantPermissions, onGrantOverlay)
                         when (shown) {
                             Page.DRIVE -> Unit
                             Page.CAR -> {
@@ -108,13 +108,14 @@ internal fun VegaDashboard(
                             Page.MESSAGES -> MessagesPage(assistant, draft, caption)
                             Page.CALLS -> CallsPage(assistant, caption)
                             Page.HISTORY -> {
-                                PageHeading("Your conversation.", "This session stays here while Vega is open.")
+                                PageHeading("Your conversation.", "This session stays here while Gem is open.")
                                 TypeCard(assistant, state)
-                                if (turns.isEmpty()) EmptyCard("A fresh start", "Speak to Vega or type a question to begin.", VegaIcons.History)
+                                if (turns.isEmpty()) EmptyCard("A fresh start", "Speak to Gem or type a question to begin.", VegaIcons.History)
                                 else GlassCard { turns.forEach { Exchange(it) } }
                             }
                             Page.SETTINGS -> {
-                                PageHeading("Make Vega yours.", "Your voice, your preferences, your drive.")
+                                PageHeading("Make Gem yours.", "Your voice, your preferences, your drive.")
+                                PermissionsCard(permissions, onAllow)
                                 AppearanceCard(assistant)
                                 SettingsCard(assistant)
                                 val traces by TraceLog.entries.collectAsStateWithLifecycle()
@@ -126,9 +127,9 @@ internal fun VegaDashboard(
                                     ActionTile(destination.title, when (destination) {
                                         Page.MESSAGES -> "Prepare a message and review before sending"
                                         Page.CALLS -> "Call a saved contact with your voice"
-                                        Page.HISTORY -> "Read replies or type to Vega"
-                                        else -> "Appearance, voice and personal preferences"
-                                    }, destination.icon) { page = destination }
+                                        Page.HISTORY -> "Read replies or type to Gem"
+                                        else -> if (attention) "Gem needs the microphone. Tap to allow." else "Appearance, voice and permissions"
+                                    }, destination.icon, badge = destination == Page.SETTINGS && attention) { page = destination }
                                 }
                             }
                         }
@@ -141,7 +142,7 @@ internal fun VegaDashboard(
                         horizontalArrangement = Arrangement.SpaceEvenly,
                     ) {
                         listOf(Page.DRIVE, Page.CAR, Page.MANUAL, Page.MORE).forEach { destination ->
-                            NavItem(destination, page == destination || destination == Page.MORE && page in listOf(Page.MESSAGES, Page.CALLS, Page.HISTORY, Page.SETTINGS), Modifier.weight(1f)) { page = destination }
+                            NavItem(destination, page == destination || destination == Page.MORE && page in listOf(Page.MESSAGES, Page.CALLS, Page.HISTORY, Page.SETTINGS), Modifier.weight(1f), badge = attention && destination == Page.MORE) { page = destination }
                         }
                     }
                 }
@@ -151,7 +152,7 @@ internal fun VegaDashboard(
 }
 
 @Composable
-private fun NavigationRail(selected: Page, onSelect: (Page) -> Unit) {
+private fun NavigationRail(selected: Page, attention: Boolean, onSelect: (Page) -> Unit) {
     val p = LocalVegaPalette.current
     Column(
         Modifier.width(100.dp).fillMaxHeight().background(p.surface).verticalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 24.dp),
@@ -159,12 +160,12 @@ private fun NavigationRail(selected: Page, onSelect: (Page) -> Unit) {
     ) {
         BrandMark(52.dp)
         Spacer(Modifier.height(20.dp))
-        Page.entries.filter { it != Page.MORE }.forEach { page -> NavItem(page, page == selected) { onSelect(page) } }
+        Page.entries.filter { it != Page.MORE }.forEach { page -> NavItem(page, page == selected, badge = attention && page == Page.SETTINGS) { onSelect(page) } }
     }
 }
 
 @Composable
-private fun NavItem(page: Page, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun NavItem(page: Page, selected: Boolean, modifier: Modifier = Modifier, badge: Boolean = false, onClick: () -> Unit) {
     val p = LocalVegaPalette.current
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(22.dp)
@@ -175,24 +176,27 @@ private fun NavItem(page: Page, selected: Boolean, modifier: Modifier = Modifier
             .clickable(role = Role.Tab, onClickLabel = page.title, onClick = onClick).padding(vertical = 12.dp, horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Icon(page.icon, null, Modifier.size(26.dp), tint = if (selected) p.listening else p.textSecondary)
+        Box {
+            Icon(page.icon, null, Modifier.size(26.dp), tint = if (selected) p.listening else p.textSecondary)
+            if (badge) AttentionDot(Modifier.align(Alignment.TopEnd).offset(4.dp, (-2).dp))
+        }
         Text(page.title, fontSize = 12.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             color = if (selected) p.text else p.textSecondary, maxLines = 1)
     }
 }
 
 @Composable
-private fun DashboardHeader(running: Boolean, home: Boolean, wide: Boolean, onMenu: () -> Unit, onPower: () -> Unit) {
+private fun DashboardHeader(running: Boolean, home: Boolean, wide: Boolean, badge: Boolean, onMenu: () -> Unit, onPower: () -> Unit) {
     val p = LocalVegaPalette.current
     var time by remember { mutableStateOf(LocalDateTime.now()) }
     LaunchedEffect(Unit) { while (true) { time = LocalDateTime.now(); delay(30_000) } }
     Row(Modifier.fillMaxWidth().padding(horizontal = if (wide) 28.dp else 20.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Column(Modifier.weight(1f)) {
-            Text("VEGA", fontWeight = FontWeight.SemiBold, fontSize = 20.sp, letterSpacing = 5.sp, color = p.text)
+            Text("GEM AI", fontWeight = FontWeight.SemiBold, fontSize = 20.sp, letterSpacing = 5.sp, color = p.text)
             Text(time.format(DateTimeFormatter.ofPattern("EEE, d MMM  •  HH:mm")), style = Ui.Section.copy(fontSize = 10.sp, letterSpacing = 1.sp), color = p.textSecondary)
         }
-        GhostIconButton(if (home) VegaIcons.Menu else VegaIcons.Home, if (home) "Open menu" else "Back to home", onMenu)
-        GhostIconButton(VegaIcons.Power, if (running) "Stop Vega" else "Start Vega", onPower)
+        GhostIconButton(if (home) VegaIcons.Menu else VegaIcons.Home, if (home) "Open menu" else "Back to home", onMenu, badge = badge)
+        GhostIconButton(VegaIcons.Power, if (running) "Stop Gem" else "Start Gem", onPower)
     }
 }
 
@@ -208,7 +212,7 @@ private fun PageHeading(title: String, subtitle: String) {
 @Composable
 private fun HomePage(
     assistant: Assistant, state: VegaState, level: Float, caption: Caption, draft: MessageDraft?, wide: Boolean,
-    missingPermissions: List<String>, canDrawOverlays: Boolean, onGrantPermissions: () -> Unit, onGrantOverlay: () -> Unit,
+    micAllowed: Boolean, onAllowMic: () -> Unit,
 ) {
     val p = LocalVegaPalette.current
     val wake by assistant.wakeListening.collectAsStateWithLifecycle()
@@ -218,11 +222,14 @@ private fun HomePage(
         VegaState.SPEAKING -> " "
         VegaState.CONFIRMING -> "Say “send” or “cancel”."
         VegaState.CHOOSING -> "Say “number one”, “number two”…"
-        else -> if (wake) "Say “Hello Vega”. I'll take it from here." else "Tap the orb to speak to Vega."
+        else -> when {
+            !micAllowed -> "Tap the orb so Gem can hear you."
+            wake -> "Say “Hey Gem”. I'll take it from here."
+            else -> "Tap the orb to speak to Gem."
+        }
     }
     Box(Modifier.fillMaxSize().padding(horizontal = if (wide) 28.dp else 20.dp)) {
         Column(Modifier.fillMaxSize()) {
-            if (missingPermissions.isNotEmpty() || !canDrawOverlays) SetupCard(missingPermissions, canDrawOverlays, onGrantPermissions, onGrantOverlay)
             PageHeading("Hello, ${assistant.settings.driverName.substringBefore(' ')}.", hint)
             Column(
                 Modifier.weight(1f).fillMaxWidth().padding(bottom = 16.dp),
@@ -230,7 +237,7 @@ private fun HomePage(
             ) {
                 // The orb takes all the room the words leave; the copper sphere fills about 60% of its box.
                 BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    VegaOrb(state, level, minOf(maxHeight, maxWidth, 460.dp), assistant::toggleListening, caption.vega, caption.user)
+                    VegaOrb(state, level, minOf(maxHeight, maxWidth, 460.dp), if (micAllowed) assistant::toggleListening else onAllowMic, caption.vega, caption.user)
                 }
                 // Fixed room for the words, so the orb keeps its size when a reply appears.
                 Column(Modifier.height(96.dp).widthIn(max = 760.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -249,15 +256,14 @@ private fun HomePage(
 @Composable
 private fun ReplyCard(caption: Caption, focus: Boolean = false) {
     val p = LocalVegaPalette.current
-    GlassCard(title = if (caption.manualAnswer?.page != null) "From your offline manual" else "Vega") {
+    GlassCard(title = if (caption.manualAnswer?.page != null) "From your car manual" else "Gem") {
         Text(caption.vega, style = Ui.BodyStrong.copy(fontSize = if (focus) 24.sp else 22.sp, lineHeight = if (focus) 34.sp else 32.sp), color = p.text,
             maxLines = if (focus) 5 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis)
-        caption.manualAnswer?.let { source -> Text(if (source.page != null) "${source.title} · PDF page ${source.page}" else source.title, style = Ui.Small, color = p.listening) }
     }
 }
 
 @Composable
-private fun ActionTile(title: String, detail: String, icon: ImageVector, onClick: () -> Unit) {
+private fun ActionTile(title: String, detail: String, icon: ImageVector, badge: Boolean = false, onClick: () -> Unit) {
     val p = LocalVegaPalette.current
     var focused by remember { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth().onFocusChanged { focused = it.isFocused }.clip(Ui.CardShape).background(p.surface)
@@ -268,6 +274,7 @@ private fun ActionTile(title: String, detail: String, icon: ImageVector, onClick
             Text(title, style = Ui.BodyStrong, color = p.text)
             Text(detail, style = Ui.Small, color = p.textSecondary)
         }
+        if (badge) AttentionDot()
         Icon(VegaIcons.Arrow, null, tint = p.textSecondary)
     }
 }
@@ -375,10 +382,10 @@ private fun MessagesPage(assistant: Assistant, draft: MessageDraft?, caption: Ca
         EntryField("Contact name", to) { to = it }
         EntryField("Your message", body, singleLine = false) { body = it }
         PillButton("Prepare message", { assistant.submitText("message ${to.trim()} ${body.trim()}") }, icon = VegaIcons.Message, enabled = to.isNotBlank() && body.isNotBlank())
-        Text("Vega uses your saved contacts and asks for a channel. Nothing is sent by preparing a draft.", style = Ui.Small, color = p.textSecondary)
+        Text("Gem uses your saved contacts and asks for a channel. Nothing is sent by preparing a draft.", style = Ui.Small, color = p.textSecondary)
     }
     if (caption.vega.isNotEmpty()) ReplyCard(caption)
-    ActionTile("Use your voice", "Say “Message Rohan I'm running late”", VegaIcons.Mic, assistant::toggleListening)
+    ActionTile("Use your voice", "Say “Message Rohan I'm running late”", VegaIcons.Mic, onClick = assistant::toggleListening)
 }
 
 @Composable
@@ -393,7 +400,7 @@ private fun CallsPage(assistant: Assistant, caption: Caption) {
         Text("Uses the phone's calling app. Calling requires permission and mobile service or a supported paired-phone setup.", style = Ui.Small, color = p.textSecondary)
     }
     if (caption.vega.isNotEmpty()) ReplyCard(caption)
-    ActionTile("Hands on the wheel", "Tap and say “Call Rohan”", VegaIcons.Mic, assistant::toggleListening)
+    ActionTile("Hands on the wheel", "Tap and say “Call Rohan”", VegaIcons.Mic, onClick = assistant::toggleListening)
 }
 
 @Composable
@@ -410,7 +417,7 @@ private fun AppearanceCard(assistant: Assistant) {
     var sounds by remember { mutableStateOf(s.interfaceSounds) }
     GlassCard(title = "Look & feel") {
         Segmented("Display", listOf("night", "day", "auto"), appearance, s::setAppearance)
-        Text("Automatic uses ambient light while Vega is visible; devices without a light sensor follow the system theme. Headlight data is not connected.", style = Ui.Small, color = p.textSecondary)
+        Text("Automatic uses ambient light while Gem is visible; devices without a light sensor follow the system theme. Headlight data is not connected.", style = Ui.Small, color = p.textSecondary)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("Assistant tones", style = Ui.BodyStrong, color = p.text)

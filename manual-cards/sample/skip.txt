@@ -1,0 +1,7 @@
+# Questions about live or current information. They are never answered from a card, even when they
+# mention car words: "what is the price of petrol today" got the "which petrol to use" card (7 Dec).
+# One regex per line, matched on the lower-case question. Online they go to the cloud assistant.
+\b(price|prices|rate|rates|cost|costs|daam|dam|bhav|keemat|kimat)\b
+\b(news|headlines?|khabar|samachar)\b
+\b(weather|mausam|forecast|temperature outside|baarish hogi)\b
+\b(score|share price|stock|sensex|nifty)\b

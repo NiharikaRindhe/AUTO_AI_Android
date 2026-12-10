@@ -1,0 +1,342 @@
+# Driving controls, switches, lights, wipers, AC and heater, interior.
+
+## key_positions | 27
+Q: what are the key positions
+Q: what does ACC mean on the ignition
+Q: ignition switch positions
+Q: where is the ignition switch
+Q: chabi ki positions kya hain
+A: The ignition is on the right of the steering column. LOCK locks the steering, ACC runs accessories like music, ON switches everything on, and START cranks the engine; let the key spring back once it starts.
+AH: Ignition steering ke right side par hai. LOCK par steering lock hota hai, ACC par music jaisi cheezein chalti hain, ON par sab chalu hota hai, aur START se engine start hota hai.
+
+## crank_limit | 27
+Q: how long can I crank the engine
+Q: engine not starting how many times can I try
+Q: how long should I wait between start attempts
+Q: kitni der tak self maarun
+A: Don't crank for more than 10 seconds at a time. If it doesn't start, wait about 15 seconds before trying again.
+AH: Ek baar mein 10 second se zyada self mat maariye. Start na ho to 15 second rukkar dobara try kijiye.
+
+## stop_engine | 57
+Q: how do I switch off the engine
+Q: right way to stop the engine
+Q: engine kaise band karein
+A: Let it idle for about 30 seconds, then turn the key back to ACC to stop the engine.
+AH: Engine ko lagbhag 30 second idle chalne dijiye, phir key ko ACC par ghumakar band kijiye.
+
+## headlights | 30
+Q: how do I turn on the headlights
+Q: switch on the headlamps
+Q: how to turn on the parking lights
+Q: headlight kaise jalaun
+Q: light kaise on karte hain
+Q: headlight switch
+Q: where is the light switch
+Q: headlight ka switch
+A: Turn the outer ring on the right stalk: the first step is parking lamps, the next is headlights. They work with the key at ON.
+AH: Right stalk ki bahar wali ring ghumaiye, pehle step par parking lamp aur agle par headlight jalti hai. Key ON honi chahiye.
+
+## high_beam | 30
+Q: how do I put on high beam
+Q: how to flash the headlights
+Q: how do I dip the headlights
+Q: upper dipper kaise karein
+Q: pass light
+Q: flash lights to overtake
+A: Push the right stalk towards the dashboard for high beam, and pull it towards you to flash. Bring it back to dip for oncoming traffic.
+AH: High beam ke liye right stalk ko dashboard ki taraf dhakeliye, flash ke liye apni taraf kheenchiye. Saamne se gaadi aaye to wapas dipper kijiye.
+
+## fog_lamps | 30
+Q: how do I turn on the fog lamps
+Q: fog light switch
+Q: fog lamp kaise on karein
+A: With the parking lamps or headlights on, turn the inner ring on the right stalk; it springs back. The fog lamps go off when the headlights go off. Not every version has them.
+AH: Parking lamp ya headlight on karke right stalk ki andar wali ring ghumaiye, woh wapas aa jaati hai. Headlight band karne par fog lamp bhi band. Har model mein nahi hote.
+
+## indicators | 29
+Q: how do I use the indicators
+Q: turn signal stalk
+Q: how to signal left
+Q: indicator kaise dete hain
+A: Push the right stalk up to signal left and down to signal right. A half push gives a short lane change signal that springs back.
+AH: Left indicator ke liye right stalk upar, aur right ke liye neeche kijiye. Aadha dabane par lane change ka chhota signal milta hai.
+
+## hazard_lights | 61
+Q: how do I turn on the hazard lights
+Q: where is the hazard switch
+Q: parking lights blinking both sides
+Q: emergency lights kaise on karein
+Q: dono indicator ek saath kaise jalaun
+Q: blink all the indicators together
+Q: both indicators flashing at once
+Q: parking light blink karni hai
+A: Press the red hazard knob below the instrument cluster; all indicators flash together. Press it again to switch off. It works even with the key off.
+AH: Instrument cluster ke neeche laal hazard knob dabaiye, saare indicator ek saath jalenge. Band karne ke liye phir dabaiye. Key band ho tab bhi kaam karta hai.
+
+## wipers | 31
+Q: how do I turn on the wipers
+Q: how to start the wiper
+Q: wiper speed
+Q: intermittent wiper
+Q: wiper kaise chalaun
+A: Use the left stalk: push it up for slow or fast wiping, push it down for wiping every few seconds. On single stalk models it's the inner ring on the right stalk.
+AH: Left stalk upar kijiye to wiper dheere ya tez chalega, neeche kijiye to thodi thodi der mein. Single stalk wale model mein right stalk ki andar wali ring hai.
+
+## washer | 31
+Q: how do I spray water on the windscreen
+Q: windscreen washer
+Q: how to clean the windshield while driving
+Q: sheeshe par paani kaise daalun
+A: Pull the left stalk towards you to spray washer fluid; the wiper does a wipe after it. Don't run the wipers on a dry windscreen, it can scratch the glass.
+AH: Left stalk apni taraf kheenchiye, paani spray hoga aur wiper ek baar chalega. Sookhe sheeshe par wiper mat chalaiye, scratch aa sakte hain.
+
+## antenna | 31
+Q: where is the antenna
+Q: radio antenna location
+Q: antenna kahan hai
+A: The antenna is on the roof, just above the windscreen.
+AH: Antenna chhat par, windscreen ke theek upar hai.
+
+## ac_on | 33
+Q: how do I switch on the AC
+Q: AC is not turning on
+Q: AC button not working
+Q: AC kaise chalu karein
+Q: AC on nahi ho raha
+Q: start the AC
+Q: turn on the air conditioning
+A: Start the engine and turn the blower on first, then press the AC switch; its light shows the AC is on. The AC won't run with the blower off or the engine stopped.
+AH: Pehle engine start karke blower on kijiye, phir AC switch dabaiye, uski light jalegi. Blower band ya engine band ho to AC nahi chalega.
+
+## ac_cooling | 35
+Q: AC is not cooling
+Q: how do I cool the car quickly
+Q: AC cooling is weak
+Q: car is too hot inside
+Q: AC thanda nahi kar raha
+Q: gaadi jaldi thandi kaise karein
+Q: make it cooler quickly
+Q: cabin is very hot
+Q: AC is blowing warm air
+Q: AC thandi hawa nahi de raha
+A: For quick cooling, turn the AC on with recirculation and the fan at full. If it still isn't cooling, get the AC checked at a service centre.
+AH: Jaldi thanda karne ke liye AC on kijiye, recirculation par rakhiye aur fan full kar dijiye. Phir bhi thanda na ho to service centre par AC check karwaiye.
+
+## recirculation | 34
+Q: what is recirculation mode
+Q: fresh air or recirculation which is better
+Q: when should I use fresh air mode
+Q: recirculation kab use karein
+A: Recirculation reuses the air inside: best for quick cooling, dust or traffic smoke. Fresh air brings in outside air; switch to it when the cabin feels stuffy or to clear mist.
+AH: Recirculation andar ki hawa ghumata hai, jaldi thanda karne aur dhool ya dhuen mein achha hai. Fresh air bahar ki hawa laata hai, ghutan ho ya sheesha dhundla ho tab use kijiye.
+
+## demist | 35
+Q: windscreen is fogging up
+Q: how to clear mist on the windshield
+Q: glass is foggy inside
+Q: how do I demist
+Q: heavy fog on the windscreen
+Q: how do I defrost the windshield
+Q: windscreen mode on the air knob
+Q: I can't see through the front glass
+Q: sheeshe par bhaap jam gayi hai
+Q: aage ka sheesha dhundla ho gaya
+Q: bahut kohra hai sheesha saaf nahi ho raha
+Q: how do I defog the glass
+Q: defog the windscreen
+A: Switch the AC on with fresh air, not recirculation, and turn the air knob to the windscreen. Fan 2 or 3 clears light mist; for heavy fog put the fan on full.
+AH: AC on kijiye, recirculation hata kar fresh air rakhiye, aur hawa ka knob windscreen par kijiye. Halki bhaap ke liye fan 2 ya 3, ghane kohre ke liye fan full.
+
+## heater | 33
+Q: how do I make it warm inside
+Q: how to use the heater
+Q: car is too cold
+Q: temperature knob
+Q: heater kaise chalaun
+Q: gaadi mein garam hawa kaise aayegi
+A: Turn the temperature knob towards the red dot for warmer air and towards the blue dot for cooler. Use fresh air with the fan at 2 or 3. Only some versions have a heater.
+AH: Garam hawa ke liye temperature knob laal dot ki taraf, thandi ke liye neele dot ki taraf ghumaiye. Fresh air aur fan 2 ya 3 rakhiye. Heater kuch models mein hi hota hai.
+
+## air_direction | 33
+Q: how do I send air to my feet
+Q: air direction knob
+Q: air is not coming from the face vents
+Q: hawa pairon par kaise bhejun
+A: Turn the air direction knob: face, face and feet, feet, feet and windscreen, or windscreen only.
+AH: Hawa wala knob ghumaiye: chehra, chehra aur pair, sirf pair, pair aur windscreen, ya sirf windscreen.
+
+## blower_speed | 33
+Q: how do I increase the fan speed
+Q: blower knob
+Q: how many fan speeds are there
+Q: fan tez kaise karein
+A: Turn the blower knob to change the fan speed; higher numbers blow harder.
+AH: Fan ki speed badalne ke liye blower knob ghumaiye, bada number matlab tez hawa.
+
+## ac_trips_off | 34
+Q: AC switches off by itself
+Q: AC compressor keeps cutting off
+Q: AC stopped when the engine got hot
+Q: AC apne aap band ho jata hai
+A: That's normal. The AC compressor pauses when the cabin reaches the set temperature, and it also switches off if the engine overheats, coming back once it cools.
+AH: Yeh normal hai. Tay temperature aane par AC compressor ruk jaata hai, aur engine garam ho to bhi band hota hai, thanda hone par wapas chalta hai.
+
+## ac_idle_rpm | 34
+Q: engine RPM goes up when I switch on the AC
+Q: idle speed increases with AC
+Q: AC on karte hi engine ki awaaz badh jaati hai
+A: That's normal. The engine idles a little faster with the AC on to handle the compressor load.
+AH: Yeh normal hai. AC chalu hone par compressor ka load sambhalne ke liye engine thoda tez idle karta hai.
+
+## ac_gas | 34
+Q: which AC gas does the car use
+Q: what refrigerant should be filled
+Q: AC gas refill
+Q: AC mein kaunsi gas padti hai
+A: The AC uses R134a refrigerant. Only refill it with R134a, ideally at a Tata service centre.
+AH: AC mein R134a gas padti hai. Sirf R134a hi bharwaiye, behtar hai Tata service centre par.
+
+## air_vents | 34
+Q: how do I adjust the air vents
+Q: vents pointing the wrong way
+Q: AC vent kaise ghumaun
+A: Use the small knob on each dashboard vent to change the air flow, and tilt the vent up or down to aim it.
+AH: Har vent par chhote knob se hawa kam zyada kijiye, aur vent ko upar neeche karke disha badaliye.
+
+## fresh_air_intake | 34
+Q: where does the fresh air come from
+Q: air intake grill
+Q: bahar ki hawa kahan se aati hai
+A: Fresh air comes in through the grill under the front hood at the base of the windscreen. Keep it clear of leaves and dirt.
+AH: Bahar ki hawa front hood ke neeche, windscreen ke paas wali grill se aati hai. Usse patton aur gandagi se saaf rakhiye.
+
+## interior_light | 37
+Q: how do I turn on the cabin light
+Q: roof lamp switch
+Q: interior light stays on
+Q: andar ki light kaise jalaun
+Q: inside light switch
+A: The roof lamp near the rear view mirror has three positions: ON stays lit, DOOR lights up when a front door opens, and OFF keeps it off.
+AH: Mirror ke paas roof lamp ke teen position hain: ON par hamesha jalti hai, DOOR par darwaza khulne par, aur OFF par band rehti hai.
+
+## rear_view_mirror | 38
+Q: how to stop headlight glare in the mirror
+Q: inside mirror anti glare
+Q: peeche se light aankhon mein lag rahi hai
+A: Flip the knob under the inside mirror to the anti-glare position. Switch back afterwards, as it makes the view less clear.
+AH: Andar wale mirror ke neeche knob ko anti-glare par kar dijiye. Baad mein wapas kar lijiye, kyunki isse peeche saaf kam dikhta hai.
+
+## side_mirrors | 38
+Q: how do I adjust the side mirrors
+Q: outside mirror adjustment
+Q: cars look far away in the side mirror
+Q: side mirror kaise set karein
+A: The outside mirrors are adjusted by hand; just tilt the glass. Remember, cars in them look smaller and farther away than they really are.
+AH: Bahar ke mirror haath se set hote hain, sheesha ghuma dijiye. Dhyan rahe, unmein gaadiyan asal se chhoti aur door dikhti hain.
+
+## sun_visor | 38
+Q: sun is in my eyes
+Q: how do I use the sun visor
+Q: is there a vanity mirror
+Q: dhoop aankhon mein aa rahi hai
+A: Pull the sun visor down to block the glare; it also swings to the side window. Some versions have a vanity mirror on the passenger visor. Fold it back up when you're done.
+AH: Dhoop rokne ke liye sun visor neeche kijiye, woh side window ki taraf bhi ghoomta hai. Kuch models mein passenger visor par mirror hai. Baad mein wapas upar kar dijiye.
+
+## cup_holder_storage | 40
+Q: where are the cup holders
+Q: where can I keep my bottle
+Q: storage spaces in the car
+Q: bottle kahan rakhun
+A: There are two cup holders on the floor console near the gear lever, and pockets in all four doors for books and small things.
+AH: Gear lever ke paas floor console mein do cup holder hain, aur chaaron darwazon mein cheezein rakhne ki pocket hai.
+
+## glove_box | 41
+Q: how do I open the glove box
+Q: where is the glove box
+Q: dashboard ka dabba kaise kholun
+Q: dashboard storage box
+A: There are glove boxes on both sides of the dashboard. Press the centre of the lid to open it, and press it gently shut to lock.
+AH: Dashboard ke dono taraf glove box hain. Kholne ke liye dhakkan ke beech mein dabaiye, band karne ke liye halke se dabaiye.
+
+## power_windows | 40
+Q: how do I open the windows
+Q: power window switch
+Q: windows are not working
+Q: rear windows have no switch
+Q: sheesha kaise neeche karun
+A: The front window switches are on the floor console; pull to raise, press to lower. They work with the key at ACC. The rear windows use a winder handle.
+AH: Aage ke sheeshon ke switch floor console par hain, upar ke liye kheenchiye, neeche ke liye dabaiye. Key ACC par honi chahiye. Peeche ke sheeshe handle se ghoomte hain.
+
+## power_socket | 40
+Q: where can I charge my phone
+Q: is there a 12 volt socket
+Q: charging point in the car
+Q: cigarette lighter socket
+Q: phone kahan charge karun
+A: There's a 12 volt power socket at the front of the floor console, up to 10 amps. The music system's USB port can also charge a phone slowly.
+AH: Floor console ke aage 12 volt ka socket hai, 10 amp tak. Music system ka USB port bhi phone dheere charge karta hai.
+
+## parking_brake | 41
+Q: how do I release the handbrake
+Q: how to apply the parking brake
+Q: where is the handbrake
+Q: handbrake kaise chhodun
+A: The parking brake lever is behind the gear lever. Pull it up fully to apply. To release, lift it slightly, press the button and push it down.
+AH: Handbrake gear lever ke peeche hai. Lagane ke liye poora upar kheenchiye. Chhodne ke liye thoda upar uthakar button dabaiye aur neeche kar dijiye.
+
+## gear_shift | 41
+Q: how do I change gears
+Q: where is the gear pattern
+Q: gear shifting tips
+Q: gear kaise badlein
+A: The gear pattern is on top of the gear knob. Press the clutch fully when shifting and let it out gently.
+AH: Gear ka pattern gear knob ke upar bana hai. Gear badalte waqt clutch poora dabaiye aur dheere chhodiye.
+
+## reverse_gear | 58
+Q: reverse gear is hard to engage
+Q: how do I put the car in reverse
+Q: grinding noise when selecting reverse
+Q: reverse gear nahi lag raha
+A: Only select reverse when the car has fully stopped. Press the clutch and wait about 5 seconds, then engage reverse smoothly.
+AH: Reverse sirf gaadi poori ruki ho tab lagaiye. Clutch dabakar lagbhag 5 second rukiye, phir aaram se reverse daaliye.
+
+## bonnet | 42
+Q: how do I open the bonnet
+Q: front hood release lever
+Q: how to open the front lid
+Q: bonnet kaise kholun
+A: Put the car in neutral with the parking brake on, then pull the hood release lever under the right corner of the dashboard. Slide the second catch under the middle of the hood, lift it, and prop it with the stay rod.
+AH: Gaadi neutral mein aur handbrake lagakar, dashboard ke right kone ke neeche hood lever kheenchiye. Hood ke beech ki dusri catch sarkaiye, upar uthaiye aur rod se tika dijiye.
+
+## bonnet_close | 42
+Q: how do I close the bonnet
+Q: hood is not locking
+Q: bonnet band kaise karein
+Q: hood is not closing
+Q: bonnet band nahi ho raha
+A: Unhook the stay rod and clip it back, then lower the hood and drop it from a short height to lock. Don't press it down by hand, and check it's locked before driving.
+AH: Rod nikaal kar wapas clip kijiye, phir hood neeche laakar thodi oonchaai se chhod dijiye. Haath se dabaiye mat, aur chalane se pehle lock check kijiye.
+
+## fuel_cap | 43
+Q: where is the fuel cap
+Q: how do I fill petrol
+Q: where is the petrol tank opening
+Q: how to refuel the car
+Q: petrol kahan se daalte hain
+Q: tanki ka dhakkan kahan hai
+Q: where does the petrol go in
+Q: petrol filling point
+Q: fuel kaise bharun
+Q: petrol kaise bharte hain
+Q: tanki kaise bharein
+Q: how do I put fuel in
+Q: fuel kahan se daalein
+A: The fuel cap is inside the front hood, so open the hood first. Turn the cap anticlockwise to open, and clockwise until it clicks to close. Switch off the engine before refuelling.
+AH: Petrol ka dhakkan front hood ke andar hai, pehle hood kholiye. Dhakkan ulta ghumakar kholiye, aur seedha ghumakar click tak band kijiye. Petrol bharte waqt engine band rakhiye.
+
+## refuel_safety | 43
+Q: fuel cap makes a hissing sound
+Q: is it safe to refuel with the engine on
+Q: petrol daalte waqt kya dhyan rakhein
+A: Always stop the engine and keep away from flames. Open the cap slowly and wait for any hissing to stop. Don't spill petrol on the battery.
+AH: Hamesha engine band rakhiye aur aag se door rahiye. Dhakkan dheere kholiye aur hiss ki awaaz rukne dijiye. Battery par petrol mat girne dijiye.

@@ -1,0 +1,273 @@
+# Keys, doors, alarm, seats, seat belts, driving, fuel economy.
+
+## remote_lock | 44
+Q: how do I lock the car with the remote
+Q: how to unlock with the key fob
+Q: car flashes twice when I lock
+Q: remote se gaadi kaise lock karein
+A: Press lock on the remote; with all doors shut, the car locks and flashes twice. Press unlock and it flashes once. Not every version has a remote.
+AH: Remote par lock dabaiye, saare darwaze band hon to gaadi lock hokar do baar flash karegi. Unlock dabane par ek baar flash. Har model mein remote nahi hota.
+
+## find_car | 44
+Q: how do I find my car in the parking
+Q: vehicle seek
+Q: car blink to locate it
+Q: parking mein gaadi kaise dhoondun
+Q: meri car nahi mil rahi
+Q: gaadi nahi mil rahi
+Q: car kahan park ki thi yaad nahi
+Q: my car is lost in the parking
+Q: where did i park my car
+A: When the car is already locked, press lock on the remote again; the indicators flash twice so you can spot it.
+AH: Gaadi lock ho to remote ka lock button phir dabaiye, indicator do baar flash honge aur gaadi dikh jayegi.
+
+## car_wont_lock | 44
+Q: car is not locking with the remote
+Q: doors lock and unlock again immediately
+Q: car beeps but does not lock
+Q: gaadi lock nahi ho rahi
+A: A door is probably open. If the driver door is ajar, the doors lock and unlock again straight away, with a beep. Close all doors properly and press lock again.
+AH: Shayad koi darwaza khula hai. Driver ka darwaza khula ho to gaadi lock hokar turant unlock ho jaati hai aur beep karti hai. Saare darwaze theek se band karke phir lock kijiye.
+
+## alarm | 46
+Q: car alarm is going off
+Q: how do I stop the alarm
+Q: alarm keeps ringing
+Q: alarm band kaise karein
+A: Press any button, lock or unlock, on the remote to stop the alarm. It arms when you lock with the remote and sounds if a door is opened or the key is turned.
+AH: Alarm band karne ke liye remote ka koi bhi button dabaiye. Remote se lock karne par alarm on hota hai aur darwaza khulne ya key ghumane par bajta hai.
+
+## remote_battery | 46
+Q: how do I change the remote battery
+Q: key fob is not working
+Q: remote range is low
+Q: remote ki battery kaise badlein
+A: Snap off the back cover, take out the circuit board, and swap the battery with the plus side facing up. Then test it from about 15 metres.
+AH: Peeche ka cover kholiye, circuit board nikaaliye, aur nayi battery plus side upar karke lagaiye. Phir 15 metre door se check kijiye.
+
+## remote_lost | 47
+Q: I lost my car remote
+Q: how to program a new remote
+Q: how many remotes can I have
+Q: remote kho gaya
+A: Take the car to a Tata service centre for a new coded remote. The car can learn up to four remotes, and learning a new one erases the old ones.
+AH: Naye coded remote ke liye Tata service centre jaiye. Gaadi chaar remote tak yaad rakhti hai, aur naya sikhane par purane hat jaate hain.
+
+## key_lock | 48
+Q: how to lock the door with the key
+Q: remote not working how do I open the door
+Q: chabi se darwaza kaise kholun
+A: Put the key in the driver door: turn it anticlockwise to unlock and clockwise to lock. With central locking, the other doors follow.
+AH: Driver ke darwaze mein chabi daaliye, ulta ghumane par khulega aur seedha ghumane par lock. Central locking ho to baaki darwaze bhi saath mein.
+
+## inside_lock | 48
+Q: how do I lock the doors from inside
+Q: how to open the door from inside
+Q: andar se darwaza kaise lock karein
+A: Press the door knob to lock or pull it to unlock, then pull the door lever to open. Don't leave the key inside when locking this way.
+AH: Lock ke liye darwaze ka knob dabaiye, unlock ke liye kheenchiye, phir lever kheench kar kholiye. Aise lock karte waqt chabi andar mat chhodiye.
+
+## roof_lamp_auto | 45
+Q: roof light comes on when I unlock
+Q: cabin light stays on with the door open
+Q: unlock karne par andar ki light jalti hai
+A: That's normal. After unlocking with the remote the roof lamp glows for 30 seconds, and with a door open it stays on for up to 10 minutes.
+AH: Yeh normal hai. Remote se unlock karne par roof lamp 30 second jalti hai, aur darwaza khula ho to 10 minute tak jalti rehti hai.
+
+## seat_adjust | 49
+Q: how do I move my seat forward
+Q: how to adjust the driver seat
+Q: seat is too far back
+Q: seat aage kaise karun
+Q: move the seat backward
+Q: seat ko aage peeche kaise karein
+A: Lift the lever under the front of the seat cushion, slide the seat and let go so it locks. Only adjust it when the car is stopped.
+AH: Seat ke aage neeche wala lever uthaiye, seat sarkaiye aur chhod dijiye taaki lock ho jaaye. Sirf gaadi rukne par hi seat badaliye.
+
+## seat_recline | 49
+Q: how do I recline the seat
+Q: how to tilt the backrest
+Q: seat ko peeche kaise jhukaun
+Q: lean the seat back
+Q: lower the backrest
+A: Lean forward a little, raise the recliner lever, lean back to where you like and release it. Some versions have a fixed passenger seat.
+AH: Thoda aage jhukiye, recliner lever uthaiye, pasand ki jagah tak peeche jhukkar lever chhod dijiye. Kuch models mein passenger seat fixed hoti hai.
+
+## rear_seat_fold | 50
+Q: how do I fold the rear seat
+Q: more luggage space
+Q: rear seat backrest
+Q: peeche ki seat kaise modun
+A: Pull the strap on the top left of the rear backrest to unlock it, then fold it down. To lock it back, lift it and press it until it clicks.
+AH: Peeche ki seat ke upar left side ka strap kheenchiye aur seat mod dijiye. Wapas lagane ke liye utha kar click hone tak dabaiye.
+
+## seat_belt | 51
+Q: how do I wear the seat belt correctly
+Q: seat belt is not locking
+Q: how to remove the seat belt
+Q: seat belt kaise lagaun
+A: Pull the belt across you, click it into the buckle without twists, keep the lap part low on your hips and the shoulder part across your chest. Press the red button to release.
+AH: Belt khinch kar buckle mein click kijiye, mudi hui na ho. Neeche wala hissa kamar par neeche aur upar wala seene par rahe. Kholne ke liye laal button dabaiye.
+
+## child_safety | 53
+Q: how should a child sit in the car
+Q: can a child sit in the front
+Q: seat belt for a pregnant woman
+Q: bachche ko kahan bithaun
+A: Children are safest in the rear seat, in a child seat until they're big enough for the belt. Never put one belt around a child on someone's lap. Pregnant passengers should wear the lap belt low over the hips.
+AH: Bachche peeche ki seat par sabse safe hain, belt ke layak hone tak child seat mein. Kisi ki god mein bachche ke saath ek belt kabhi mat lagaiye. Pregnant hon to belt kamar par neeche rakhiye.
+
+## before_drive | 54
+Q: what should I check before a long drive
+Q: checks before driving
+Q: pre trip checklist
+Q: lambi trip se pehle kya check karun
+A: Check tyre pressure, engine oil, coolant, brake fluid, washer water and fuel. Then adjust the seat and mirrors, close all doors and put on seat belts.
+AH: Tyre ki hawa, engine oil, coolant, brake fluid, washer ka paani aur petrol check kijiye. Phir seat aur mirror set karke, darwaze band aur seat belt lagaiye.
+
+## documents | 55
+Q: which documents should I keep in the car
+Q: papers to carry while driving
+Q: gaadi mein kaunse kagaz rakhne chahiye
+A: Always carry the registration papers, insurance, a valid PUC certificate and your driving licence.
+AH: Hamesha RC, insurance, valid PUC aur driving licence saath rakhiye.
+
+## first_aid | 4
+Q: is there a first aid kit
+Q: where is the first aid box
+Q: what comes with the car
+Q: first aid kit kahan hai
+A: Yes, the car comes with a first aid kit, a warning triangle, a jack and wheel spanner, a tow hook, spare headlamp bulbs and spare fuses. Check the first aid kit now and then.
+AH: Haan, gaadi ke saath first aid kit, warning triangle, jack aur spanner, tow hook, extra headlamp bulb aur fuse milte hain. First aid kit samay samay par check kijiye.
+
+## fatigue | 55
+Q: I am feeling sleepy while driving
+Q: tired on a long drive
+Q: neend aa rahi hai
+A: Please take a break somewhere safe. Tiredness slows your reactions; rest, refresh, then carry on.
+AH: Kahin safe jagah rukkar thoda aaram kar lijiye. Thakaan mein reaction dheema ho jaata hai, fresh hokar phir chaliye.
+
+## fuel_economy | 56
+Q: how do I get better mileage
+Q: tips to save fuel
+Q: car is giving low mileage
+Q: mileage kaise badhaun
+Q: petrol kam kaise khaye
+A: Drive smoothly without sudden starts and stops, switch off when waiting over a minute, keep the tyres at the right pressure and the air filter clean, and don't rest your foot on the clutch.
+AH: Aaram se chalaiye, achanak start stop mat kijiye, ek minute se zyada rukna ho to engine band kijiye, tyre ki hawa sahi aur air filter saaf rakhiye, aur clutch par pair mat rakhiye.
+
+## economy_speeds | 56
+Q: at what speed should I change gears
+Q: best speed for each gear
+Q: gear change speed for good mileage
+Q: kis speed par gear badlun
+A: For best mileage: first gear about 10 km per hour, second 20 to 30, third 30 to 50, and fourth 50 to 70.
+AH: Achhe mileage ke liye: pehla gear lagbhag 10 km per hour, doosra 20 se 30, teesra 30 se 50, aur chautha 50 se 70.
+
+## gear_speed_limit | 56
+Q: car won't go faster in second gear
+Q: speed stuck in first gear
+Q: maximum speed in each gear
+Q: gaadi gear mein aage speed nahi pakad rahi
+A: The engine limits speed in each gear: 35 in first, 60 in second, 90 in third and 105 in fourth. Shift up before you reach the limit, or the fuel is cut.
+AH: Har gear mein speed limited hai: pehle mein 35, doosre mein 60, teesre mein 90 aur chauthe mein 105. Limit se pehle gear badaliye, warna fuel cut ho jaata hai.
+
+## clutch_foot | 56
+Q: can I rest my foot on the clutch
+Q: riding the clutch
+Q: clutch par pair rakh sakte hain
+A: Better not. Resting your foot on the clutch wastes power and wears the clutch out faster.
+AH: Nahi rakhiye. Clutch par pair rakhne se power kam milti hai aur clutch jaldi ghis jaata hai.
+
+## how_start | 57
+Q: how do I start the car
+Q: steps to start the engine
+Q: gaadi kaise start karein
+Q: engine start karne ka tarika
+Q: car kaise start karein
+A: Put the parking brake on and the gear in neutral. Turn the key to ON, press the clutch fully, then turn the key to start. Let it idle for 30 seconds before you drive.
+AH: Handbrake lagaiye aur gear neutral mein rakhiye. Key ON kijiye, clutch poora dabaiye, phir key ghumakar start kijiye. Chalane se pehle 30 second idle chalne dijiye.
+
+## running_in | 57
+Q: new car running in speed limits
+Q: how should I drive a new car
+Q: first 1000 km speed
+Q: nayi gaadi kaise chalayein
+A: For the first 1000 km, avoid hard acceleration and long high speed runs. Keep under about 15 in first, 25 in second, 40 in third and 60 in fourth gear.
+AH: Pehle 1000 km tak tez acceleration aur lambi tez speed se bachiye. Pehle gear mein 15, doosre mein 25, teesre mein 40 aur chauthe mein 60 tak rakhiye.
+
+## rear_engine_sound | 57
+Q: engine sound is different from other cars
+Q: where is the engine in this car
+Q: is the engine at the back
+Q: engine peeche hai kya
+A: Yes, the engine is at the rear, under a cover behind the rear seat, so it sounds different from other cars. That's normal.
+AH: Haan, engine peeche hai, rear seat ke peeche cover ke neeche, isliye iski awaaz doosri gaadiyon se alag hai. Yeh normal hai.
+
+## braking_distance | 58
+Q: how much distance do I need to stop
+Q: braking distance at high speed
+Q: brake lagane par gaadi kitni door rukti hai
+A: Stopping distance grows fast with speed: at 60 it's about four times what it is at 30. Keep a safe gap and slow down gradually.
+AH: Speed badhne par rukne ki doori bahut badhti hai, 60 par yeh 30 se lagbhag chaar guna hoti hai. Doori rakhiye aur dheere dheere speed kam kijiye.
+
+## wet_brakes | 58
+Q: brakes are weak after driving through water
+Q: brakes feel bad after washing the car
+Q: paani se nikalne ke baad brake kam lag rahe hain
+A: Water in the brake drums makes them weak. Drive slowly and press the brakes gently a few times until they dry and work normally again.
+AH: Brake drum mein paani jaane se brake kam lagte hain. Dheere chalate hue kuch baar halke brake dabaiye jab tak sookh kar theek na ho jaayein.
+
+## brake_pedal_hard | 58
+Q: brake pedal feels hard
+Q: why do I have to press the brake so hard
+Q: does this car have a brake booster
+Q: brake bahut zor se dabana padta hai
+A: Some versions don't have a brake booster, so the pedal needs more effort. Both types stop the car equally well. If the brakes feel weaker than usual, get them checked.
+AH: Kuch models mein brake booster nahi hota, isliye pedal zor se dabana padta hai. Rukne ki taakat dono mein barabar hai. Brake kam lagein to check karwaiye.
+
+## parking_tips | 58
+Q: how should I park on a slope
+Q: parking on a hill
+Q: any parking tips
+Q: dhalaan par gaadi kaise khadi karein
+A: Apply the parking brake and also leave it in gear: first gear facing uphill, reverse facing downhill. Don't park over dry leaves or grass, the exhaust can start a fire.
+AH: Handbrake lagaiye aur gear mein bhi chhodiye: chadhaai ki taraf muh ho to pehla gear, utaar ki taraf ho to reverse. Sookhi ghaas ya patton par mat khadi kijiye, aag lag sakti hai.
+
+## water_driving | 59
+Q: can I drive through a flooded road
+Q: water logging on the road
+Q: how to cross deep water
+Q: paani bhari sadak se kaise nikalun
+Q: flooded road
+A: Avoid deep water; it can seriously damage the engine. If you must, go slowly in a low gear with the engine revving a little, then press the brakes a few times to dry them.
+AH: Gehre paani se bachiye, engine kharab ho sakta hai. Zaroori ho to low gear mein dheere nikaliye, engine thoda race par rakhiye, phir kuch baar brake dabakar sukhaiye.
+
+## flooded_car | 59
+Q: car got flooded
+Q: water entered the car and it won't start
+Q: gaadi paani mein doob gayi
+A: Don't try to start it. Tow it to a safe place and get it to a Tata workshop to check for water in the engine.
+AH: Start karne ki koshish mat kijiye. Tow karke safe jagah le jaiye aur Tata workshop mein engine mein paani check karwaiye.
+
+## rain_driving | 59
+Q: tips for driving in rain
+Q: driving on a wet road
+Q: baarish mein kaise chalayein
+A: Check the wipers and tyres, avoid hard braking and sharp turns, slow down by shifting down and braking gently, and keep the lights on if it's hard to see.
+AH: Wiper aur tyre check kijiye, tez brake aur tez mod se bachiye, gear kam karke halke brake se speed ghataiye, aur kam dikhe to light on rakhiye.
+
+## night_driving | 59
+Q: tips for night driving
+Q: driving at night
+Q: raat mein gaadi kaise chalayein
+A: Dip your headlights for oncoming traffic, drive at a speed where you can stop within what your lights show, and flash at turns to alert others.
+AH: Saamne se gaadi aaye to dipper kijiye, itni speed rakhiye ki roshni ke andar ruk sakein, aur mod par light flash karke batayiye.
+
+## hill_driving | 60
+Q: how to climb a steep hill
+Q: wheels slipping going uphill
+Q: driving down a steep slope
+Q: pahaad par gaadi kaise chalayein
+A: Pick the right low gear before the slope so you don't change midway. Going down, use a low gear and brake smoothly. Never drive diagonally across a hill.
+AH: Dhalaan se pehle sahi chhota gear chuniye taaki beech mein badalna na pade. Utarte waqt low gear aur halke brake use kijiye. Pahaad par tirchha kabhi mat chalaiye.

@@ -1,0 +1,87 @@
+# The car's own music system (pages 103-129). Answers say "music system" so they aren't mistaken for Gem's screen.
+
+## bt_pair | 120
+Q: how do I connect my phone by bluetooth to the music system
+Q: bluetooth pairing with the radio
+Q: music system bluetooth name
+Q: music system se phone kaise connect karein
+A: On the music system, short press the call accept button to enter Bluetooth mode. On your phone, search for "TATA NANO" and enter the PIN 1234.
+AH: Music system par call accept button chhota dabakar Bluetooth mode mein jaiye. Phone mein "TATA NANO" dhoondhiye aur PIN 1234 daaliye.
+
+## bt_pin | 120
+Q: what is the bluetooth pin
+Q: music system bluetooth password
+Q: bluetooth ka password kya hai
+Q: bluetooth code for the music system
+A: The music system's default Bluetooth PIN is 1234.
+AH: Music system ka Bluetooth PIN 1234 hai.
+
+## bt_new_phone | 123
+Q: cannot pair a second phone
+Q: how do I remove the paired phone
+Q: delete bluetooth phone from the music system
+Q: naya phone connect nahi ho raha
+A: The music system pairs only one phone. Exit Bluetooth mode with a short press of reject, then long press reject until it shows DELETED, and pair the new phone.
+AH: Music system ek hi phone jodta hai. Reject chhota dabakar Bluetooth mode se bahar aaiye, phir DELETED aane tak reject der tak dabaiye, aur naya phone jodiye.
+
+## bt_calls | 122
+Q: how do I answer a call on the music system
+Q: reject a call from the radio
+Q: take the call privately on my phone
+Q: music system se call kaise uthayein
+A: Short press accept to answer and reject to end or decline. Long press accept during a call to move it back to your phone privately. A short press of power mutes your microphone.
+AH: Call uthane ke liye accept chhota dabaiye, katne ke liye reject. Call ke beech accept der tak dabane se baat phone par private ho jaati hai. Power chhota dabane se mic mute.
+
+## usb_music | 117
+Q: how to play songs from a pen drive
+Q: USB not playing
+Q: which USB formats work
+Q: pen drive se gaane kaise chalayein
+A: Plug the pen drive into the music system's USB slot and it switches to USB. It plays MP3 and WMA, up to 16 GB, not NTFS or partitioned drives.
+AH: Pen drive music system ke USB slot mein lagaiye, woh USB par chala jaayega. MP3 aur WMA chalte hain, 16 GB tak, NTFS ya partition wali drive nahi.
+
+## aux | 118
+Q: how do I use the aux cable
+Q: aux not working
+Q: aux se gaane kaise chalayein
+Q: aux cable lagani hai
+A: Plug in the aux cable, then press the source button to select AUX. If nothing is plugged in it shows NO AUX.
+AH: Aux cable lagaiye, phir source button dabakar AUX chuniye. Kuch na laga ho to NO AUX dikhata hai.
+
+## radio_stations | 109
+Q: how do I save radio stations
+Q: auto store FM stations
+Q: how to search radio stations
+Q: radio station kaise save karein
+A: Long press the source button to auto store the six strongest stations. Hold the arrow keys to seek, and hold a preset button 1 to 6 to save the current station.
+AH: Source button der tak dabaiye, chhe sabse achhe station save ho jaayenge. Arrow der tak dabakar station dhoondhiye, aur 1 se 6 button der tak dabakar station save kijiye.
+
+## sound_settings | 125
+Q: how do I change the bass
+Q: equalizer settings on the music system
+Q: sound only from the front speakers
+Q: bass kaise badhaun
+A: Press MENU on the music system, then choose bass, treble, balance, fader or EQ with the arrows and adjust. EQ has Normal, Jazz, Pop, Rock and Classic.
+AH: Music system par MENU dabaiye, arrow se bass, treble, balance, fader ya EQ chuniye aur badaliye. EQ mein Normal, Jazz, Pop, Rock aur Classic hain.
+
+## music_power | 107
+Q: how do I switch off the music system
+Q: how to mute the radio
+Q: music system on nahi ho raha
+A: Long press the power button to switch the music system on or off, and short press it to mute. It only works with the key at ACC or ON.
+AH: Music system on ya off ke liye power button der tak dabaiye, mute ke liye chhota. Yeh key ACC ya ON par hi chalta hai.
+
+## cd_error | 113
+Q: CD is not playing
+Q: music system shows ERROR
+Q: CD stuck
+Q: CD nahi chal rahi
+A: ERROR means the disc can't be read, it's upside down or not an audio CD, and it's ejected. Don't use 8 cm discs or discs with stickers.
+AH: ERROR ka matlab disc padhi nahi ja rahi, ulti lagi hai ya audio CD nahi, aur woh bahar aa jaati hai. 8 cm ya sticker wali disc mat lagaiye.
+
+## usb_charging | 118
+Q: can I charge my phone from the music system USB
+Q: phone charging slowly from USB
+Q: USB se phone charge hoga kya
+A: Yes, but the music system's USB port gives only 0.5 amps, so it charges slowly. Use the 12 volt socket with a car charger for faster charging.
+AH: Haan, par music system ka USB sirf 0.5 amp deta hai, isliye dheere charge hota hai. Jaldi charging ke liye 12 volt socket mein car charger lagaiye.

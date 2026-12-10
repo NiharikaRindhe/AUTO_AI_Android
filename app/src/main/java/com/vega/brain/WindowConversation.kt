@@ -45,16 +45,20 @@ object WindowConversation {
 
     private fun position(raw: String): String? {
         val positive = raw.trim().let { if (it.startsWith("no only ") || it.startsWith("no just ")) it.removePrefix("no ") else it }
-        val key = positive.removePrefix("but ").removePrefix("only ").removePrefix("just ")
+        var key = positive.removePrefix("but ").removePrefix("only ").removePrefix("just ")
             .removePrefix("the ").removeSuffix(" please").removeSuffix(" windows").removeSuffix(" window")
             .removeSuffix(" ones").removeSuffix(" one").trim()
+        // Hinglish (8 Dec): "sirf driver ki", "nahi sirf meri", "bas peeche wali", "sirf passenger side ka sheesha"
+        repeat(3) {
+            key = HINDI_HEAD.replace(key, "").replace(HINDI_TAIL, "").trim()
+        }
         return when (key) {
-            "driver", "drivers", "driver side", "drivers side", "my", "mine", "my side", "my own" -> "driver"
-            "passenger", "passengers", "passenger side", "front passenger" -> "passenger"
-            "front", "both front" -> "front"
-            "rear", "back", "both rear", "both back" -> "rear"
-            "rear left", "back left" -> "rear_left"
-            "rear right", "back right" -> "rear_right"
+            "driver", "drivers", "driver side", "drivers side", "my", "mine", "my side", "my own", "meri", "mera", "meri side" -> "driver"
+            "passenger", "passengers", "passenger side", "front passenger", "baju", "bagal", "baju side" -> "passenger"
+            "front", "both front", "aage", "aage side" -> "front"
+            "rear", "back", "both rear", "both back", "peeche", "piche", "peeche side" -> "rear"
+            "rear left", "back left", "peeche left", "piche left", "left peeche" -> "rear_left"
+            "rear right", "back right", "peeche right", "piche right", "right peeche" -> "rear_right"
             "all", "all of them", "all the" -> "all"
             else -> null
         }
@@ -65,4 +69,6 @@ object WindowConversation {
     private val NEGATIVE_SCOPE = Regex("""(?:but\s+)?(?:(?:only|just)\s+)?(?:no|not|except)\b.*""")
     private val RESTRICTED = Regex("""(open|close|lower|raise|roll down|roll up)\s+(?:the\s+|my\s+)?(?:all\s+)?windows?\s+(?:but\s+)?not\s+all(?:\s+(?:of\s+)?them)?(?:\s+(.+))?""")
     private val CANCEL = setOf("cancel", "cancel it", "never mind", "nevermind", "forget it", "stop")
+    private val HINDI_HEAD = Regex("""^(?:nahi|nahin|na|no|arre)?\s*(?:sirf|bas|keval|only|just)\s+""")
+    private val HINDI_TAIL = Regex("""\s+(?:ki|ke|ka|wali|wale|waali|vali|wala|khidki|khidkiyan|khidkiyaan|sheesha|sheeshe|window|windows|kholo|khol\s+do|band\s+karo|karo)$""")
 }

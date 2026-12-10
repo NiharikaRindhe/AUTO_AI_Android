@@ -42,7 +42,11 @@ class Settings:
     top_k: int = field(default_factory=lambda: int(_env("VEGA_TOP_K", "4")))
     # Below this cosine similarity a manual section is not shown to the model.
     min_score: float = field(default_factory=lambda: float(_env("VEGA_MIN_SCORE", "0.65")))
+    reasoning_effort: str = field(default_factory=lambda: os.environ.get("VEGA_REASONING_EFFORT", "none").strip())
     max_history: int = field(default_factory=lambda: int(_env("VEGA_MAX_HISTORY", "6")))
+    # Only a model on this PC (Ollama) unloads when idle; pinging a paid cloud API every 4 minutes just costs money.
+    keep_warm: bool = field(default_factory=lambda: _env(
+        "VEGA_KEEP_WARM", "1" if ("localhost" in _env("VEGA_LLM_BASE_URL", "localhost") or "127.0.0.1" in _env("VEGA_LLM_BASE_URL")) else "0") == "1")
 
 
 settings = Settings()

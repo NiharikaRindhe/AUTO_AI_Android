@@ -1,0 +1,234 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Gem AI IVI</title>
+<style>
+@font-face{font-family:"Noto";src:url("file:///C:/Users/Niharika%20Rindhe/Downloads/AutoAI%20android/app/src/main/res/font/noto_sans.ttf");font-weight:100 900}
+@font-face{font-family:"NotoDeva";src:url("file:///C:/Users/Niharika%20Rindhe/Downloads/AutoAI%20android/app/src/main/res/font/noto_sans_devanagari.ttf");font-weight:100 900}
+:root{
+  --bg:#121416; --card1:#1D2023; --card2:#181B1E; --hair:rgba(255,255,255,.09); --subtle:rgba(255,255,255,.04);
+  --text:#F3EFE9; --text2:#9B968F; --amber:#E8A45C; --accA:#F2B871; --accB:#D88F45; --onAmber:#1C1206;
+  --green:#7DBE86; --copper:#D08A45; --copperL:#F7D3A2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;width:2300px;height:1460px;overflow:hidden}
+body{font-family:"Noto","NotoDeva",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+.deva{font-family:"NotoDeva","Noto",sans-serif}
+
+/* ---------- head unit ---------- */
+.unit{position:absolute;left:84px;top:70px;width:2132px;height:1276px;border-radius:38px;
+  background:linear-gradient(160deg,#2a2b2e 0%,#111214 18%,#08090a 60%,#151618 100%);
+  box-shadow:0 60px 90px -30px rgba(0,0,0,.55),0 24px 40px -18px rgba(0,0,0,.45),
+    inset 0 0 0 2px rgba(255,255,255,.07),inset 0 2px 0 rgba(255,255,255,.12),inset 0 -3px 6px rgba(0,0,0,.8);}
+.unit::after{content:"";position:absolute;inset:0;border-radius:38px;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 22%)}
+.keys{position:absolute;left:0;top:0;width:128px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:58px}
+.key{width:46px;height:46px;display:grid;place-items:center;opacity:.55}
+.key svg{width:30px;height:30px;stroke:#cfd2d6;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pin{position:absolute;left:52px;width:24px;text-align:center;font:600 11px "Noto";letter-spacing:1px;color:#6d7075}
+.pin i{display:block;width:7px;height:7px;border-radius:50%;background:#000;margin:0 auto 6px;box-shadow:inset 0 1px 1px rgba(255,255,255,.15)}
+.glass{position:absolute;left:128px;top:50px;width:1960px;height:1176px;border-radius:10px;overflow:hidden;background:var(--bg);
+  box-shadow:0 0 0 3px #000,0 0 0 5px rgba(255,255,255,.04)}
+.glare{position:absolute;inset:0;pointer-events:none;z-index:50;
+  background:linear-gradient(120deg,rgba(255,255,255,.055) 0%,rgba(255,255,255,.02) 30%,rgba(255,255,255,0) 31%,rgba(255,255,255,0) 100%)}
+
+/* ---------- app ---------- */
+.screen{position:absolute;inset:0;
+  background:radial-gradient(760px 620px at 1060px 500px,rgba(208,138,69,.17),rgba(208,138,69,0) 70%),
+             radial-gradient(900px 700px at 1700px 1200px,rgba(208,138,69,.06),rgba(0,0,0,0) 70%),var(--bg)}
+.status{position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 190px;
+  font-size:19px;color:#d9d5cf;font-weight:500;letter-spacing:.3px}
+.status .r{display:flex;gap:20px;align-items:center}
+.status svg{height:20px;fill:#d9d5cf}
+
+.rail{position:absolute;left:0;top:0;bottom:0;width:160px;background:linear-gradient(180deg,#16181a,#131517);border-right:1px solid var(--hair);
+  display:flex;flex-direction:column;align-items:center;padding-top:34px;gap:10px}
+.logo{width:68px;height:68px;margin-bottom:26px}
+.nav{width:124px;padding:16px 0 13px;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text2);font-size:16px}
+.nav svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav.on{background:rgba(232,164,92,.13);color:var(--amber);font-weight:600;box-shadow:inset 0 0 0 1.5px rgba(232,164,92,.35)}
+.rail .sp{flex:1}
+
+.main{position:absolute;left:160px;top:46px;right:0;bottom:0;padding:22px 44px 36px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;flex-direction:column;gap:4px}
+.brand b{font-size:31px;letter-spacing:9px;font-weight:650}
+.brand b span{color:var(--amber)}
+.brand small{font-size:15px;letter-spacing:1.6px;color:var(--text2);font-weight:500}
+.pills{display:flex;gap:14px;align-items:center}
+.pill{height:50px;padding:0 22px;border-radius:25px;background:var(--subtle);border:1px solid var(--hair);display:flex;align-items:center;gap:10px;font-size:18px;color:var(--text);font-weight:500}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+
+.cols{display:flex;gap:40px;margin-top:22px;height:960px}
+.left{width:700px;display:flex;flex-direction:column;align-items:center}
+.right{flex:1}
+
+/* orb */
+.orbwrap{position:relative;width:560px;height:560px;margin-top:6px}
+.rings{position:absolute;inset:0}
+.orb{position:absolute;left:95px;top:95px;width:370px;height:370px;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 34% 28%,#F5D9AE 0%,#E4B47E 18%,#C68A54 42%,#9A6234 68%,#5A3418 92%);
+  box-shadow:0 30px 80px rgba(208,138,69,.28),inset -26px -34px 70px rgba(40,18,4,.55),inset 10px 14px 40px rgba(255,236,205,.25)}
+.swirl{position:absolute;border-radius:50%;filter:blur(7px);mix-blend-mode:soft-light}
+.eye{position:absolute;top:150px;width:34px;height:74px;border-radius:17px;background:#FFF4E6;box-shadow:0 0 18px rgba(255,240,220,.55)}
+.state{margin-top:6px;display:flex;align-items:center;gap:16px;font-size:30px;font-weight:600}
+.wave{display:flex;gap:6px;align-items:center;height:40px}
+.wave i{width:6px;border-radius:3px;background:linear-gradient(var(--accA),var(--accB))}
+.hint{margin-top:12px;font-size:20px;color:var(--text2)}
+.hint em{font-style:normal;color:var(--text)}
+
+.sugg{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:640px}
+.sl{width:100%;text-align:center;font-size:14px;letter-spacing:2px;color:var(--text2);font-weight:600;margin-bottom:4px}
+.sc{padding:11px 20px;border-radius:22px;background:var(--subtle);border:1px solid var(--hair);font-size:18px;color:#d9d5cf}
+.tiles{margin-top:auto;display:flex;gap:18px;width:100%}
+.tile{flex:1;border-radius:28px;padding:22px 22px 22px;background:linear-gradient(180deg,var(--card1),var(--card2));border:1px solid var(--hair)}
+.tile .h{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:1.6px;color:var(--text2);font-weight:600;text-transform:uppercase}
+.tile .h svg{width:22px;height:22px;stroke:var(--amber);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile .v{font-size:40px;font-weight:600;margin-top:14px;letter-spacing:-.5px}
+.tile .v small{font-size:22px;color:var(--text2);font-weight:500;letter-spacing:0}
+.tile .s{font-size:17px;color:var(--text2);margin-top:4px}
+.tile .s.ok{color:var(--green)}
+
+/* conversation */
+.card{height:100%;border-radius:30px;background:linear-gradient(180deg,rgba(29,32,35,.92),rgba(24,27,30,.92));border:1px solid var(--hair);
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.ch{display:flex;align-items:center;justify-content:space-between;padding:26px 32px 18px;border-bottom:1px solid var(--hair)}
+.ch .t{font-size:15px;letter-spacing:2px;color:var(--text2);font-weight:600}
+.ch .t b{color:var(--text);font-size:24px;letter-spacing:0;font-weight:600;display:block;margin-top:4px}
+.lang{display:flex;background:rgba(0,0,0,.25);border-radius:22px;padding:4px;border:1px solid var(--hair)}
+.lang span{padding:8px 18px;border-radius:18px;font-size:16px;color:var(--text2);font-weight:600}
+.lang span.on{background:rgba(232,164,92,.16);color:var(--amber)}
+.msgs{flex:1;min-height:0;overflow:hidden;padding:30px 32px 10px;display:flex;flex-direction:column;gap:24px;justify-content:flex-end;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 150px)}
+.row{display:flex;gap:16px;align-items:flex-end}
+.row.me{justify-content:flex-end}
+.av{width:46px;height:46px;flex:none;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#F5D9AE,#C68A54 45%,#6a3c1c 95%);position:relative;box-shadow:0 4px 14px rgba(208,138,69,.3)}
+.av::before,.av::after{content:"";position:absolute;top:15px;width:5px;height:12px;border-radius:3px;background:#FFF4E6}
+.av::before{left:15px}.av::after{right:15px}
+.b{max-width:760px;font-size:23px;line-height:1.45;padding:17px 24px;border-radius:26px}
+.me .b{background:linear-gradient(135deg,#F2B871,#D88F45);color:var(--onAmber);border-bottom-right-radius:8px;font-weight:500}
+.gem .b{background:rgba(255,255,255,.055);border:1px solid var(--hair);border-bottom-left-radius:8px}
+.chips{display:flex;gap:10px;margin-top:12px}
+.chip{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:16px;font-size:16px;font-weight:600;background:rgba(125,190,134,.12);color:var(--green)}
+.chip svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.meta{font-size:14px;color:var(--text2);margin-top:8px;letter-spacing:.3px}
+.draft{margin-top:4px;border-radius:20px;background:rgba(0,0,0,.25);border:1px solid rgba(232,164,92,.35);padding:16px 20px}
+.draft .to{font-size:15px;letter-spacing:1.4px;color:var(--amber);font-weight:600;display:flex;gap:10px;align-items:center}
+.draft .to svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.draft p{font-size:24px;margin-top:8px}
+.acts{display:flex;gap:12px;margin-top:16px}
+.btn{height:52px;padding:0 28px;border-radius:26px;display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;border:1px solid var(--hair);color:var(--text);background:rgba(255,255,255,.04)}
+.btn.p{background:linear-gradient(135deg,#F2B871,#D88F45);color:var(--onAmber);border:none}
+.btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.inbar{margin:6px 26px 24px;height:84px;border-radius:42px;background:rgba(0,0,0,.28);border:1px solid rgba(232,164,92,.3);display:flex;align-items:center;padding:0 12px 0 30px;gap:18px}
+.inbar .live{flex:1;font-size:22px;color:var(--text)}
+.inbar .live span{color:var(--text2)}
+.caret{display:inline-block;width:2px;height:26px;background:var(--amber);vertical-align:-5px;margin-left:3px}
+.mic{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#F2B871,#D88F45);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(232,164,92,.14),0 0 30px rgba(232,164,92,.45)}
+.mic svg{width:28px;height:28px;stroke:var(--onAmber);fill:none;stroke-width:2.4;stroke-linecap:round}
+.left{width:100%}
+.orbwrap{transform:scale(1.08);transform-origin:center top;margin-top:10px;margin-bottom:46px}
+.state{font-size:34px;margin-top:0}
+.live2{margin-top:18px;font-size:26px;color:var(--text2)}
+.tiles .tile{padding:26px 30px}
+</style></head>
+<body>
+<div class="unit">
+  <div class="keys">
+    <div class="key"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 7.5a8 8 0 1 0 11.4 0"/></svg></div>
+    <div class="key"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
+    <div class="key"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></div>
+    <div class="key"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9v6M14 12h6"/></svg></div>
+    <div class="key"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M15 12h5"/></svg></div>
+  </div>
+  <div class="pin" style="top:90px"><i></i>MIC</div>
+  <div class="pin" style="bottom:80px"><i></i>RST</div>
+
+  <div class="glass"><div class="screen">
+    <div class="rail">
+      <svg class="logo" viewBox="0 0 64 64">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7D3A2"/><stop offset=".55" stop-color="#D88F45"/><stop offset="1" stop-color="#7A4219"/></linearGradient></defs>
+        <path d="M18 10h28l12 15-26 31L6 25z" fill="url(#g1)"/>
+        <path d="M6 25h52M18 10l7 15 7 31 7-31 7-15M25 25l7-15 7 15" stroke="#3A200D" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+        <path d="M18 10h28l-7 15H25z" fill="#fff" fill-opacity=".22"/>
+      </svg>
+      <div class="nav on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Drive</div>
+      <div class="nav"><svg viewBox="0 0 24 24"><path d="M5 16l1.5-6A2 2 0 0 1 8.4 8.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="15" width="18" height="4" rx="1.5"/><path d="M6 19v2M18 19v2"/></svg>My car</div>
+      <div class="nav"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Manual</div>
+      <div class="nav"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages</div>
+      <div class="nav"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Calls</div>
+      <div class="nav"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>History</div>
+      <div class="sp"></div>
+      <div class="nav" style="margin-bottom:24px"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</div>
+    </div>
+
+    <div class="status">
+      <span>10:42</span>
+      <div class="r">
+        <svg viewBox="0 0 24 24"><path d="M7 7l10 10-5 5V2l5 5L7 17" fill="none" stroke="#d9d5cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span style="font-size:16px;font-weight:700">LTE</span>
+        <svg viewBox="0 0 24 20"><rect x="0" y="14" width="4" height="6" rx="1"/><rect x="6" y="10" width="4" height="10" rx="1"/><rect x="12" y="5" width="4" height="15" rx="1"/><rect x="18" y="0" width="4" height="20" rx="1" opacity=".35"/></svg>
+        <span>24°C</span>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="top">
+        <div class="brand"><b>GEM<span>&nbsp;AI</span></b><small>TUE, 1 DEC &nbsp;•&nbsp; 10:42</small></div>
+        <div class="pills">
+          <div class="pill"><span class="dot"></span>Online</div>
+          <div class="pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8A45C" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M7 7v10M17 7v10M3 10v4M21 10v4"/></svg>“Hey Gem” is on</div>
+          <div class="pill" style="width:50px;padding:0;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F3EFE9" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="left">
+          <div class="orbwrap">
+            <svg class="rings" id="rings" viewBox="0 0 560 560"></svg>
+            <div class="orb">
+              <div class="swirl" style="width:300px;height:90px;left:-40px;top:120px;background:rgba(255,226,180,.55);transform:rotate(-24deg)"></div>
+              <div class="swirl" style="width:260px;height:70px;left:150px;top:250px;background:rgba(255,226,180,.35);transform:rotate(-18deg)"></div>
+              <div class="swirl" style="width:180px;height:180px;left:-30px;top:-30px;background:rgba(255,240,215,.55)"></div>
+              <div class="swirl" style="width:240px;height:110px;left:180px;top:270px;background:rgba(110,58,22,.28);transform:rotate(-30deg)"></div>
+              <div class="eye" style="left:120px"></div><div class="eye" style="left:216px"></div>
+            </div>
+          </div>
+          <div class="state"><div class="wave" id="wave"></div>Listening…</div>
+          
+
+          <div class="live2">“Set the AC to 22 and close the windows”<span class="caret"></span></div>
+          <div class="tiles">
+            <div class="tile">
+              <div class="h"><svg viewBox="0 0 24 24"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/></svg>Cabin</div>
+              <div class="v">22°<small> C</small></div><div class="s ok">AC on · Auto</div>
+            </div>
+            <div class="tile">
+              <div class="h"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-5h8v17z"/><path d="M4 12h16"/></svg>Windows</div>
+              <div class="v">4<small> / 4</small></div><div class="s ok">All closed</div>
+            </div>
+            <div class="tile">
+              <div class="h"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg>Pune</div>
+              <div class="v">27°<small> C</small></div><div class="s">Rain after 6 pm</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><div class="glare"></div></div>
+</div>
+<script>
+// wavy listening rings around the orb
+const svg=document.getElementById('rings'),c=280,ns='http://www.w3.org/2000/svg';
+const defs=document.createElementNS(ns,'defs');
+defs.innerHTML='<linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7D3A2"/><stop offset=".5" stop-color="#E8A45C"/><stop offset="1" stop-color="#9A6234"/></linearGradient>';
+svg.appendChild(defs);
+[[262,.12,0,1.2],[246,.18,0,1.4]].forEach(([r,o,_,w])=>{const e=document.createElementNS(ns,'circle');e.setAttribute('cx',c);e.setAttribute('cy',c);e.setAttribute('r',r);e.setAttribute('fill','none');e.setAttribute('stroke','#D08A45');e.setAttribute('stroke-opacity',o);e.setAttribute('stroke-width',w);svg.appendChild(e)});
+const rings=[[218,9,5,0.0,.95,2.6],[222,7,6,1.3,.75,2.2],[214,11,4,2.4,.6,2],[226,6,7,3.7,.45,1.6],[210,8,5,5.1,.5,1.8]];
+rings.forEach(([R,A,k,ph,op,w])=>{let d='';for(let i=0;i<=360;i++){const t=i*Math.PI/180;const r=R+A*Math.sin(k*t+ph)+A*.5*Math.sin((k+3)*t-ph*1.7);const x=c+r*Math.cos(t),y=c+r*Math.sin(t);d+=(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)}
+ const p=document.createElementNS(ns,'path');p.setAttribute('d',d+'Z');p.setAttribute('fill','none');p.setAttribute('stroke','url(#rg)');p.setAttribute('stroke-opacity',op);p.setAttribute('stroke-width',w);svg.appendChild(p)});
+// waveform
+const wv=document.getElementById('wave');[10,22,34,18,28,40,24,14,30,20,12].forEach(h=>{const i=document.createElement('i');i.style.height=h+'px';wv.appendChild(i)});
+</script>
+</body></html>

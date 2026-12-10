@@ -35,8 +35,39 @@ class ManualSearchTest {
         val answer = search.answer("What tyre pressure should I keep?")!!
         assertEquals(89, answer.page)
         assertTrue(answer.excerpt!!.contains("psi", ignoreCase = true))
-        assertTrue(answer.text.contains("PDF page 89"))
+        // Just the answer, no "From …, PDF page 89:" (3 Dec).
+        assertFalse(answer.text, answer.text.contains("page", ignoreCase = true))
         assertEquals(89, search.answer("What tire pressures are recommended?")!!.page)
+        // The spoken part (first sentences only) must carry the numbers, not the tread-wear text before them.
+        assertTrue(answer.text, com.vega.knowledge.ManualAnswer.spoken(answer.text).contains("26-28 psi"))
+    }
+
+    // 2 Dec phone test: these went nowhere offline ("petrol" and "bonnet" were not car words).
+    @Test
+    fun petrolAndBonnetQuestionsReadTheRightPage() {
+        val search = installedManual()
+        val petrol = search.answer("which petrol should I use")!!
+        assertEquals(94, petrol.page)
+        assertTrue(petrol.text, com.vega.knowledge.ManualAnswer.spoken(petrol.text).contains("91 RON"))
+        assertEquals(42, search.answer("how do I open the bonnet")!!.page)
+        for (q in listOf("which petrol should I use", "how do I open the bonnet", "where is the jack", "gaadi ka manual")) {
+            assertTrue(q, ManualSearch.isCarQuestion(q))
+        }
+        // The car jack, not the radio's AUX jack (p119).
+        val jack = search.answer("where is the jack")!!
+        assertEquals(63, jack.page)
+        assertTrue(jack.text, com.vega.knowledge.ManualAnswer.spoken(jack.text).contains("located below co-driver seat"))
+        // What to do comes first.
+        val hot = search.answer("the engine is overheating")!!
+        assertTrue("${hot.text} || ${hot.excerpt}", com.vega.knowledge.ManualAnswer.spoken(hot.text).contains("Avoid driving"))
+        // Read aloud without PDF clutter.
+        for (q in listOf("how do I open the bonnet", "how do I change a blown fuse", "what tyre pressure should I keep", "where is the jack",
+                         "which petrol should I use", "the engine is overheating")) {
+            val said = com.vega.knowledge.ManualAnswer.spoken(search.answer(q)!!.text)
+            println("$q -> $said")
+            assertFalse(said, Regex("""^\d|CLOSINGAN|kg/cm|•|PDF page|�""").containsMatchIn(said))
+            assertTrue(said, said.first().isUpperCase())
+        }
     }
 
     @Test
@@ -96,7 +127,7 @@ class ManualSearchTest {
             queries++
             return if (question.contains("pressure")) ManualAnswer("From the installed test manual, PDF page 7: reviewed pressure passage.", "Test manual", 7, "reviewed pressure passage") else null
         }
-        override fun missingAnswer() = ManualAnswer("No matching passage in the installed manual.", "Test manual")
+        override fun missingAnswer(hinglish: Boolean) = ManualAnswer("No matching passage in the installed manual.", "Test manual")
         override fun clearContext() { cleared = true }
     }
 

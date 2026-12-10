@@ -1,0 +1,447 @@
+# Many ways of saying each offline command (4 Dec 2026). One per line: expected | what the driver says.
+# expected: a command name with the arguments that must match ("hvac.power on=true"),
+#   "say" (a spoken answer that is not "didn't understand / needs internet"), or "manual" (an answer from the car manual).
+# Run by PhrasebookTest with no internet and no server: everything here must work offline.
+
+# ---- AC on
+hvac.power on=true | turn on the AC
+hvac.power on=true | switch the AC on
+hvac.power on=true | AC chalu karo
+hvac.power on=true | please start the air conditioner
+hvac.power on=true | can you turn the AC on
+hvac.power on=true | put the AC on
+hvac.power on=true | AC on please
+hvac.power on=true | start AC
+hvac.power on=true | turn AC on
+hvac.power on=true | switch on the air conditioning
+hvac.power on=true | AC chala do
+hvac.power on=true | AC on kar do
+hvac.power on=true | AC start karo
+hvac.power on=true | turn on the aircon
+hvac.power on=true | AC laga do
+hvac.power on=true | AC chalu kar dijiye
+hvac.power on=true | could you switch on the AC for me
+hvac.power on=true | AC ko chalu karo
+hvac.power on=true | I need the AC
+hvac.power on=true | AC on karo na
+
+# ---- AC off
+hvac.power on=false | turn off the AC
+hvac.power on=false | switch the AC off
+hvac.power on=false | AC band karo
+hvac.power on=false | stop the air conditioner
+hvac.power on=false | AC off kar do
+hvac.power on=false | turn AC off
+hvac.power on=false | shut the AC
+hvac.power on=false | shut off the AC
+hvac.power on=false | AC band kar dijiye
+hvac.power on=false | switch off the air conditioning
+hvac.power on=false | AC ko band karo
+hvac.power on=false | AC bandh karo
+hvac.power on=false | please turn the AC off
+hvac.power on=false | I don't need the AC
+
+# ---- Temperature to a number
+hvac.temp val=22 | set temperature to 22
+hvac.temp val=22 | AC 22 par kar do
+hvac.temp val=24 | make it 24 degrees
+hvac.temp val=23 | temperature 23
+hvac.temp val=22 | put the AC on 22
+hvac.temp val=21 | set AC at 21
+hvac.temp val=24 | AC ko 24 pe set karo
+hvac.temp val=20 | temp 20 kar do
+hvac.temp val=22 | I want 22 degrees
+hvac.temp val=25 | change the temperature to 25
+hvac.temp val=22 | 22 degree kar do
+hvac.temp val=24 | set the temperature at 24 degrees celsius
+hvac.temp val=23 | AC temperature 23 karo
+hvac.temp val=21 | make the AC 21
+hvac.temp val=26 | temperature ko 26 par rakho
+
+# ---- Cooler
+hvac.temp | make it cooler
+hvac.temp | cool down the car
+hvac.temp | lower the temperature
+hvac.temp | decrease the temperature
+hvac.temp | reduce the temperature
+hvac.temp | AC thoda kam karo
+hvac.temp | temperature kam karo
+hvac.temp | make it colder
+hvac.temp | it's too hot
+hvac.temp | I'm feeling hot
+hvac.temp | bahut garmi hai
+hvac.temp | garmi lag rahi hai
+hvac.temp | car ko thanda karo
+hvac.temp | turn down the temperature
+hvac.temp | temperature down
+hvac.temp | it's very hot in here
+hvac.temp | it is so hot
+
+# ---- Warmer
+hvac.temp | make it warmer
+hvac.temp | increase the temperature
+hvac.temp | raise the temperature
+hvac.temp | temperature up
+hvac.temp | it's cold
+hvac.temp | I'm feeling cold
+hvac.temp | thand lag rahi hai
+hvac.temp | temperature badhao
+hvac.temp | warm up the car
+hvac.temp | turn up the temperature
+hvac.temp | it's freezing in here
+
+# ---- Fan
+hvac.fan dir=up | increase the fan
+hvac.fan dir=up | fan speed up
+hvac.fan dir=up | fan tez karo
+hvac.fan dir=up | make the fan faster
+hvac.fan dir=up | more air
+hvac.fan dir=up | blower up
+hvac.fan dir=up | turn up the fan
+hvac.fan dir=up | increase fan speed
+hvac.fan dir=up | fan ki speed badhao
+hvac.fan dir=down | decrease the fan speed
+hvac.fan dir=down | fan slow karo
+hvac.fan dir=down | fan dheema karo
+hvac.fan dir=down | less air
+hvac.fan dir=down | fan down
+hvac.fan dir=down | turn down the fan
+hvac.fan dir=down | reduce the fan
+hvac.fan dir=down | make the fan slower
+hvac.fan level=3 | set fan to 3
+hvac.fan level=2 | fan speed 2
+hvac.fan level=3 | fan 3 par rakho
+hvac.fan level=4 | blower speed 4
+hvac.fan level=1 | fan on 1
+
+# ---- Windows open
+win.set pct=100 | open the window
+win.set pct=100 | open my window
+win.set pct=100 | roll down the window
+win.set pos=driver | lower the driver window
+win.set pos=all pct=100 | open all windows
+win.set pct=100 | khidki khol do
+win.set pct=100 | window khol do
+win.set pct=50 | open the windows halfway
+win.adjust | open the window a little
+win.set pos=passenger | open the passenger window
+win.set pos=all | roll down all the windows
+win.set pct=100 | sheesha neeche karo
+win.set pos=driver | driver side window open karo
+win.set pos=rear | open the back windows
+win.set pct=100 | window open karo
+win.set pct=100 | can you open the window please
+win.set pct=50 | open the window 50 percent
+win.set pct=30 | open the window 30 percent
+win.adjust | khidki thodi khol do
+win.set pct=50 | khidki aadhi khol do
+
+# ---- Windows close
+win.set pct=0 | close the window
+win.set pos=all pct=0 | close all windows
+win.set pct=0 | roll up the windows
+win.set pct=0 | raise the window
+win.set pct=0 | khidki band karo
+win.set pct=0 | window band kar do
+win.set pos=all pct=0 | saari khidkiyan band karo
+win.set pct=0 | sheesha upar karo
+win.set pos=rear pct=0 | close the rear windows
+win.set pct=0 | shut the windows
+win.set pos=passenger pct=0 | close the passenger window
+win.set pct=0 | window close karo
+win.set pct=0 | close my window please
+
+# ---- Volume
+volume.set dir=up | volume up
+volume.set dir=up | increase the volume
+volume.set dir=up | make it louder
+volume.set dir=up | louder please
+volume.set dir=up | turn the volume up
+volume.set dir=up | awaaz badhao
+volume.set dir=up | volume badha do
+volume.set dir=up | sound badhao
+volume.set dir=up | awaaz thodi tez karo
+volume.set dir=up | turn it up a bit
+volume.set dir=up | raise the volume
+volume.set dir=up | volume thoda badhao
+volume.set dir=up | increase the sound
+volume.set dir=down | volume down
+volume.set dir=down | reduce the volume
+volume.set dir=down | make it quieter
+volume.set dir=down | lower the sound
+volume.set dir=down | awaaz kam karo
+volume.set dir=down | volume kam karo
+volume.set dir=down | sound kam karo
+volume.set dir=down | it's too loud
+volume.set dir=down | turn it down a bit
+volume.set dir=down | decrease the sound
+volume.set dir=down | volume thoda kam karo
+volume.set level=0 | mute
+volume.set level=0 | mute the sound
+volume.set level=0 | mute the volume please
+volume.set level=0 | awaaz band karo
+volume.set level=0 | mute kar do
+volume.set level=40 | unmute
+volume.set level=50 | set volume to 50
+volume.set level=30 | volume 30
+volume.set level=70 | volume 70 percent kar do
+volume.set level=100 | max volume
+volume.set level=100 | full volume karo
+volume.set level=60 | change the volume to 60
+
+# ---- Screen brightness
+set.brightness dir=up | increase brightness
+set.brightness dir=up | brightness up
+set.brightness dir=up | make the screen brighter
+set.brightness dir=up | brightness badhao
+set.brightness dir=up | screen ki brightness badhao
+set.brightness dir=down | dim the screen
+set.brightness dir=down | decrease brightness
+set.brightness dir=down | make the screen darker
+set.brightness dir=down | brightness kam karo
+set.brightness dir=down | lower the brightness
+set.brightness level=40 | set brightness to 40
+set.brightness level=60 | brightness 60 percent
+
+# ---- Music controls
+media.ctrl action=pause | pause
+media.ctrl action=pause | pause the song
+media.ctrl action=pause | stop the music
+media.ctrl action=pause | gaana roko
+media.ctrl action=pause | music band karo
+media.ctrl action=pause | pause the music please
+media.ctrl action=pause | stop the song
+media.ctrl action=pause | gaana band kar do
+media.ctrl action=play | resume
+media.ctrl action=play | play the music
+media.ctrl action=play | continue
+media.ctrl action=play | gaana chalao
+media.ctrl action=play | resume the song
+media.ctrl action=play | start the music again
+media.ctrl action=play | music chalu karo
+media.ctrl action=next | next song
+media.ctrl action=next | skip
+media.ctrl action=next | play the next song
+media.ctrl action=next | agla gaana
+media.ctrl action=next | next track please
+media.ctrl action=next | skip this song
+media.ctrl action=next | change the song
+media.ctrl action=next | agla gaana chalao
+media.ctrl action=next | next one
+media.ctrl action=prev | previous song
+media.ctrl action=prev | go back to the last song
+media.ctrl action=prev | pichla gaana
+media.ctrl action=prev | play the previous track
+media.ctrl action=prev | play the last song again
+media.ctrl action=prev | pichla gaana chalao
+
+# ---- Song search
+media.search | play Kesariya
+media.search app=youtube | play Kesariya on YouTube
+media.search | play some Arijit Singh songs
+media.search app=spotify | Spotify pe Arijit ke gaane chalao
+media.search | Hanuman Chalisa play karo
+media.search app=youtube | YouTube pe Kesariya chalao
+media.search | put on some music by Kishore Kumar
+media.search | I want to listen to Tum Hi Ho
+media.search app=spotify | play Tum Hi Ho on Spotify
+media.search | Kesariya gaana bajao
+media.search app=youtube | search Kesariya on YouTube
+media.search app=youtube | open YouTube and play Kesariya
+media.search app=spotify | Kesariya on Spotify
+
+# ---- Navigation
+nav.to dest=Hadapsar station | take me to Hadapsar station
+nav.to dest=Pune airport | navigate to Pune airport
+nav.to dest=Phoenix mall | directions to Phoenix mall
+nav.to dest=Phoenix mall | how do I get to Phoenix mall
+nav.to dest=Phoenix mall | drive me to Phoenix mall
+nav.to dest=Phoenix mall | let's go to Phoenix mall
+nav.to dest=Phoenix mall | route to Phoenix mall
+nav.to dest=Phoenix mall | go to Phoenix mall
+nav.to dest=Phoenix mall | Phoenix mall le chalo
+nav.to dest=Phoenix mall | Phoenix mall chalo
+nav.to dest=Phoenix mall | Phoenix mall jana hai
+nav.to dest=Phoenix mall | mujhe Phoenix mall jana hai
+nav.to dest=Phoenix mall | Phoenix mall ka rasta batao
+nav.to dest=Phoenix mall | show me the way to Phoenix mall
+nav.to dest=Phoenix mall | start navigation to Phoenix mall
+nav.to dest=Phoenix mall | I want to go to Phoenix mall
+nav.to dest=Phoenix mall | can you take me to Phoenix mall
+nav.to dest=Phoenix mall | navigation to Phoenix mall
+nav.to dest=Phoenix mall | get me to Phoenix mall
+nav.to dest=Phoenix mall | head to Phoenix mall
+nav.saved name=home | take me home
+nav.saved name=home | go home
+nav.saved name=home | ghar le chalo
+nav.saved name=home | navigate home
+nav.saved name=home | I want to go home
+nav.saved name=home | drive home
+nav.saved name=home | ghar chalo
+nav.saved name=home | let's go home
+nav.saved name=office | take me to the office
+nav.saved name=office | office le chalo
+nav.saved name=office | drive to work
+nav.saved name=office | navigate to office
+nav.saved name=office | office chalo
+nav.nearby | nearest petrol pump
+nav.nearby | find a petrol pump near me
+nav.nearby | petrol pump nearby
+nav.nearby | paas mein petrol pump dhundo
+nav.nearby | where is the nearest hospital
+nav.nearby | find nearby restaurants
+nav.nearby | koi hospital dhundo
+nav.nearby | show me ATMs near me
+nav.nearby | I need a petrol pump
+nav.nearby | find a charging station nearby
+nav.nearby | nearest ATM kahan hai
+nav.traffic | is there traffic on the way
+nav.traffic | traffic near Hinjewadi
+nav.traffic | how is the traffic
+nav.stop | stop navigation
+nav.stop | cancel navigation
+nav.stop | navigation band karo
+
+# ---- Calls (parsed only; the tests never call)
+call.place to=Yash | call Yash
+call.place to=Yash | call Yash please
+call.place to=Yash | phone Yash
+call.place to=Yash | ring Yash
+call.place to=Yash | give Yash a call
+call.place to=Yash | make a call to Yash
+call.place to=Yash | Yash ko call karo
+call.place to=Yash | Yash ko phone lagao
+call.place to=Yash | Yash ko call lagao
+call.place to=Yash | dial Yash
+call.dial number=9876543210 | call 9876543210
+call.dial number=9876543210 | dial 9876543210
+call.place to=Yash | can you call Yash
+call.place to=Yash | I want to call Yash
+call.place to=Yash | Yash ko call kar do
+call.place to=Yash | please call Yash for me
+call.place to=Yash | call to Yash
+call.place to=Yash | Yash ko call karna hai
+call.answer | answer the call
+call.answer | pick up
+call.answer | phone uthao
+call.answer | call utha lo
+call.reject | reject the call
+call.end | hang up
+call.end | call kaat do
+call.end | call cut karo
+call.end | end the call
+
+# ---- Messages (drafts only; the tests never send)
+msg.draft to=Yash | message Yash I'm late
+msg.draft to=Yash | text Yash I'm late
+msg.draft to=Yash | send a message to Yash
+msg.draft to=Yash | message Yash
+msg.draft to=Yash | Yash ko message bhejo
+msg.draft to=Yash | Yash ko message karo ki main late hoon
+msg.draft to=Yash app=whatsapp | send WhatsApp to Yash I'm late
+msg.draft to=Yash app=whatsapp | WhatsApp Yash I'm late
+msg.draft to=Yash | tell Yash I'm late
+msg.draft to=Yash | send Yash a message
+msg.draft to=Yash | I want to send a message to Yash
+msg.read | read my messages
+msg.read | read messages
+msg.read | mere messages padho
+msg.read | read my last message
+
+# ---- Car status
+car.status what=fuel | how much fuel
+car.status what=fuel | how much petrol is left
+car.status what=fuel | what's the fuel level
+car.status what=fuel | fuel status
+car.status what=fuel | kitna petrol hai
+car.status what=fuel | petrol kitna bacha hai
+car.status what=fuel | tank mein kitna petrol hai
+car.status what=fuel | how much fuel do we have
+car.status what=fuel | is the tank full
+car.status what=range | what's my range
+car.status what=range | how far can I go
+car.status what=range | kitni range hai
+car.status what=range | how many kilometres can I drive
+car.status what=doors | are the doors closed
+car.status what=doors | is any door open
+car.status what=doors | koi darwaza khula hai kya
+car.status what=doors | darwaze band hain kya
+car.status what=doors | are all the doors locked
+car.status what=climate | is the AC on
+car.status what=climate | AC chalu hai kya
+car.status what=climate | what is the AC temperature
+
+# ---- Settings pages and home
+set.page page=wifi | open WiFi settings
+set.page page=wifi | wifi
+set.page page=bluetooth | bluetooth settings
+set.page page=bluetooth | open bluetooth
+set.page page=display | display settings
+set.page page=hotspot | hotspot
+set.page page=sound | sound settings
+nav.ui page=home | go to home screen
+nav.ui page=home | home screen
+nav.ui page=home | show home screen
+nav.ui page=home | go to the home screen please
+
+# ---- Apps
+app.open name=WhatsApp | open WhatsApp
+app.open name=Spotify | launch Spotify
+app.open | WhatsApp kholo
+app.open | YouTube open karo
+app.close | close WhatsApp
+app.close | close YouTube
+app.close | Spotify band karo
+app.open | open Google Maps
+app.open | open the camera
+
+# ---- Ambient light
+light.ambient color=blue | set ambient light to blue
+light.ambient color=red | mood light red
+light.ambient color=red | light laal kar do
+light.ambient color=blue | ambient light neela karo
+light.ambient color=green | change the cabin light to green
+
+# ---- Privacy
+privacy.set mode=on | privacy on
+privacy.set mode=on | turn on privacy mode
+privacy.set mode=off | privacy off
+
+# ---- Talk
+say | hi
+say | hello
+say | how are you
+say | who are you
+say | good morning
+say | tell me a joke
+say | thank you
+say | thanks
+say | namaste
+say | aap kaise ho
+say | kya haal hai
+say | aap kaun ho
+say | shukriya
+help | help
+help | what can you do
+say | stop
+say | cancel
+say | never mind
+say | ruko
+say | rehne do
+say | chutkula sunao
+say | ek joke sunao
+say | main thak gaya hoon
+say | what's your name
+say | good night
+say | thank you so much
+say | ok thanks
+
+# ---- Car manual (offline search)
+manual | what tyre pressure should I keep
+manual | which petrol should I use
+manual | how do I open the bonnet
+manual | where is the jack
+manual | the engine is overheating
+manual | how do I change a blown fuse
+manual | tyre mein kitni hawa daalni chahiye
+manual | engine garam ho raha hai

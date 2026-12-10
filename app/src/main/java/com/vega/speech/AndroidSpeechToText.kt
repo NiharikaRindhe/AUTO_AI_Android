@@ -50,7 +50,9 @@ class AndroidSpeechToText(private val context: Context) : SpeechToText {
             recognizer = null
         }
         // A pack may have been downloaded since the last failure, so start from the preferred language again.
-        if (packMissing) language = 0
+        // Online, always English (India) + Hindi again: a fallback picked while the phone was offline (en-GB,
+        // the only offline pack on the test phone) stuck for the rest of the day (2 Dec).
+        if (packMissing || (!onDevice && internet())) language = 0
         packMissing = false
         begin()
     }
@@ -241,7 +243,7 @@ class AndroidSpeechToText(private val context: Context) : SpeechToText {
 
         fun describe(error: Int) = when (error) {
             SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "No internet for speech recognition."
-            SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "Vega needs microphone permission."
+            SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "Gem needs microphone permission."
             SpeechRecognizer.ERROR_AUDIO -> "Microphone problem."
             SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> "Speech recognizer is busy. Try again."
             SpeechRecognizer.ERROR_SERVER_DISCONNECTED, SpeechRecognizer.ERROR_CLIENT ->

@@ -20,11 +20,18 @@ object HinglishRules {
 
     private fun say(text: String) = VegaLine.Say(text).toDsl()
 
+    // "bas Hinjewadi metro station tak" → "Hinjewadi metro station". The recognizer writes "bas" (just) as
+    // "bus" and capitalises "Tak" (1 Dec phone test); "bus stand tak" keeps its "bus".
+    private val DEST_HEAD = Regex("""^(?:bas|bus(?!\s+(?:stand|station|stop|depot|adda|terminal|terminus))|sirf|seedha|sidha|seedhe|sidhe)\s+""", RegexOption.IGNORE_CASE)
+    private val DEST_END = Regex("""\s+(?:tak|ko|par|pe)$""", RegexOption.IGNORE_CASE)
+
+    private fun dest(raw: String): String? = raw.trim().replace(DEST_HEAD, "").replace(DEST_END, "").trim().takeIf { it.isNotBlank() }
+
     private const val DO = """(?:karo|kar\s+do|kar\s+dijiye|kijiye|kariye|kariyega|karein|karen|kar\s+dena|kardo|karna|kar\s+de|do)"""
     private const val AC = """(?:the\s+)?(?:ac|a\.c\.?|air\s*con(?:ditioner)?)"""
     private const val TEMP = """(?:$AC|temperature|temp|tapmaan)(?:\s+(?:ka|ki)\s+(?:temperature|temp|tapmaan))?"""
     private const val WINDOW = """(khidki|khidkiyan|khidkiyaan|khidkiya|window|windows|sheesha|sheeshe|shisha|glass)"""
-    private const val WHERE = """(?:(?:gaadi|gadi|car)\s+(?:ki|ke)\s+)?(?:(driver|passenger|peeche|piche|aage|saari|sari|sab|sabhi|saare|left|right|baayein|bayen|daayein|dayen)\s+(?:side\s+)?(?:ki|ke|wali|wale|waali)?\s*)?"""
+    private const val WHERE = """(?:(?:gaadi|gadi|car)\s+(?:ki|ke)\s+)?(?:(peeche\s+left|peeche\s+right|piche\s+left|piche\s+right|left\s+peeche|right\s+peeche|driver|passenger|peeche|piche|aage|saari|sari|sab|sabhi|saare|left|right|baayein|bayen|daayein|dayen|baju|bagal|bagal\s+wali|meri|mera)\s+(?:side\s+)?(?:ki|ke|ka|wali|wale|waali)?\s*)?"""
     private const val OPEN = """(?:khol\s+do|khol\s+dijiye|kholiye|kholo|khol|neeche\s+$DO|niche\s+$DO|utaro|open\s+$DO)"""
     private const val CLOSE = """(?:band\s+$DO|band|upar\s+$DO|chadhao|close\s+$DO)"""
     private const val FIND = """(?:dhundo|dhoondo|dhoondho|dhundho|dhoondh\s+do|dhund\s+do|batao|bataiye|dikhao|dikha\s+do)"""
@@ -33,13 +40,25 @@ object HinglishRules {
         "laal" to "red", "lal" to "red", "neela" to "blue", "neeli" to "blue", "hara" to "green", "hari" to "green",
         "safed" to "white", "peela" to "yellow", "peeli" to "yellow",
     )
+    private const val COLOUR = """red|blue|green|white|yellow|orange|purple|pink|violet|laal|lal|neela|neeli|hara|hari|safed|peela|peeli|gulabi|baingani|jamuni"""
+    private const val PLACE = """(petrol\s+pump|petrol\s+station|cng\s+pump|charging\s+station|atm|hospital|medical(?:\s+store)?|chemist|pharmacy|restaurant|hotel|dhaba|toilet|washroom|police\s+station|mechanic|garage|puncture\s+(?:shop|wala)|tyre\s+shop|chai\s+(?:ki\s+)?(?:dukaan|tapri|stall)|parking)"""
+
+    private fun colour(word: String): String {
+        val w = word.lowercase()
+        val english = COLOURS[w] ?: mapOf("gulabi" to "pink", "baingani" to "purple", "jamuni" to "purple")[w] ?: w
+        return t("light.ambient", "color" to english)
+    }
+
     private const val MSG_APP ="""(whatsapp|whats\s+app|telegram|instagram|insta|sms)"""
 
     private fun window(where: String, noun: String, amount: String, opening: Boolean): String {
         val plural = noun.lowercase().let { it.endsWith("yan") || it.endsWith("yaan") || it.endsWith("ya") || it == "windows" || it == "sheeshe" }
-        val pos = when (where.lowercase()) {
-            "driver" -> "driver"
-            "passenger" -> "passenger"
+        val pos = when (where.lowercase().replace(Regex("""\s+"""), " ")) {
+            "driver", "meri", "mera" -> "driver"
+            // "baju wali khidki": the one beside the driver.
+            "passenger", "baju", "bagal", "bagal wali" -> "passenger"
+            "peeche left", "piche left", "left peeche" -> "rear_left"
+            "peeche right", "piche right", "right peeche" -> "rear_right"
             "peeche", "piche" -> "rear"
             "aage" -> "front"
             // Indian cars: the driver sits on the right, so the left window is the passenger's.
@@ -50,7 +69,7 @@ object HinglishRules {
         }
         return when (amount.trim().lowercase()) {
             "thoda", "thodi", "thoda sa", "thodi si" -> t("win.adjust", "pos" to pos, "delta" to if (opening) 20 else -20)
-            "aadha", "aadhi", "adha", "adhi" -> t("win.set", "pos" to pos, "pct" to 50)
+            "aadha", "aadhi", "adha", "adhi", "half" -> t("win.set", "pos" to pos, "pct" to 50)
             else -> t("win.set", "pos" to pos, "pct" to if (opening) 100 else 0)
         }
     }
@@ -79,7 +98,7 @@ object HinglishRules {
         // Weather from Open-Meteo. "AC ka tapmaan 22 kar do" is the AC, not the weather.
         rule("""(?!.*\b(?:ac|a\.c|air\s*con\w*|car|gaadi)\b).*\b(?:mausam|mosam|tapmaan|weather|vedar|wedar|vether|wether|baarish\s+hogi|forecast)\b.*""") { g -> WeatherAsk.tool(g[0]) },
         rule("""(?:aap|tum)?\s*kaise\s+(?:ho|hain|hai)|kya\s+haal\s+(?:hai|chal)(?:\s+hai)?|sab\s+(?:theek|thik)(?:\s+hai)?""") { say("Main badhiya hoon! Bataiye, kahan chalein?") },
-        rule("""(?:aap|tum)\s+kaun\s+(?:ho|hain)|(?:aapka|tumhara)\s+naam\s+kya\s+hai""") { say("Main Vega hoon, aapki driving assistant.") },
+        rule("""(?:aap|tum)\s+kaun\s+(?:ho|hain)|(?:aapka|tumhara)\s+naam\s+kya\s+hai""") { say("Main Gem hoon, aapki driving assistant.") },
         rule("""(?:aap|tum)\s+kya\s+(?:kya\s+)?kar\s+(?:sakti|sakte|sakta)\s+(?:ho|hain|hai)""") { t("help") },
 
         // Climate
@@ -102,6 +121,20 @@ object HinglishRules {
             t("light.ambient", "color" to (COLOURS[g[1].lowercase()] ?: g[1].lowercase()))
         },
 
+        // 8 Dec messy wordings: "ambient green kro", "purple light lagao", "light change kro"
+        rule("""(?:ambient|mood)\s+(?:light\s+|lights\s+)?(?:ko\s+)?($COLOUR)\s+(?:$DO|lagao|laga\s+do)""") { g -> colour(g[1]) },
+        rule("""($COLOUR)\s+(?:colou?r\s+(?:ki\s+|wali\s+)?)?(?:light|lights|batti)\s+(?:$DO|lagao|laga\s+do|chalao|on\s+$DO)""") { g -> colour(g[1]) },
+        rule("""(?:ambient\s+|mood\s+)?(?:light|lights)\s+(?:ka\s+colou?r\s+)?(?:change|badlo|badal\s+do|badal\s+dijiye)\s*$DO?""") { t("light.ambient") },
+        // "gaadi thandi kro" (make the car cooler), "gaadi garam karo"
+        rule("""(?:gaadi|gadi|car)\s+(?:ko\s+)?(?:thoda\s+|thodi\s+)?(?:thanda|thandi)\s+$DO""") { t("hvac.temp", "val" to 22) },
+        rule("""(?:gaadi|gadi|car)\s+(?:ko\s+)?(?:thoda\s+|thodi\s+)?(?:garam)\s+$DO""") { t("hvac.temp", "val" to 26) },
+        // "window half kro": half open
+        rule("""$WHERE$WINDOW\s+(?:ko\s+)?(half|aadha|aadhi|adha|adhi)\s+$DO""") { g -> window(g[1], g[2], "half", opening = true) },
+        // "petrol pump kahan hai", "koi atm paas mein": the nearest one
+        rule("""(?:koi\s+|sabse\s+paas\s+(?:ka|ki|wala|wali)\s+)?$PLACE\s+(?:kahan|kahaan|kidhar)\s+(?:hai|h|milega|milegi)""") { g -> t("nav.nearby", "what" to g[1]) },
+        rule("""(?:koi\s+)?$PLACE\s+(?:paas|pass|nazdeek|najdeek|kareeb)\s+(?:mein|me)(?:\s+(?:hai|h|kahan\s+hai))?""") { g -> t("nav.nearby", "what" to g[1]) },
+        rule("""(?:paas|pass|nazdeek|najdeek|kareeb)\s+(?:mein|me)\s+(?:koi\s+)?$PLACE(?:\s+(?:hai|h|dikhao|batao|kahan\s+hai))?""") { g -> t("nav.nearby", "what" to g[1]) },
+
         // Windows: "driver ki khidki thodi khol do", "saari khidkiyan band karo"
         rule("""$WHERE$WINDOW\s+(?:ko\s+)?(thoda|thodi|thoda\s+sa|thodi\s+si|aadha|aadhi|adha|adhi|poori|puri|pura|poora)?\s*$OPEN""") { g -> window(g[1], g[2], g[3], opening = true) },
         rule("""$WHERE$WINDOW\s+(?:ko\s+)?(thoda|thodi|thoda\s+sa|thodi\s+si|aadha|aadhi|adha|adhi|poori|puri|pura|poora)?\s*$CLOSE""") { g -> window(g[1], g[2], g[3], opening = false) },
@@ -111,7 +144,11 @@ object HinglishRules {
         rule("""(?:mujhe\s+)?(?:office|daftar|dafter)\s+$GO""") { t("nav.saved", "name" to "office") },
         rule("""(?:sabse\s+)?(?:paas|pass|nazdeek|najdeek|kareeb)\s+(?:mein|me|ka|ki|ke|wala|wali|wale)\s+(.+?)\s+$FIND""") { g -> t("nav.nearby", "what" to g[1]) },
         rule("""(?:koi\s+)?(.+?)\s+(?:dhundo|dhoondo|dhoondho|dhundho|dhoondh\s+do|dhund\s+do)""") { g -> t("nav.nearby", "what" to g[1]) },
-        rule("""(?:mujhe\s+)?(.+?)\s+$GO""") { g -> t("nav.to", "dest" to g[1].removeSuffix(" tak").removeSuffix(" ko")) },
+        // "Wakad hote hue Hinjewadi metro station le chalo": a stop on the way
+        rule("""(?:mujhe\s+)?(.+?)\s+(?:se\s+)?(?:hote\s+hue|hote\s+huye|ho\s+ke|hoke|hokar|ho\s+kar)\s+(.+?)\s+$GO""") { g ->
+            dest(g[2])?.let { t("nav.to", "dest" to it, "via" to dest(g[1])) }
+        },
+        rule("""(?:mujhe\s+)?(.+?)\s+$GO""") { g -> dest(g[1])?.let { t("nav.to", "dest" to it) } },
 
         // Calls and messages
         rule("""(.+?)\s+ko\s+(?:call|phone|fon)\s+(?:$DO|lagao|laga\s+do|milao|mila\s+do)""") { g -> t("call.place", "to" to g[1]) },

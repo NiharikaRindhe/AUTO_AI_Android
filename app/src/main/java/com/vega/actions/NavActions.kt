@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Geocoder
+import android.location.Location
 import android.location.LocationManager
 import android.net.Uri
 import com.vega.brain.ChoiceKind
@@ -16,7 +17,8 @@ import java.util.Locale
 class NavActions(private val context: Context, private val settings: VegaSettings) {
 
     fun handle(tool: VegaLine.Tool, ctx: DialogContext): ActionResult = when (tool.name) {
-        "nav.to" -> tool.arg("dest")?.let { PlaceName.tidy(it) }?.let { navigate(it, it) } ?: ActionResult(false, Replies.ASK_DEST)
+        "nav.to" -> tool.arg("dest")?.let { PlaceName.tidy(it) }?.let { navigate(it, it, tool.arg("via")?.let(PlaceName::tidy)) }
+            ?: ActionResult(false, Replies.ASK_DEST)
         "nav.saved" -> saved(tool.arg("name") ?: "home")
         "nav.nearby" -> nearby(tool.arg("what"), ctx)
         "nav.traffic" -> traffic(tool.arg("place"))
@@ -32,9 +34,7 @@ class NavActions(private val context: Context, private val settings: VegaSetting
     private fun withCity(destination: String): String {
         if (destination.contains(',')) return destination
         return try {
-            if (context.checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) return destination
-            val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
-            val loc = lm.getProviders(true).mapNotNull { lm.getLastKnownLocation(it) }.maxByOrNull { it.time } ?: return destination
+            val loc = lastLocation() ?: return destination
             val geocoder = Geocoder(context, Locale.getDefault())
             @Suppress("DEPRECATION")
             val city = geocoder.getFromLocation(loc.latitude, loc.longitude, 1)?.firstOrNull()?.locality
@@ -58,15 +58,46 @@ class NavActions(private val context: Context, private val settings: VegaSetting
         false
     }
 
-    private fun navigate(destination: String, label: String): ActionResult {
+    private fun lastLocation(): Location? {
+        if (context.checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) return null
+        val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        return lm.getProviders(true).mapNotNull { lm.getLastKnownLocation(it) }.maxByOrNull { it.time }
+    }
+
+    /**
+     * Maps guesses a stop given as text, worse than a destination: "Comfort Stay PG" became "Elite Living PG"
+     * (3 Dec home test). When the phone finds a place with that name near the driver, the stop goes as its exact
+     * position (true); otherwise as text (false), and the driver is asked to check it in Maps.
+     */
+    @Suppress("DEPRECATION")
+    private fun stop(via: String): Pair<String, Boolean> = try {
+        val here = lastLocation()
+        val geocoder = Geocoder(context, Locale.getDefault())
+        val found = if (here != null) {
+            geocoder.getFromLocationName(via, 5, here.latitude - AREA, here.longitude - AREA, here.latitude + AREA, here.longitude + AREA)
+        } else {
+            geocoder.getFromLocationName(via, 5)
+        }
+        val exact = found?.firstOrNull { sameName(via, it.featureName, it.premises, it.getAddressLine(0)) }
+        if (exact != null) String.format(Locale.US, "%.6f,%.6f", exact.latitude, exact.longitude) to true else withCity(via) to false
+    } catch (e: Exception) {
+        withCity(via) to false
+    }
+
+    private fun navigate(destination: String, label: String, via: String? = null): ActionResult {
         // Maps URLs "dir" searches places (stations, malls); google.navigation:q= geocodes addresses and
-        // falls back to the city for "Pune railway station".
+        // falls back to the city for "Pune railway station". A stop on the way goes in "waypoints".
+        val (stopAt, exact) = via?.let(::stop) ?: (null to true)
         val intent = Intent(
             Intent.ACTION_VIEW,
-            Uri.parse("https://www.google.com/maps/dir/?api=1&travelmode=driving&dir_action=navigate&destination=" + Uri.encode(withCity(destination))),
+            Uri.parse(
+                "https://www.google.com/maps/dir/?api=1&travelmode=driving&dir_action=navigate&destination=" +
+                    Uri.encode(withCity(destination)) + (stopAt?.let { "&waypoints=" + Uri.encode(it) } ?: ""),
+            ),
         )
         context.launch(forMaps(intent))
-        return ActionResult(true, Replies.navigatingTo(label))
+        val reply = if (via == null) Replies.navigatingTo(label) else Replies.navigatingVia(label, via)
+        return ActionResult(true, if (exact) reply else "$reply ${Replies.CHECK_STOP}")
     }
 
     // Maps ignores a new destination while it is already navigating, so start it afresh each time.
@@ -105,5 +136,19 @@ class NavActions(private val context: Context, private val settings: VegaSetting
         context.launch(forMaps(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(what)))))
         ctx.choosing = ChoiceKind.NAV
         return ActionResult(true, Replies.nearby(what), followUp = true)
+    }
+
+    companion object {
+        private const val AREA = 0.3 // degrees around the driver (about 30 km) to look for a stop
+
+        private val WORD = Regex("""[\p{L}\p{N}]+""")
+        private val FILLER = setOf("the", "a", "an", "near", "at", "of")
+
+        /** Every word the driver said ("Comfort Stay PG") is in the name or address the phone found. */
+        fun sameName(spoken: String, vararg found: String?): Boolean {
+            val want = WORD.findAll(spoken.lowercase()).map { it.value }.filter { it !in FILLER }.toList()
+            val have = found.filterNotNull().flatMap { f -> WORD.findAll(f.lowercase()).map { it.value }.toList() }.toSet()
+            return want.isNotEmpty() && want.all { it in have }
+        }
     }
 }

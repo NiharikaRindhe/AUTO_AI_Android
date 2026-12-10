@@ -1,0 +1,128 @@
+# Fresh wordings, written after the fixes and never tuned against (4 Dec 2026): how well new phrasings work.
+hvac.power on=true | could you please turn the air conditioning on
+hvac.power on=true | switch AC on now
+hvac.power on=true | AC chalu kar do please
+hvac.power on=true | please AC on karo
+hvac.power on=true | AC start kar dijiye
+hvac.power on=true | can you start the AC please
+hvac.power on=false | AC please band kar do
+hvac.power on=false | turn the air conditioner off
+hvac.power on=false | switch off AC please
+hvac.power on=false | AC ko off kar do
+hvac.power on=false | kill the AC
+hvac.temp val=23 | set it to 23 degrees
+hvac.temp val=19 | AC ko 19 kar do
+hvac.temp val=24 | temperature 24 degree par set karo
+hvac.temp val=22 | can you set the temperature to 22 please
+hvac.temp val=25 | 25 degrees please
+hvac.temp | make it a little cooler
+hvac.temp | it is very hot
+hvac.temp | temperature thoda kam kar do
+hvac.temp | please increase the temperature a bit
+hvac.temp | I am feeling very cold
+hvac.temp | thoda garam karo
+hvac.fan dir=up | fan thoda tez kar do
+hvac.fan dir=up | can you increase the fan speed
+hvac.fan dir=up | fan ko fast karo
+hvac.fan dir=down | fan ko slow kar do
+hvac.fan dir=down | please lower the fan
+hvac.fan level=2 | fan speed 2 par rakho
+hvac.fan level=5 | set the fan speed to 5
+win.set pct=100 | please open the window
+win.set pct=0 | please close the window
+win.set pos=all pct=100 | open all the windows
+win.set pos=all pct=0 | close all the windows please
+win.set pos=driver | open driver window
+win.set pct=50 | open the windows half way
+win.set pct=100 | khidki khol dijiye
+win.set pct=0 | khidki band kar dijiye
+win.set pos=rear | peeche ki khidki khol do
+win.adjust | open the window a little bit
+volume.set dir=up | increase the volume a bit
+volume.set dir=up | volume thoda tez karo
+volume.set dir=up | awaaz zyada karo
+volume.set dir=up | make the sound louder
+volume.set dir=up | turn up the sound
+volume.set dir=down | turn down the sound
+volume.set dir=down | volume thoda kam kar do
+volume.set dir=down | awaaz thodi kam karo
+volume.set dir=down | make the volume lower
+volume.set dir=down | the music is too loud
+volume.set level=0 | mute it
+volume.set level=0 | please mute
+volume.set level=20 | volume 20 kar do
+volume.set level=80 | set the volume at 80
+set.brightness dir=up | screen brightness up
+set.brightness dir=up | make the screen bright
+set.brightness dir=down | screen thoda dim kar do
+set.brightness dir=down | reduce the brightness
+set.brightness level=30 | brightness 30 kar do
+media.ctrl action=pause | pause the song please
+media.ctrl action=pause | music roko
+media.ctrl action=pause | gaana stop karo
+media.ctrl action=pause | stop the music please
+media.ctrl action=play | resume the music please
+media.ctrl action=play | play music again
+media.ctrl action=play | gaana phir se chalao
+media.ctrl action=next | skip to the next song
+media.ctrl action=next | next song please
+media.ctrl action=next | play next track
+media.ctrl action=next | agla song chalao
+media.ctrl action=prev | go to the previous song
+media.ctrl action=prev | previous track please
+media.ctrl action=prev | pichla song chalao
+media.search | play Tum Hi Ho
+media.search app=youtube | play Hanuman Chalisa on YouTube
+media.search | Arijit Singh ke gaane chalao
+media.search app=spotify | play Arijit Singh on Spotify
+nav.to dest=Shivaji Nagar | take me to Shivaji Nagar
+nav.to dest=Shivaji Nagar | navigate me to Shivaji Nagar
+nav.to dest=Shivaji Nagar | Shivaji Nagar le chalo
+nav.to dest=Shivaji Nagar | mujhe Shivaji Nagar jana hai
+nav.to dest=Shivaji Nagar | I am going to Shivaji Nagar
+nav.to dest=Shivaji Nagar | drive us to Shivaji Nagar
+nav.saved name=home | take me back home
+nav.saved name=home | ghar chaliye
+nav.saved name=office | take me to work
+nav.nearby | find the nearest petrol pump
+nav.nearby | koi petrol pump dhundo
+nav.nearby | I need a toilet
+nav.nearby | nearest hospital
+nav.nearby | find a restaurant near me
+nav.stop | end the navigation
+nav.stop | navigation stop karo
+call.place to=Rohan | call Rohan
+call.place to=Rohan | Rohan ko phone karo
+call.place to=Rohan | please call Rohan
+call.place to=Rohan | Rohan ko call kijiye
+call.place to=Rohan | give Rohan a ring
+call.answer | answer it
+call.answer | call uthao
+call.end | cut the call
+call.end | call band karo
+call.end | phone kaat do
+msg.draft to=Rohan | send a text to Rohan
+msg.draft to=Rohan | message Rohan that I am on the way
+msg.draft to=Rohan | Rohan ko message bhej do
+msg.draft to=Rohan app=whatsapp | WhatsApp Rohan I am on the way
+msg.draft to=Rohan | text Rohan I will call later
+msg.read | read out my messages
+car.status what=fuel | how much petrol do I have
+car.status what=fuel | fuel kitna bacha hai
+car.status what=fuel | check the fuel
+car.status what=range | how much range is left
+car.status what=range | range kitni hai
+car.status what=doors | are the doors locked
+car.status what=doors | koi door khula hai kya
+set.page page=bluetooth | open bluetooth settings
+set.page page=wifi | wifi settings
+app.open | open Spotify
+app.open | WhatsApp open karo
+app.close | close Spotify
+say | hello Gem
+say | good evening
+say | how are you doing
+say | thanks a lot
+say | koi joke sunao
+manual | what is the tyre pressure
+manual | how to open the bonnet

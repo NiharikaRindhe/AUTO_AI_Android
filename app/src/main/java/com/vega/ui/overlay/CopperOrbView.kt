@@ -35,7 +35,7 @@ class CopperOrbView(context: Context) : View(context) {
         set(value) {
             if (field == value) return
             field = value
-            contentDescription = "Vega ${value.name.lowercase()}. Tap to speak"
+            contentDescription = "Gem ${value.name.lowercase()}. Tap to speak"
             syncAnimation()
             invalidate()
         }
@@ -74,7 +74,7 @@ class CopperOrbView(context: Context) : View(context) {
         }
     }
 
-    init { contentDescription = "Vega ready. Tap to speak"; isFocusable = true }
+    init { contentDescription = "Gem ready. Tap to speak"; isFocusable = true }
 
     private fun syncAnimation() {
         if (isAttachedToWindow && isShown && windowVisibility == VISIBLE && ValueAnimator.areAnimatorsEnabled()) {

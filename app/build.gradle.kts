@@ -28,12 +28,23 @@ android {
         buildConfigField("String", "VEGA_SERVER_URL", "\"${localProp("vega.server.url")}\"")
         buildConfigField("String", "VEGA_DEVICE_TOKEN", "\"${localProp("vega.device.token")}\"")
         buildConfigField("String", "VEGA_CAR", "\"${localProp("vega.car", "sample")}\"")
+        // The cloud model called straight from the app: test builds only (see debug below). Never in a release.
+        buildConfigField("String", "VEGA_LLM_URL", "\"\"")
+        buildConfigField("String", "VEGA_LLM_KEY", "\"\"")
+        buildConfigField("String", "VEGA_LLM_MODEL", "\"\"")
+        buildConfigField("String", "VEGA_LLM_REASONING", "\"none\"")
     }
 
     buildTypes {
         // Target IVI: Qualcomm SM6225, 64-bit ARM only. Debug also carries x86_64 for the emulator.
         debug {
             ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+            // Team test builds on our own IVI (7 Dec): the app calls NVIDIA itself, no server needed.
+            // From local.properties (git-ignored). Anyone with this APK can read the key: replace it if one leaks.
+            buildConfigField("String", "VEGA_LLM_URL", "\"${localProp("vega.llm.url")}\"")
+            buildConfigField("String", "VEGA_LLM_KEY", "\"${localProp("vega.llm.key")}\"")
+            buildConfigField("String", "VEGA_LLM_MODEL", "\"${localProp("vega.llm.model")}\"")
+            buildConfigField("String", "VEGA_LLM_REASONING", "\"${localProp("vega.llm.reasoning", "none")}\"")
         }
         release {
             ndk { abiFilters += "arm64-v8a" }
@@ -53,6 +64,13 @@ android {
         compose = true
         buildConfig = true
     }
+    // We only ship 64-bit. sherpa-onnx and onnxruntime-android both carry a 32-bit libonnxruntime.so,
+    // which clash; leave the 32-bit folders out.
+    packaging {
+        jniLibs {
+            excludes += listOf("lib/x86/**", "lib/armeabi-v7a/**")
+        }
+    }
     testOptions {
         unitTests.isReturnDefaultValues = true
     }
@@ -71,6 +89,9 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     // sherpa-onnx 1.13.8 (wake word now; speech-to-text and voices later). From github.com/k2-fsa/sherpa-onnx/releases.
     implementation(files("libs/sherpa-onnx-1.13.8.aar"))
+    // "Hey Gem" wake word: openWakeWord models (assets/wake). sherpa-onnx links its own ONNX Runtime
+    // statically on arm64/x86_64, so this one does not clash with it.
+    implementation(libs.onnxruntime.android)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)

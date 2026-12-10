@@ -1,0 +1,432 @@
+# Fuses and bulbs, car care, maintenance, fluids, specifications, service and warranty.
+
+## fuse | 74
+Q: where is the fuse box
+Q: how do I change a fuse
+Q: blown fuse
+Q: fuse box kahan hai
+Q: fuse kaise badlein
+A: Turn the key to lock. The fuse box is under the right side of the dashboard; pull out the melted fuse with the fuse puller there and fit a spare of the same rating.
+AH: Key lock par kijiye. Fuse box dashboard ke right side neeche hai, wahan ke puller se jala fuse nikaal kar usi rating ka spare lagaiye.
+
+## fuse_rating | 74
+Q: which fuse is for the horn
+Q: fuse ratings list
+Q: what amp fuse should I use
+Q: kaunsa fuse kis cheez ka hai
+A: Each fuse's job and rating is printed on the fuse box sticker on the sun visor. Always replace a fuse with the same rating, or the wiring could overheat.
+AH: Har fuse ka kaam aur rating sun visor par lage sticker par likha hai. Hamesha usi rating ka fuse lagaiye, warna wiring garam ho sakti hai.
+
+## bulbs | 79
+Q: which headlight bulb does the car use
+Q: bulb specifications
+Q: headlamp bulb watts
+Q: headlight ka bulb kaunsa hai
+A: The headlamps take H4 12 volt 60/55 watt halogen bulbs. Parking and number plate lamps are 5 watt, the indicators, brake and reverse lamps 21 watt, and fog lamps 55 watt.
+AH: Headlight mein H4 12 volt 60/55 watt halogen bulb lagta hai. Parking aur number plate 5 watt, indicator, brake aur reverse 21 watt, aur fog lamp 55 watt.
+
+## accessories | 80
+Q: can I fit reverse parking sensors
+Q: accessory connectors
+Q: can I add fog lamps later
+Q: parking sensor lag sakte hain kya
+A: The car has ready connectors for fog lamps, a cigar lighter, a music system, a remote lock kit, reverse parking sensors and a bonnet switch, depending on the version. A Tata dealer can fit them.
+AH: Version ke hisaab se fog lamp, cigar lighter, music system, remote lock, reverse parking sensor aur bonnet switch ke connector pehle se hain. Tata dealer laga dega.
+
+## car_wash | 82
+Q: how should I wash the car
+Q: car washing tips
+Q: which shampoo to use for washing
+Q: gaadi kaise dhoyein
+A: Wash it in the shade with a mild car shampoo and a soft sponge or cloth, rinse well and dry it fully. Don't use petrol or kerosene on the paint, and keep pressure jets away from electrical parts.
+AH: Chhaon mein mild car shampoo aur naram sponge se dhoiye, achhe se paani daal kar poora sukhaiye. Paint par petrol ya kerosene mat lagaiye, aur pressure jet electrical parts par mat maariye.
+
+## stain_removal | 82
+Q: how do I remove tar from the paint
+Q: bird droppings on the car
+Q: stains on the body
+Q: gaadi par daag kaise hatayein
+A: Remove bird droppings, tar and insects as soon as you can. For tar, use turpentine or a paint safe stain remover, then wash and dry.
+AH: Chidiya ki beet, tar aur keede jaldi saaf kijiye. Tar ke liye turpentine ya paint safe stain remover lagaiye, phir dhokar sukhaiye.
+
+## waxing | 83
+Q: should I wax my car
+Q: paint looks dull
+Q: how to polish the car
+Q: wax kab karna chahiye
+A: Wax it when water stops beading and sits in patches. If the paint still looks dull after waxing, use a polish.
+AH: Jab paani boondon mein na ruke aur phail jaaye tab wax kijiye. Wax ke baad bhi chamak na aaye to polish kijiye.
+
+## rust_protection | 83
+Q: how do I stop rust
+Q: how to protect the car from corrosion
+Q: underbody wash
+Q: jang se kaise bachayein
+A: Wash the car often, especially in coastal or polluted areas, pressure wash the underbody every three months, touch up deep scratches quickly and keep drain holes clear.
+AH: Gaadi baar baar dhoiye, khaas kar samundar ke paas ya pradooshan mein, har teen mahine neeche se pressure wash karwaiye, gehre scratch jaldi theek karwaiye aur drain hole saaf rakhiye.
+
+## interior_cleaning | 82
+Q: how to clean the carpets
+Q: how do I clean the windows inside
+Q: seat belt cleaning
+Q: andar ki safai kaise karein
+A: Vacuum the carpets often and use a foam cleaner without extra water. Clean the glass with a glass cleaner and soft cloth, and seat belts with mild soapy water, never bleach.
+AH: Carpet ko vacuum kijiye aur foam cleaner bina zyada paani ke lagaiye. Sheesha glass cleaner aur naram kapde se, aur seat belt halke sabun paani se, bleach kabhi nahi.
+
+## fastag | 83
+Q: what is the sticker on the windscreen
+Q: RFID tag for toll
+Q: can I remove the toll tag
+Q: windscreen par toll wala sticker
+A: That's the RFID tag for electronic toll payment. Don't peel or tamper with it, or it stops working.
+AH: Woh electronic toll ka RFID tag hai. Use mat ukhaadiye, warna kaam karna band kar dega.
+
+## long_parking | 84
+Q: car will be parked for a long time
+Q: leaving the car unused for months
+Q: how to store the car
+Q: gaadi bahut din khadi rahegi
+A: Park it covered and dry in gear with the handbrake off, disconnect the battery minus cable, lift the wipers off the glass, pump the tyres 0.5 bar extra, and check the battery every six weeks.
+AH: Dhaki sookhi jagah gear mein khadi kijiye, handbrake mat lagaiye, battery ka minus taar hataiye, wiper sheeshe se uthaiye, tyre mein 0.5 bar zyada hawa, aur har chhe hafte battery dekhiye.
+
+## brake_fluid | 85
+Q: how do I check the brake fluid
+Q: which brake oil to use
+Q: where is the brake fluid reservoir
+Q: brake oil kaunsa daalein
+A: The brake fluid container is under the front hood; the level should be between min and max. Top up only with DOT 4 brake fluid, and keep it off the paint and your skin.
+AH: Brake fluid ka dabba front hood ke andar hai, level min aur max ke beech hona chahiye. Sirf DOT 4 brake fluid daaliye, aur paint ya haath par mat girne dijiye.
+
+## washer_fluid | 85
+Q: where do I fill washer water
+Q: windscreen washer is empty
+Q: can I put soap in the washer
+Q: wiper ka paani kahan daalein
+A: The washer reservoir is under the front hood; top it up with water or washer fluid. Don't add detergent or solvents.
+AH: Washer ka dabba front hood ke andar hai, paani ya washer fluid bhariye. Usmein sabun ya detergent mat daaliye.
+
+## engine_cover | 86
+Q: how do I reach the engine
+Q: how to open the engine compartment
+Q: where is the dipstick
+Q: engine tak kaise pahunchein
+A: Fold the rear seat backrest, then remove the wing bolt on the engine cover behind it and lift the cover off. The oil dipstick, coolant tank and air filter are there.
+AH: Rear seat ka backrest modiye, phir peeche engine cover ka wing bolt kholkar cover hata dijiye. Wahan oil dipstick, coolant tank aur air filter hain.
+
+## oil_check | 87
+Q: how do I check the engine oil
+Q: check oil level
+Q: how to use the dipstick
+Q: engine oil kaise check karein
+Q: oil kitna hai kaise pata karein
+A: Check it on level ground with the engine cold. Pull out the dipstick, wipe it, put it back and pull it out again. If it's below the middle of the min and max marks, top up with 15W-40, never above max.
+AH: Samtal jagah par thande engine mein dekhiye. Dipstick nikaal kar poochhiye, wapas daal kar phir nikaaliye. Min aur max ke beech se kam ho to 15W-40 oil daaliye, max se upar nahi.
+
+## oil_topup | 87
+Q: how do I add engine oil
+Q: oil is low how to top up
+Q: engine oil kaise daalein
+A: Open the oil filler cap and pour slowly up to the upper mark on the dipstick, don't overfill. Then run the engine a minute, switch off, let it settle and check again.
+AH: Oil filler cap kholkar dheere dheere dipstick ke upar wale nishaan tak daaliye, zyada mat bhariye. Phir ek minute engine chalakar band kijiye aur dobara check kijiye.
+
+## oil_grade | 94
+Q: which engine oil should I use
+Q: engine oil grade
+Q: how much engine oil does it take
+Q: kaunsa engine oil daalein
+Q: engine oil grade kya hai
+A: Use 15W-40 engine oil of API SJ grade or better. The engine takes 2.2 litres.
+AH: 15W-40 API SJ ya usse behtar engine oil daaliye. Engine mein 2.2 litre oil aata hai.
+
+## coolant | 87
+Q: how do I check the coolant
+Q: coolant level is low
+Q: how to top up coolant
+Q: coolant kaise check karein
+Q: coolant kam hai
+Q: where do I put coolant
+Q: where is the coolant tank
+Q: coolant kahan daalte hain
+Q: coolant ki tanki kahan hai
+A: The see-through coolant tank is under the engine cover behind the rear seat. With the engine cold, keep it between min and max; top up with 50:50 premixed coolant, never with the cap opened hot.
+AH: Coolant ka transparent tank rear seat ke peeche engine cover ke neeche hai. Thande engine mein min aur max ke beech rakhiye, kam ho to 50:50 premixed coolant daaliye, garam mein cap mat kholiye.
+
+## coolant_water | 88
+Q: can I put water instead of coolant
+Q: no coolant available what to use
+Q: coolant ki jagah paani daal sakte hain
+A: In an emergency, plain water is fine. Later, get the cooling system flushed and refilled with proper premixed coolant.
+AH: Emergency mein saada paani chal jaayega. Baad mein cooling system saaf karwa kar sahi premixed coolant bharwaiye.
+
+## coolant_type | 94
+Q: which coolant should I use
+Q: coolant capacity
+Q: kaunsa coolant daalein
+A: Use a branded 50:50 premixed coolant to JIS K 2234. The system holds about 2.4 litres, or 4 litres with a heater.
+AH: Branded 50:50 premixed coolant, JIS K 2234 wala, daaliye. Isme lagbhag 2.4 litre aata hai, heater wale mein 4 litre.
+
+## air_filter | 88
+Q: how do I clean the air filter
+Q: where is the air filter
+Q: when to replace the air filter
+Q: air filter kab badlein
+A: The air filter is on the left of the engine compartment. Blow the dust off with low pressure air; clean it every 10,000 km and replace it every 30,000 km, more often in dusty areas.
+AH: Air filter engine compartment ke left side hai. Halki hawa se dhool saaf kijiye, har 10,000 km par saaf aur 30,000 km par badliye, dhool wali jagah zyada jaldi.
+
+## spark_plug | 88
+Q: which spark plug does the car use
+Q: spark plug gap
+Q: when to change spark plugs
+Q: spark plug kaunsa lagta hai
+A: It uses Champion RC8YC or RC10YC plugs with a 0.8 to 0.9 mm gap. Replace them every 30,000 km, and don't overtighten.
+AH: Isme Champion RC8YC ya RC10YC plug lagte hain, gap 0.8 se 0.9 mm. Har 30,000 km par badliye, aur zyada mat kasiye.
+
+## tyre_pressure | 89
+Q: what is the tyre pressure
+Q: how much air in the tyres
+Q: recommended psi
+Q: tyre mein kitni hawa daalein
+Q: tyre pressure kitna hona chahiye
+A: Front tyres 26 to 28 psi, rear tyres and the spare 28 to 30 psi. Check them when the tyres are cold.
+AH: Aage ke tyre mein 26 se 28 psi, peeche aur stepney mein 28 se 30 psi. Thande tyre par check kijiye.
+
+## tyre_size | 62
+Q: what is the tyre size
+Q: are front and rear tyres the same
+Q: tyre ka size kya hai
+A: The front tyres are 135/70 R12 and the rear tyres are wider, 155/65 R12. The spare is 135/70 R12, same as the front. All are tubeless.
+AH: Aage ke tyre 135/70 R12 hain aur peeche wale chaude, 155/65 R12. Stepney 135/70 R12, aage jaisi. Sab tubeless hain.
+
+## tyre_replace | 89
+Q: when should I replace my tyres
+Q: bulge on the tyre
+Q: crack on the tyre side
+Q: tyre kab badalna chahiye
+A: Replace a tyre if it has a bump or bulge, cuts or cracks on the side, visible cords, or the tread is worn out or uneven.
+AH: Tyre mein ubhaar ho, side par kat ya daraar ho, andar ke dhaage dikhen, ya tread ghis gaya ho to tyre badal dijiye.
+
+## tyre_comfort | 89
+Q: ride is too hard
+Q: can I use less air for comfort
+Q: over inflated tyres
+Q: zyada hawa se gaadi uchhalti hai
+Q: bumpy ride because of too much tyre air
+Q: softer ride tyre pressure
+A: Too much air makes the ride bumpy. For a softer ride you can use the lower end, 26 psi front and 28 rear. Too little air wastes fuel and heats the tyres.
+AH: Zyada hawa se gaadi uchhalti hai. Aaram ke liye aage 26 aur peeche 28 psi rakhiye. Bahut kam hawa se petrol zyada lagta hai aur tyre garam hote hain.
+
+## tubeless_repair | 90
+Q: can a tubeless tyre be repaired
+Q: tyre keeps losing air slowly
+Q: tubeless puncture
+Q: tyre dheere dheere hawa chhod raha hai
+A: Yes, get it repaired at a tyre shop with proper machines. Slow air loss can come from a damaged bead, a scratched inner layer or a bent rim, so get those checked too.
+AH: Haan, sahi machine wali tyre shop se theek karwaiye. Dheere hawa nikalna bead, andar ki parat ya mude rim se bhi ho sakta hai, woh bhi check karwaiye.
+
+## wheel_alignment | 91
+Q: when should I do wheel alignment
+Q: wheel balancing
+Q: tyre rotation
+Q: alignment kab karwayein
+A: Get the wheel alignment checked and the tyres swapped and balanced every 10,000 km, front with front and rear with rear. Balance a wheel whenever its tyre is taken off.
+AH: Har 10,000 km par alignment check aur tyre swap ke saath balancing karwaiye, aage ke aage aur peeche ke peeche. Tyre utarne par balancing zaroor karwaiye.
+
+## catalytic_converter | 91
+Q: catalytic converter care
+Q: can I use leaded petrol
+Q: catalytic converter kya hai
+A: The catalytic converter needs no maintenance, but use only unleaded petrol; even one tank of leaded or adulterated fuel can damage it. Don't park over dry grass, the exhaust gets very hot.
+AH: Catalytic converter ko maintenance nahi chahiye, bas unleaded petrol hi daaliye, ek baar ka milawati petrol bhi kharab kar sakta hai. Sookhi ghaas par mat khadi kijiye.
+
+## battery_location | 92
+Q: where is the battery
+Q: battery location
+Q: battery kahan hai
+A: The battery is under the driver's seat.
+AH: Battery driver ki seat ke neeche hai.
+
+## battery_care | 92
+Q: white powder on the battery terminals
+Q: battery terminal corrosion
+Q: how do I clean the battery
+Q: battery ke terminal par safed powder
+A: Cover the terminals with baking soda solution, let it bubble, wash with water and dry. Then coat them with petroleum jelly. Remove the minus cable first and refit it last.
+AH: Terminal par baking soda ka ghol lagaiye, jhaag khatam hone par paani se dhokar sukhaiye, phir petroleum jelly lagaiye. Minus taar pehle hataiye aur aakhir mein lagaiye.
+
+## battery_safety | 92
+Q: is the battery dangerous
+Q: battery acid safety
+Q: battery ke paas kya dhyan rakhein
+A: Battery gas can explode, so keep sparks, flames and smoking away. The acid burns skin and eyes; wear gloves and eye protection, or let a mechanic handle it.
+AH: Battery ki gas phat sakti hai, aag aur cigarette door rakhiye. Acid se jalan hoti hai, gloves aur chashma pehniye, ya mechanic se karwaiye.
+
+## battery_spec | 97
+Q: battery capacity
+Q: which battery does the car use
+Q: battery kitne amp ki hai
+A: It's a 12 volt, 35 amp hour battery, with a 70 amp alternator.
+AH: Yeh 12 volt, 35 amp hour ki battery hai, aur alternator 70 amp ka.
+
+## gearbox_oil | 93
+Q: which gear oil to use
+Q: transmission oil grade
+Q: gearbox mein kaunsa oil
+A: The gearbox takes 1.4 litres of EP 80 gear oil. It's changed every 20,000 km.
+AH: Gearbox mein EP 80 gear oil, 1.4 litre aata hai. Har 20,000 km par badla jaata hai.
+
+## fuel_type | 94
+Q: which petrol should I use
+Q: can I use premium petrol
+Q: octane rating
+Q: kaunsa petrol daalein
+Q: which fuel does it use
+A: Use unleaded petrol rated at least 91 octane. Never use leaded petrol; it damages the catalytic converter.
+AH: Kam se kam 91 octane wala unleaded petrol daaliye. Leaded petrol kabhi nahi, catalytic converter kharab hota hai.
+
+## fuel_tank | 97
+Q: what is the fuel tank capacity
+Q: how many litres of petrol
+Q: tank kitne litre ka hai
+A: The fuel tank holds 15 litres.
+AH: Petrol tank 15 litre ka hai.
+
+## engine_specs | 96
+Q: what is the engine capacity
+Q: how powerful is the engine
+Q: engine cc
+Q: how many cylinders
+Q: engine kitne cc ka hai
+A: It's a 624 cc two cylinder petrol engine with multi point fuel injection, giving 38 PS of power and 51 Nm of torque. It's at the rear and drives the rear wheels.
+AH: Yeh 624 cc ka do cylinder petrol engine hai, multi point fuel injection ke saath, 38 PS power aur 51 Nm torque. Engine peeche hai aur peeche ke pahiye chalata hai.
+
+## gearbox_specs | 96
+Q: how many gears does the car have
+Q: is it manual or automatic
+Q: gear kitne hain
+A: It has a 4 speed manual gearbox with reverse; all forward gears are synchromesh.
+AH: Isme 4 speed manual gearbox hai aur ek reverse, saare aage ke gear synchromesh hain.
+
+## brakes_specs | 97
+Q: what type of brakes does it have
+Q: disc brakes or drum
+Q: brake kaunse hain
+A: It has 180 mm drum brakes on all four wheels with a dual circuit system, and the parking brake works on the rear wheels.
+AH: Chaaron pahiyon par 180 mm drum brake hain, dual circuit ke saath, aur handbrake peeche ke pahiyon par lagta hai.
+
+## steering_specs | 97
+Q: does the car have power steering
+Q: steering type
+Q: power steering hai kya
+A: Yes, it has rack and pinion steering with electric power steering on most versions.
+AH: Haan, rack and pinion steering hai, zyaadatar models mein electric power steering ke saath.
+
+## dimensions | 99
+Q: how long is the car
+Q: car width and height
+Q: what is the ground clearance
+Q: turning radius
+Q: gaadi kitni lambi hai
+A: The car is about 3.1 metres long, 1.5 metres wide and 1.65 metres tall, with 180 mm ground clearance and an 8 metre turning circle.
+AH: Gaadi lagbhag 3.1 metre lambi, 1.5 metre chaudi aur 1.65 metre oonchi hai, ground clearance 180 mm aur turning circle 8 metre.
+
+## capacity | 98
+Q: how many people can sit
+Q: what is the maximum load
+Q: how heavy is the car
+Q: luggage space
+Q: kitne log baith sakte hain
+A: It seats four, two front and two rear, with a 300 kg payload. It weighs about 600 to 660 kg. Folding the rear seat makes much more luggage room.
+AH: Isme chaar log baithte hain, do aage do peeche, aur 300 kg tak load. Gaadi ka wazan lagbhag 600 se 660 kg hai. Rear seat modne par saamaan ki jagah badh jaati hai.
+
+## car_identity | 100
+Q: where is the chassis number
+Q: where is the engine number
+Q: VIN location
+Q: chassis number kahan likha hai
+A: The chassis number is punched on the right front door pillar, and there's a chassis number plate on the front cross member under the bonnet.
+AH: Chassis number right side ke aage ke darwaze ke pillar par khuda hai, aur bonnet ke neeche cross member par plate bhi hai.
+
+## free_service | 102
+Q: when is the first free service
+Q: how many free services do I get
+Q: free service schedule
+Q: free service kab hai
+A: You get three free services, labour only: at 1,000 to 1,500 km or 3 months, 10,000 km or 12 months, and 20,000 km or 24 months, whichever comes first. Bring the coupons from your invoice.
+AH: Teen free service milti hain, sirf labour: 1,000 se 1,500 km ya 3 mahine, 10,000 km ya 12 mahine, aur 20,000 km ya 24 mahine, jo pehle ho. Invoice ke coupon le jaiye.
+
+## service | 101
+Q: how often should the car be serviced
+Q: service interval
+Q: when is the next service due
+Q: service kab karwani chahiye
+A: Service it every 10,000 km or once a year, whichever comes first. The free services are at 1,000 to 1,500 km, 10,000 km and 20,000 km.
+AH: Har 10,000 km ya saal mein ek baar, jo pehle ho, service karwaiye. Free service 1,000 se 1,500 km, 10,000 km aur 20,000 km par hain.
+
+## oil_change | 101
+Q: when should I change the engine oil
+Q: oil change interval
+Q: engine oil kab badlein
+Q: engine oil change kab hota hai
+A: Change the engine oil and oil filter every 10,000 km or 12 months, whichever comes first.
+AH: Engine oil aur oil filter har 10,000 km ya 12 mahine mein, jo pehle ho, badaliye.
+
+## coolant_change | 101
+Q: when should the coolant be changed
+Q: when to change brake fluid
+Q: coolant kab badlein
+A: Change the coolant and the brake fluid every 40,000 km or two years, whichever comes first.
+AH: Coolant aur brake fluid har 40,000 km ya do saal mein, jo pehle ho, badalwaiye.
+
+## timing_belt | 101
+Q: when should the timing belt be replaced
+Q: alternator belt replacement
+Q: timing belt kab badlein
+A: The timing belt is checked at 40,000 km and replaced at 100,000 km. The alternator belt is replaced every 40,000 km or two years.
+AH: Timing belt 40,000 km par check aur 100,000 km par badli jaati hai. Alternator belt har 40,000 km ya do saal mein.
+
+## ac_filter | 102
+Q: when should the AC filter be changed
+Q: AC smells bad
+Q: cabin air filter
+Q: AC filter kab badlein
+A: The AC filter is cleaned at every service and replaced every 30,000 km.
+AH: AC filter har service par saaf hota hai aur har 30,000 km par badla jaata hai.
+
+## service_where | 102
+Q: where can I get the car serviced
+Q: authorised service centre
+Q: who handles warranty repairs
+Q: service kahan karwayein
+A: Any Tata Motors authorised dealer workshop, service centre or service point can service it. Warranty repairs go to an authorised dealer or a service centre that handles warranty.
+AH: Kisi bhi Tata Motors authorised dealer workshop, service centre ya service point par service karwaiye. Warranty ka kaam dealer ya warranty wale service centre mein hota hai.
+
+## warranty | 9
+Q: how long is the warranty
+Q: warranty period
+Q: is my car under warranty
+Q: warranty kitne saal ki hai
+A: The car's warranty is 4 years or 60,000 km, whichever comes first, from the date of sale.
+AH: Gaadi ki warranty bechne ki taareekh se 4 saal ya 60,000 km, jo pehle ho, tak hai.
+
+## warranty_exclusions | 9
+Q: what is not covered by the warranty
+Q: are tyres and battery covered
+Q: warranty mein kya nahi aata
+A: Normal wear, bulbs, filters, oil changes and accident damage aren't covered. Tyres and the battery have their own makers' warranty. Servicing outside authorised centres or racing can void it.
+AH: Normal ghisaai, bulb, filter, oil change aur accident ka nuksaan warranty mein nahi. Tyre aur battery ki warranty unki company deti hai. Bahar service ya racing se warranty khatam ho sakti hai.
+
+## emission_tips | 11
+Q: how can I reduce pollution from my car
+Q: emission check
+Q: PUC check
+Q: pradooshan kaise kam karein
+A: Drive smoothly, switch off at long signals, keep the filters and spark plugs serviced, fix any leaks quickly and get the emission checked regularly.
+AH: Aaram se chalaiye, lambe signal par engine band kijiye, filter aur spark plug ki service samay par, leak jaldi theek, aur emission check karwate rahiye.
+
+## car_overview | 13
+Q: tell me about this car
+Q: car features
+Q: which car is this
+Q: is gaadi ke baare mein batao
+A: This is the Tata Nano: a four door, four seater with a 624 cc rear engine, electric power steering on most versions, tubeless tyres and a 15 litre tank.
+AH: Yeh Tata Nano hai: chaar darwaze, chaar seat, peeche 624 cc ka engine, zyaadatar models mein electric power steering, tubeless tyre aur 15 litre ki tanki.

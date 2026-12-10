@@ -1,0 +1,325 @@
+# Held-out test questions: worded differently from the cards' Q: lines. "card_id | question".
+# NONE = the manual has no answer (or it's not a car question): Gem must not answer from a card.
+# Lowercase and missing punctuation on purpose: that's how speech recognition writes.
+
+overheat | my car is heating up a lot what should i do
+overheat | the temp meter has gone into the red zone
+overheat | engine is too hot and there is beeping
+overheat | gaadi ka temperature bahut badh gaya hai
+overheat | coolant light flashing with buzzer
+overheat_causes | what makes an engine overheat
+oil_light | the oil can light is glowing on the dash
+oil_light | engine oil pressure low symbol came on
+oil_light | oil ka indicator jal gaya
+oil_light_full | i filled oil but the oil warning won't go off
+battery_light | battery icon is lit while i'm driving
+battery_light | my battery warning lamp stays on
+battery_light | battery ka nishaan dikh raha hai meter mein
+brake_light | brake symbol is glowing in red
+brake_light | handbrake light still on after releasing it
+brake_light | the exclamation brake lamp is lit
+steering | eps warning lamp is lit and steering is tough
+steering | my power steering failed
+steering | steering achanak tight ho gaya
+steering_heavy_ghat | steering became stiff after driving in the mountains
+steering_engine_off | why is steering so heavy when car is switched off
+engine_light | check engine lamp glowing yellow
+engine_light | there is an engine shaped light on the dashboard
+engine_light | engine light blink ho rahi hai
+fuel_light | fuel indicator came on
+fuel_light | i am running out of petrol
+fuel_light | tanki khaali hone wali hai
+fuel_gauge_fluctuates | petrol meter keeps changing when i go up a slope
+speed_limit | why won't my car go faster than 105
+speed_limit | how fast can this car go
+indicator_fast_blink | my blinker is flashing double speed
+high_beam_indicator | what's that blue symbol on the meter
+speedo_sweep | speedometer sui start pe full jaati hai kyun
+warning_lights_at_start | so many lights glow when i switch on ignition
+trip_reset | how to make the trip zero
+trip_reset | trip meter reset karna hai
+mileage_display | how do i check my average on the meter
+mileage_display | what mileage is my car giving
+distance_to_empty | how many km left in the tank
+distance_to_empty | refuel is written on the screen
+display_brightness | dim the instrument cluster lights
+clock_set | change the time on the dashboard clock
+clock_reset_battery | after battery replacement my clock is wrong
+obd_port | where to connect the scanning tool
+odometer | total km of my car
+
+key_positions | what is the acc position on the key
+key_positions | ignition key ki position batao
+crank_limit | how many seconds should i hold the key to start
+stop_engine | proper way to turn the car off
+headlights | turn on lights how
+headlights | head lamp switch kahan hai
+high_beam | how to use upper beam
+high_beam | how do i pass light to the car in front
+fog_lamps | where is the fog light button
+indicators | how to give a right turn signal
+hazard_lights | where is the button for blinking all indicators
+hazard_lights | parking light dono taraf kaise blink karein
+wipers | how do i switch on the windshield wiper
+wipers | wiper chalu karna hai
+washer | how to spray water on the front glass
+antenna | where is the radio aerial
+ac_on | my ac doesn't switch on
+ac_on | how to start the air conditioner
+ac_cooling | ac is not cold enough
+ac_cooling | it's very hot in the car cool it down fast
+ac_cooling | ac se thandi hawa nahi aa rahi
+recirculation | what's the difference between fresh air and recirculation
+demist | my front glass is misty
+demist | there is fog on the inside of the glass
+demist | sheesha dhundhla hai kuch dikh nahi raha
+demist | thick fog on windscreen how to clear fast
+heater | i'm feeling cold make the air warm
+heater | heater ka knob kaunsa hai
+air_direction | air should come on my legs
+blower_speed | make the fan stronger
+ac_trips_off | my ac turns off on its own
+ac_idle_rpm | rpm increases when ac is switched on
+ac_gas | which gas is in the ac
+air_vents | how to change the direction of the ac vents
+interior_light | how to switch on the light inside the car
+rear_view_mirror | headlights from behind are dazzling me in the mirror
+side_mirrors | adjust the outside mirror
+sun_visor | sunlight is blinding me
+cup_holder_storage | where can i put my water bottle
+glove_box | open the dashboard compartment
+power_windows | how to roll down the window
+power_windows | window switch is not working
+power_socket | where is the mobile charging point
+power_socket | charger kahan lagaun
+parking_brake | how to take off the hand brake
+parking_brake | hand break kaise lagaate hain
+gear_shift | what is the gear pattern
+reverse_gear | reverse is not going in
+bonnet | how to open the front hood
+bonnet | bonut kaise khulta hai
+bonnet_close | the front lid is not shutting properly
+fuel_cap | where do i put petrol in this car
+fuel_cap | how to open the petrol tank
+fuel_cap | petrol dalwana hai dhakkan kahan hai
+refuel_safety | hissing sound when i open the fuel lid
+
+remote_lock | how do i lock my car using the key remote
+find_car | i can't find my car in the parking lot
+car_wont_lock | my car doesn't lock and makes a sound
+alarm | stop the car alarm
+alarm | alarm baj raha hai kaise band karun
+remote_battery | replace battery in the key fob
+remote_lost | i have lost my remote key
+key_lock | how to open the door with the key manually
+inside_lock | how to open the door from inside
+seat_adjust | slide my seat back
+seat_adjust | seat peeche kaise karein
+seat_recline | lower the seat back
+rear_seat_fold | fold down the back seats
+seat_belt | how to put on seatbelt properly
+child_safety | where should my kid sit
+before_drive | things to check before going on a trip
+documents | what papers do i need while driving
+first_aid | is there a medical kit in the car
+fatigue | i'm very tired while driving
+fuel_economy | how can i improve fuel efficiency
+fuel_economy | mileage kam aa raha hai kya karun
+economy_speeds | best speed to shift gears
+gear_speed_limit | car is not going above 60 in second gear
+clutch_foot | is it okay to keep my foot on the clutch
+how_start | how to start this car
+how_start | gaadi start kaise hoti hai
+running_in | how to drive a brand new car
+rear_engine_sound | where is the engine located
+braking_distance | how far does the car take to stop
+wet_brakes | brakes feel weak after going through water
+brake_pedal_hard | brake pedal is very hard to press
+parking_tips | parking on a steep road
+water_driving | can i drive through water on the road
+flooded_car | my car was submerged in water
+rain_driving | driving in heavy rain tips
+night_driving | how to drive safely at night
+hill_driving | climbing a steep slope tips
+
+warning_triangle | car broke down on the highway what do i do
+warning_triangle | where to keep the red triangle
+warning_triangle | where can i find the triangle
+flat_tyre | i got a puncture
+flat_tyre | my tire went flat
+flat_tyre | tyre puncture ho gaya hai
+change_tyre | how to replace a wheel
+change_tyre | stepny kaise badlein
+jacking_points | where should the jack go under the car
+jack | where can i find the jack
+jack | jack kahan rakha hai
+spare_wheel | where is the extra tyre
+spare_wheel | stepni kahan hai
+spare_speed | how fast with the spare wheel
+tools | where are the tools
+jump_start | my battery is dead
+jump_start | how to start the car with jumper cables
+jump_start | battery khatam ho gayi gaadi start nahi ho rahi
+jump_start_tips | jump starting precautions
+towing | how to tow this car
+tow_hook | where to attach the towing hook
+no_crank | key turned nothing happens
+no_crank | starter is not cranking
+no_start | engine is cranking but not starting
+no_start | car won't start
+no_start | gaadi start hi nahi ho rahi
+poor_pickup | car is very sluggish
+poor_pickup | gaadi mein power nahi hai
+no_acceleration | accelerator not working
+belt_squeal | squeaking from the engine compartment
+clutch_slip | my clutch slips
+hard_gear | gear shifting is difficult
+brakes_weak | brakes are not stopping the car well
+brakes_weak | my brakes are spongy
+brakes_weak | break kam lag rahe hain
+brake_pull | car goes to the left when i brake
+brake_noise | squeaky brakes
+steering_hard_mech | steering wheel has play
+wiper_streaks | wiper is leaving lines on the glass
+electrical_not_working | my horn stopped working
+electrical_not_working | headlights are not turning on
+dash_dead | nothing lights up on the dashboard
+tyre_wear | one side of my tyre is wearing out
+suspension_noise | knocking sound over bumps
+blower_not_working | no air coming from ac vents
+heater_weak | the heater is not hot enough
+weekly_checks | what should i check regularly
+
+fuse | where can i find the fuse box
+fuse | how to replace a blown fuse
+fuse_rating | which fuse is for the ac
+bulbs | which bulb for the headlight
+accessories | can i install parking sensors
+car_wash | how to wash my car
+stain_removal | how to remove tar stains
+waxing | how often should i wax
+rust_protection | protect car from rust
+interior_cleaning | how to clean the carpet
+fastag | can i remove the sticker on the front glass
+long_parking | i'm going abroad for 3 months what about my car
+brake_fluid | how to check brake oil
+brake_fluid | which brake fluid
+washer_fluid | where to fill water for the wipers
+engine_cover | how to access the engine
+oil_check | how do i check oil
+oil_check | engine oil level kaise dekhein
+oil_topup | how to fill engine oil
+oil_grade | which oil for engine
+oil_grade | engine oil konsa dalna hai
+coolant | check coolant level
+coolant | coolant kam ho gaya
+coolant_water | can i add plain water to the radiator
+coolant_type | which coolant is recommended
+air_filter | air filter cleaning
+spark_plug | spark plug gap
+tyre_pressure | how much air pressure in tyres
+tyre_pressure | tyre air pressure kitna rakhna hai
+tyre_pressure | what psi for the tires
+tyre_size | size of the tyres
+tyre_replace | bulge in my tyre
+tyre_comfort | car is bumpy because of high tyre pressure
+tubeless_repair | tyre losing air slowly
+wheel_alignment | when to get alignment done
+catalytic_converter | leaded petrol is okay
+battery_location | where's the battery
+battery_location | battery kidhar hai
+battery_care | battery terminal has white deposit
+battery_safety | battery acid precautions
+battery_spec | battery ampere rating
+gearbox_oil | gear oil type
+fuel_type | what fuel should i put
+fuel_type | can i use diesel
+fuel_type | petrol kaunsa lena hai
+fuel_tank | what is the tank size
+fuel_tank | tank mein kitna petrol aata hai
+engine_specs | what is the engine power
+engine_specs | engine kitna powerful hai
+gearbox_specs | is this an automatic car
+brakes_specs | does it have disc brakes
+steering_specs | does it have power steering
+dimensions | length of the car
+dimensions | ground clearance kitna hai
+capacity | how many passengers
+capacity | maximum weight it can carry
+car_identity | where can i find the vin
+free_service | when is my first service
+free_service | how many free services
+service | how frequently should i service the car
+service | service kab karwani hai
+oil_change | oil change kab karna hai
+coolant_change | when to replace coolant
+timing_belt | timing belt replacement
+ac_filter | change the ac filter
+service_where | where to service my car
+warranty | warranty kitni hai
+warranty | how long is my car warranty
+warranty_exclusions | does the warranty cover tyres
+emission_tips | how to reduce emissions
+car_overview | what car is this
+
+bt_pair | connect my phone to the music system with bluetooth
+bt_pin | music system bluetooth code
+bt_new_phone | how to remove my old phone from the music system
+bt_calls | take a call on the music system
+usb_music | play music from a usb stick
+aux | aux cable kaise lagayein
+radio_stations | how do i store fm stations
+sound_settings | increase treble on the music system
+music_power | how to turn off the radio
+cd_error | the cd player shows error
+usb_charging | will the usb port charge my phone
+
+NONE | how do i open the sunroof
+NONE | where is the sunroof button
+NONE | how to turn on cruise control
+NONE | does the car have airbags
+NONE | how to use the reverse camera
+NONE | where is the wireless charger
+NONE | how do i turn on the seat heater
+NONE | how to open the boot
+NONE | what is the capital of france
+NONE | who won the cricket match yesterday
+NONE | tell me a joke
+NONE | what is the weather today
+NONE | play some music
+NONE | call my brother
+NONE | navigate to the airport
+NONE | how are you doing
+NONE | what is your name
+NONE | set the ac to 22 degrees
+NONE | open the window
+NONE | aaj ka mausam kaisa hai
+NONE | mujhe ek joke sunao
+NONE | how much does this car cost
+NONE | how to enable lane assist
+NONE | does it have abs
+NONE | how do i switch on the automatic headlights
+NONE | where is the usb c port
+NONE | how to connect android auto
+NONE | what time is it
+NONE | thank you
+NONE | ok
+
+NONE | what is the price of petrol today
+NONE | aaj petrol ka rate kya hai
+NONE | what is the cost of a new tyre
+NONE | any news about tata nano
+
+NONE | aaj mera mood bahut kharab hai
+NONE | ruk gaya ab kya karun
+NONE | office mein boss ne bahut daanta
+NONE | i got a promotion today
+NONE | i am bored
+noise_generic | the car is making a funny sound
+coolant | where should i pour the coolant
+
+fuel_cap | but i am saying is fuel kaase bharu
+fuel_cap | petrol kaise bharu
+
+find_car | mary kar nahi mil rahe
+find_car | meri gaadi kahan hai parking mein

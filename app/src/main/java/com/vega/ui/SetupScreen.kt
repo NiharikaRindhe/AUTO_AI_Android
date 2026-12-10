@@ -59,56 +59,20 @@ private val AMBIENT = mapOf(
     "pink" to Color(0xFFEC4899), "white" to Color(0xFFF9FAFB), "cyan" to Color(0xFF22D3EE),
 )
 
+/** First launch shows the welcome screen once; after that the dashboard, with permissions only in Settings. */
 @Composable
-fun SetupScreen(
+internal fun SetupScreen(
     assistant: Assistant,
-    missingPermissions: List<String>,
-    canDrawOverlays: Boolean,
-    onGrantPermissions: () -> Unit,
-    onGrantOverlay: () -> Unit,
+    permissions: List<PermissionRow>,
+    showWelcome: Boolean,
+    onAllow: (PermissionRow) -> Unit,
+    onWelcomeContinue: () -> Unit,
+    onWelcomeSkip: () -> Unit,
     onStartService: () -> Unit,
     onStopService: () -> Unit,
 ) {
-    VegaDashboard(assistant, missingPermissions, canDrawOverlays, onGrantPermissions, onGrantOverlay, onStartService, onStopService)
-}
-
-@Composable
-internal fun SetupCard(missing: List<String>, canDrawOverlays: Boolean, onGrantPermissions: () -> Unit, onGrantOverlay: () -> Unit) {
-    val done = listOf(missing.isEmpty(), canDrawOverlays).count { it }
-    GlassCard(title = "Finish setup", trailing = { Text("$done of 2", style = Ui.Small, color = LocalVegaPalette.current.textSecondary) }) {
-        SetupStep(
-            "Permissions",
-            if (missing.isEmpty()) "Microphone, contacts, calls, SMS and location" else "Missing: " + missing.joinToString { readable(it) },
-            missing.isEmpty(),
-            "Grant",
-            onGrantPermissions,
-        )
-        SetupStep("Show over other apps", "Lets the orb float above maps and music", canDrawOverlays, "Allow", onGrantOverlay)
-    }
-}
-
-internal fun readable(permission: String) =
-    permission.substringAfterLast('.').lowercase().replace('_', ' ').replaceFirstChar { it.uppercase() }
-
-@Composable
-internal fun SetupStep(title: String, detail: String, done: Boolean, action: String, onClick: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        Box(
-            Modifier
-                .size(28.dp)
-                .clip(CircleShape)
-                .background(if (done) LocalVegaPalette.current.success.copy(alpha = 0.18f) else Ui.Subtle)
-                .border(1.dp, if (done) LocalVegaPalette.current.success.copy(alpha = 0.5f) else Ui.Hairline, CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (done) Icon(VegaIcons.Check, null, Modifier.size(16.dp), tint = LocalVegaPalette.current.success)
-        }
-        Column(Modifier.weight(1f)) {
-            Text(title, style = Ui.BodyStrong, color = LocalVegaPalette.current.text)
-            Text(detail, style = Ui.Small, color = if (done) LocalVegaPalette.current.textSecondary else LocalVegaPalette.current.warning)
-        }
-        if (!done) PillButton(action, onClick)
-    }
+    if (showWelcome) WelcomeScreen(permissions, onWelcomeContinue, onWelcomeSkip)
+    else VegaDashboard(assistant, permissions, onAllow, onStartService, onStopService)
 }
 
 /** Keeps the whole conversation from the assistant's single live caption (it only holds the latest exchange). */
@@ -153,7 +117,7 @@ internal fun Exchange(caption: Caption) {
         )
         caption.manualAnswer?.let { evidence ->
             Text(
-                if (evidence.page != null) "OFFLINE MANUAL · ${evidence.title} · PDF page ${evidence.page}" else evidence.title,
+                if (evidence.page != null) "FROM YOUR CAR MANUAL" else evidence.title,
                 style = Ui.Small, color = Ui.Amber,
             )
         }
@@ -170,7 +134,7 @@ internal fun TypeCard(assistant: Assistant, state: VegaState) {
             input = ""
         }
     }
-    GlassCard(title = "Type to Vega") {
+    GlassCard(title = "Type to Gem") {
         Row(
             Modifier
                 .fillMaxWidth()
@@ -344,7 +308,7 @@ internal fun outcome(stages: String): String {
         "manual@" in stages -> "Answered from offline manual"
         actions.isNotEmpty() -> actions.joinToString(" · ")
         "rules" in stages -> "Answered instantly"
-        else -> "Answered by Vega"
+        else -> "Answered by Gem"
     }
 }
 
@@ -354,7 +318,7 @@ internal fun ManualCard(assistant: Assistant) {
     GlassCard(title = "Your offline car manual") {
         Text(if (status.ready) status.title else if (status.loading) "Loading your manual..." else "Manual unavailable", style = Ui.Body, color = LocalVegaPalette.current.text)
         Text(
-            if (status.ready) "Your ${status.pages}-page manual is saved on this device. Ask about symptoms, warning lights or maintenance. Matching answers include the PDF source page."
+            if (status.ready) "Your ${status.pages}-page manual is saved on this device. Ask about symptoms, warning lights or maintenance, and Gem answers in a sentence or two."
             else if (status.loading) "Preparing local manual lookup."
             else "Install the manual package matching this car configuration.",
             style = Ui.Small, color = LocalVegaPalette.current.textSecondary,
@@ -387,7 +351,18 @@ internal fun SettingsCard(assistant: Assistant) {
         SettingField("Office address", s.officeAddress) { s.officeAddress = it }
         Segmented("Default media app", listOf("youtube", "spotify"), s.defaultMediaApp) { s.defaultMediaApp = it }
         Segmented("Voice", listOf("female", "male"), s.voice) { assistant.setVoice(it) }
-        Segmented("Wake word “Hello Vega”", listOf("on", "off"), if (s.wakeWord) "on" else "off") { assistant.setWakeWord(it == "on") }
+        Segmented("Wake word “Hey Gem”", listOf("on", "off"), if (s.wakeWord) "on" else "off") { assistant.setWakeWord(it == "on") }
+        // What the wake word hears right now: tells a silent or blocked mic apart from a voice it does not catch.
+        val wakeOn by assistant.wakeListening.collectAsStateWithLifecycle()
+        val wakeStatus by assistant.wakeStatus.collectAsStateWithLifecycle()
+        Text(
+            when {
+                !s.wakeWord -> "Wake word is off"
+                wakeOn -> wakeStatus
+                else -> "Wake word paused (Gem is listening or speaking, or not started)"
+            },
+            style = Ui.Small, color = LocalVegaPalette.current.textSecondary,
+        )
         Segmented("Read messages aloud", PrivacyMode.entries.map { it.key }, s.privacy.key) { key ->
             s.privacy = PrivacyMode.entries.first { it.key == key }
         }

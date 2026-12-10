@@ -20,10 +20,12 @@ class LlmClient:
             "messages": messages,
             "max_tokens": max_tokens,
             "temperature": 0.3,
-            # Qwen 3.5 thinks before answering by default: 5-16 s instead of ~0.1 s. Voice can't wait for that.
-            "reasoning_effort": "none",
             "stream": False,
         }
+        # Qwen 3.5 and Nemotron 3.5 think before answering by default: 3-16 s instead of ~0.6 s. Voice can't wait
+        # for that. Models without thinking may refuse the field: VEGA_REASONING_EFFORT= (empty) leaves it out.
+        if self.s.reasoning_effort:
+            body["reasoning_effort"] = self.s.reasoning_effort
         data = self._post("/chat/completions", body)
         try:
             return (data["choices"][0]["message"].get("content") or "").strip()

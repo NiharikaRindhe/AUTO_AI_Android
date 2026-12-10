@@ -1,0 +1,265 @@
+# Warning lights, gauges and the driver display. Pages are PDF pages of nano_manual.pdf.
+# Format: "## id | page", then Q: lines (ways a driver asks, English or Hinglish),
+# A: the spoken English answer, AH: the spoken Hinglish answer (Roman letters). Answers stay under 260 characters.
+
+## overheat | 22
+Q: engine is overheating
+Q: temperature needle is in the red
+Q: temperature gauge showing H
+Q: coolant temperature warning light is blinking
+Q: car is getting too hot and a buzzer is beeping
+Q: what to do if the engine gets very hot
+Q: engine garam ho raha hai
+Q: gaadi bahut garam ho gayi hai kya karun
+Q: temperature ki light jal rahi hai
+Q: car is heating up
+Q: engine temperature is too high
+Q: engine heat warning
+Q: radiator is boiling
+A: Please stop somewhere safe and switch off the engine; it's too hot to drive on. Once it cools down, check the coolant, but never open the cap while it's hot, and get it checked at a Tata service centre.
+AH: Kahin safe jagah gaadi rokiye aur engine band kar dijiye, engine bahut garam hai. Thanda hone ke baad coolant check kijiye, garam mein cap mat kholiye, aur service centre par dikha lijiye.
+
+## overheat_causes | 69
+Q: why does my engine overheat
+Q: what causes overheating
+Q: engine keeps heating up again and again
+Q: reasons for engine overheating
+Q: engine baar baar garam kyun hota hai
+A: Usually it's low coolant, a radiator clogged with dirt, the electric fan or thermostat not working, or brakes that are dragging. Top up the coolant if it's low, and get the rest checked at a service centre.
+AH: Aksar coolant kam hota hai, radiator mein gandagi hoti hai, fan ya thermostat kharab hota hai, ya brake jam rahe hote hain. Coolant kam ho to bhar dijiye, baaki service centre par check karwa lijiye.
+
+## oil_light | 21
+Q: oil pressure light is on
+Q: oil warning light came on while driving
+Q: red oil can symbol on dashboard
+Q: low engine oil pressure warning
+Q: oil wali light jal rahi hai
+Q: engine oil ki light aa gayi
+A: Please stop safely and switch off the engine; driving with low oil pressure can badly damage it. Check the oil level and top up if it's low. If the light stays on, get it checked right away.
+AH: Safe jagah rukiye aur engine band kijiye, kam oil pressure mein chalane se engine kharab ho sakta hai. Oil level check karke kam ho to bhariye. Light phir bhi rahe to turant check karwaiye.
+
+## oil_light_full | 70
+Q: oil light is on even though the oil level is full
+Q: oil level is fine but the oil pressure light stays on
+Q: oil is full but warning still showing
+Q: oil poora hai phir bhi light jal rahi hai
+A: If the oil level is fine and the light still stays on, it could be the pressure sensor or the oil pump. Don't drive it much; take it to the nearest service centre.
+AH: Oil poora hai aur light phir bhi jal rahi hai, to pressure sensor ya oil pump ki problem ho sakti hai. Zyada mat chalaiye, nazdeeki service centre le jaiye.
+
+## battery_light | 22
+Q: battery light is on while driving
+Q: charging warning light stays on
+Q: battery symbol on the dashboard
+Q: battery not charging
+Q: battery wali light jal rahi hai
+Q: battery charge nahi ho rahi
+Q: battery light jal rahi hai
+A: If the battery light stays on while driving, the battery isn't charging. Switch off anything electrical you don't need and get it checked at a service centre soon.
+AH: Chalte hue battery ki light jale to battery charge nahi ho rahi. Jo electrical cheezein zaroori nahi, band kar dijiye aur jaldi service centre par check karwaiye.
+
+## battery_not_charging_causes | 69
+Q: why is my battery not charging
+Q: charging light stays on what is the cause
+Q: alternator belt loose
+Q: battery charge kyun nahi ho rahi
+A: It's usually a loose or broken alternator belt, a loose charging terminal, or a faulty alternator. A service centre can tighten or replace it.
+AH: Aksar alternator ki belt dheeli ya tooti hoti hai, terminal loose hota hai, ya alternator kharab hota hai. Service centre isse theek kar dega.
+
+## brake_light | 22
+Q: brake warning light is on
+Q: red brake light on the dashboard won't go off
+Q: parking brake light stays on after releasing
+Q: low brake fluid warning
+Q: brake ki light jal rahi hai
+Q: handbrake utaarne ke baad bhi light jal rahi hai
+Q: brake warning stays on after I release the handbrake
+A: That light comes on when the parking brake is up or the brake fluid is low. If it stays on after you release the parking brake, drive carefully and get the brakes checked right away.
+AH: Yeh light handbrake laga ho ya brake fluid kam ho tab jalti hai. Handbrake utaarne ke baad bhi jale to dheere chalaiye aur turant brakes check karwaiye.
+
+## steering | 20
+Q: steering warning light is on
+Q: EPS light on dashboard
+Q: power steering stopped working
+Q: steering suddenly became heavy
+Q: steering bahut bhaari ho gaya
+Q: power steering ki light jal rahi hai
+A: That's a power steering fault, so the steering feels heavy. Stop safely and restart the engine. If the light comes back, get it checked at a Tata service centre.
+AH: Yeh power steering ki problem hai, isliye steering bhaari lagta hai. Safe jagah rukkar engine dobara start kijiye. Light phir aaye to service centre par check karwaiye.
+
+## steering_heavy_ghat | 20
+Q: steering gets hard on ghat roads
+Q: steering becomes heavy after lots of parking turns
+Q: steering heavy in hills is it normal
+Q: ghat mein steering tight ho jata hai
+Q: steering gets heavy in the hills
+A: That's normal. After a lot of steering, like on ghat roads or tight parking, the power steering eases off to protect its motor. It comes back by itself during normal driving.
+AH: Yeh normal hai. Ghat ya tight parking mein zyada steering ghumane se power steering motor ko bachane ke liye thoda halka kaam karta hai. Normal chalane par apne aap theek ho jata hai.
+
+## steering_engine_off | 20
+Q: steering is very heavy when the engine is off
+Q: why is steering hard before starting
+Q: engine band hai to steering bhaari kyun hai
+A: The power steering only works while the engine is running, so the steering feels heavy when the engine is off. That's normal.
+AH: Power steering sirf engine chalu hone par kaam karta hai, isliye engine band ho to steering bhaari lagta hai. Yeh normal hai.
+
+## engine_light | 21
+Q: check engine light is on
+Q: engine warning light came on
+Q: MIL light is blinking
+Q: malfunction indicator lamp on
+Q: yellow engine symbol on the dashboard
+Q: engine ki light jal rahi hai
+Q: engine wali peeli light aa gayi
+Q: engine light is flashing
+Q: engine light blinking
+Q: engine symbol light glowing
+A: The engine light means a fault in the engine system, and the car may lose some power. Get it checked at a Tata service centre soon. If it's blinking, go as soon as you can.
+AH: Engine ki light ka matlab engine system mein koi fault hai, gaadi ki power thodi kam ho sakti hai. Jaldi service centre par check karwaiye, aur light blink kare to turant jaiye.
+
+## fuel_light | 19
+Q: low fuel light is on
+Q: fuel warning came on
+Q: first fuel bar is flashing red
+Q: E symbol is flashing on the fuel gauge
+Q: petrol khatam hone wala hai
+Q: fuel ki light jal rahi hai
+Q: running low on fuel
+Q: petrol is almost finished
+Q: fuel is about to finish
+Q: gaadi reserve mein hai
+A: The fuel is low. Please fill up as soon as you can; running the tank empty can stall the engine.
+AH: Fuel kam hai. Jitni jaldi ho sake petrol bharwa lijiye, tank khaali hone se engine band ho sakta hai.
+
+## fuel_light_blinking_fault | 19
+Q: first and last bar of the fuel gauge are flashing
+Q: fuel light is blinking even after filling
+Q: fuel icon flashing on the display
+Q: fuel ki light blink kar rahi hai
+A: If the first and last fuel bars flash together, or the fuel symbol keeps blinking, there's a fault in the fuel gauge system. Please get it checked at a Tata service centre.
+AH: Fuel gauge ki pehli aur aakhri bar saath mein flash ho, ya fuel symbol blink karta rahe, to gauge system mein fault hai. Service centre par check karwaiye.
+
+## fuel_gauge_fluctuates | 19
+Q: fuel gauge goes up and down on slopes
+Q: fuel reading keeps changing on turns
+Q: low fuel light came on early on a hill
+Q: fuel meter upar neeche ho raha hai
+A: That's normal. On slopes, turns or hard braking the fuel moves in the tank, so the reading can jump. Check it when the car is on level road.
+AH: Yeh normal hai. Dhalaan, mod ya brake par tank mein petrol hilta hai, isliye reading badalti hai. Seedhi sadak par check kijiye.
+
+## speed_limit | 18
+Q: what is the top speed
+Q: why does the car not go above 105
+Q: car stops accelerating at high speed and the engine light blinks
+Q: maximum speed kitni hai
+Q: gaadi 105 se upar kyun nahi jaati
+Q: what's the maximum speed of this car
+Q: how fast does it go
+A: The car is limited to a safe 105 km per hour. Above that, the engine light blinks and the fuel is cut to hold the speed down.
+AH: Gaadi ki safe speed 105 km per hour tak limited hai. Usse upar engine light blink karti hai aur fuel cut ho jata hai.
+
+## indicator_fast_blink | 20
+Q: indicator is blinking very fast
+Q: turn signal flashing quickly
+Q: indicator not blinking at all
+Q: indicator bahut tez blink kar raha hai
+A: If the indicator blinks very fast, one of the indicator bulbs has failed. If it doesn't blink at all, there may be an electrical fault, so check the fuse. Get it fixed soon.
+AH: Indicator bahut tez blink kare to ek bulb fuse ho gaya hai. Bilkul na blink kare to electrical fault ho sakta hai, fuse check kijiye. Jaldi theek karwaiye.
+
+## high_beam_indicator | 21
+Q: blue light on the dashboard
+Q: what is the blue headlight symbol
+Q: high beam indicator
+Q: neeli light kya hai dashboard par
+A: The blue light means the high beam is on, or you're flashing the headlights. Dip it for oncoming traffic.
+AH: Neeli light ka matlab high beam chalu hai ya aap headlight flash kar rahe hain. Saamne se gaadi aaye to dipper kar dijiye.
+
+## speedo_sweep | 18
+Q: speedometer needle goes to maximum when I start
+Q: needle moves fully and comes back at startup
+Q: start karte hi speedometer ki sui upar jaati hai
+A: That's normal. At every start the needle sweeps to max and back to zero as a quick self check.
+AH: Yeh normal hai. Har start par sui max tak jaakar zero par aati hai, yeh self check hai.
+
+## warning_lights_at_start | 21
+Q: all lights come on when I turn the key
+Q: why are warning lights on before starting
+Q: key ghumate hi saari lights jal jaati hain
+Q: lights glow when the ignition is on
+Q: dashboard lights come on at ignition
+A: That's normal. Most warning lights come on for a moment when you turn the key to ON and go off once the engine starts. Only a light that stays on while driving needs attention.
+AH: Yeh normal hai. Key ON karte hi zyaadatar lights thodi der jalti hain aur engine start hone par band ho jaati hain. Sirf chalte waqt jalti rahe to dhyan dijiye.
+
+## trip_reset | 23
+Q: how do I reset the trip meter
+Q: reset trip to zero
+Q: trip meter kaise reset karein
+A: Show the trip meter on the display, then hold the SET button for more than one and a half seconds. It resets to zero, along with the average mileage.
+AH: Display par trip meter laiye, phir SET button ko dedh second se zyada dabaiye. Trip zero ho jayega, aur average mileage bhi reset ho jayega.
+
+## mileage_display | 23
+Q: how do I see the average mileage
+Q: where can I see fuel economy
+Q: what is AFE on the display
+Q: average kitna de rahi hai kaise dekhun
+Q: how much mileage am I getting
+Q: show my current average
+Q: average kaise dekhein
+A: Press the MODE button briefly to switch the display to AFE, the average fuel economy since the last trip reset. It shows a new value after about 500 metres of driving.
+AH: MODE button chhota sa dabaiye aur display par AFE laiye, yeh last trip reset se average mileage hai. Reset ke baad lagbhag 500 metre chalne par value aati hai.
+
+## distance_to_empty | 24
+Q: how far can I go with the fuel left
+Q: what is DTE
+Q: display shows REFUEL
+Q: kitne km aur chalegi petrol mein
+Q: how many kilometres can I go before the fuel runs out
+A: Press MODE to see DTE, the estimated distance you can drive on the fuel left. Below 25 km it shows REFUEL. It's only an estimate, so fill up when the low fuel light comes on.
+AH: MODE dabakar DTE dekhiye, bache fuel mein kitna chal sakte hain uska andaaza. 25 km se kam par REFUEL dikhata hai. Low fuel light aaye to petrol bharwa lijiye.
+
+## mode_button | 23
+Q: what does the mode button do
+Q: how do I change what the display shows
+Q: mode button kis kaam ka hai
+A: The MODE button on the cluster switches the display between the trip meter, average mileage and distance to empty. A short press moves to the next one.
+AH: Cluster ka MODE button display ko trip meter, average mileage aur distance to empty ke beech badalta hai. Chhota press karne par agla dikhata hai.
+
+## display_brightness | 24
+Q: how to change dashboard brightness
+Q: display is too bright at night
+Q: meter ki roshni kam kaise karein
+Q: dim the meter lights
+Q: cluster illumination setting
+A: Switch on the parking lamps, then long press MODE to enter the brightness setting. Short press SET to change it, up to ten steps.
+AH: Parking lamp on kijiye, phir MODE ko der tak dabakar brightness setting mein jaiye. SET chhota dabakar roshni badaliye, das step tak.
+
+## clock_set | 25
+Q: how do I set the clock
+Q: clock is showing wrong time
+Q: time kaise set karein
+A: With the key at ON, use the SET and MODE buttons on the cluster to set the time; it supports 12 and 24 hour format. Please do it only when the car is parked.
+AH: Key ON par rakhkar cluster ke SET aur MODE button se time set kijiye, 12 aur 24 ghante dono format hain. Yeh sirf gaadi khadi ho tab kijiye.
+
+## clock_reset_battery | 25
+Q: clock reset after battery change
+Q: why did my trip and clock reset
+Q: battery nikaalne ke baad time reset ho gaya
+A: When the battery or its fuse is disconnected, the clock, average mileage and display brightness reset. Just set the clock again; the odometer and trip are kept.
+AH: Battery ya uska fuse hatane par clock, average mileage aur brightness reset ho jaate hain. Bas time dobara set kar lijiye, odometer aur trip bache rehte hain.
+
+## obd_port | 26
+Q: where is the OBD port
+Q: where is the diagnostic connector
+Q: where can the mechanic plug in the scanner
+Q: OBD socket kahan hai
+Q: where do I plug in the diagnostic scanner
+Q: fault code reader port
+A: The diagnostic connector is below the dashboard, on the right side of the steering wheel.
+AH: Diagnostic connector dashboard ke neeche, steering ke right side par hai.
+
+## odometer | 23
+Q: how many km has the car done
+Q: where do I see total kilometres
+Q: what is the odometer
+Q: gaadi kitne km chal chuki hai
+A: The odometer on the display shows the total distance the car has driven. Keep an eye on it to follow the service schedule.
+AH: Display par odometer gaadi ka total chala hua distance dikhata hai. Service schedule ke liye isse dekhte rahiye.

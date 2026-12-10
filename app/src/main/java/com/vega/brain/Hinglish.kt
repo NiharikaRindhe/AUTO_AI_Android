@@ -22,6 +22,7 @@ object Hinglish {
         "kar", "karde", "kariye", "dijiye", "diya", "dena", "chala", "laga", "rakh", "chaliye", "chalna", "dhoondh",
         "khidkiyaan", "sheesha", "thandi", "sardi", "bahut", "ghanta", "kab", "kaun", "kaunsa", "kuch", "toh",
         "aaj", "kal", "mausam", "tapmaan", "suprabhat", "baarish", "thak", "gayi", "sunao", "kahani", "chutkula", "rajdhani",
+        "hote", "hue", "huye", "hokar", "hoke", "rukna", "rukiye", "ruko", "seedha", "sidha", "sirf",
     )
     private val WORD = Regex("[a-z]+")
 
@@ -48,6 +49,10 @@ object Hinglish {
 
     // Most specific first. Each pattern matches one whole sentence of a fixed reply from Replies.
     private val SENTENCES: List<Pair<Regex, (MatchResult) -> String>> = listOf(
+        // 8 Dec: the first sentence stayed English ("That needs the internet… Car, music… sab chalega").
+        r("""That needs the internet, and I'm offline right now\.""") { "Iske liye internet chahiye, aur abhi main offline hoon." },
+        r("""Sorry, I couldn't hear that\.""") { "Maaf kijiye, mujhe sunai nahi diya." },
+        r("""Please try again\.""") { "Phir se boliye." },
         r("""Turning the AC on\.""") { "AC chalu kar diya." },
         r("""Turning the AC off\.""") { "AC band kar diya." },
         r("""AC on at (\d+) degrees\.""") { "AC chalu kar diya, ${it.v(1)} degree par." },
@@ -78,7 +83,9 @@ object Hinglish {
         r("""How about a short break\?""") { "Thoda break le lijiye?" },
         r("""I can find a place to stop\.""") { "Rukne ki jagah dhoondh doon?" },
 
+        r("""Starting navigation to (.+), with a stop at (.+)\.""") { "${it.v(2)} hote hue ${it.v(1)} ke liye navigation shuru kar diya." },
         r("""Starting navigation to (.+)\.""") { "${it.v(1)} ke liye navigation shuru kar diya." },
+        r("""Please check the stop in Maps\.""") { "Maps mein stop ek baar check kar lijiye." },
         r("""Showing (.+) near you\.""") { "Yeh rahe aapke paas ke ${it.v(1)}." },
         r("""Where would you like to go\?""") { "Kahan jaana hai?" },
         r("""Playing (.+) on (\w+)\.""") { "${it.v(2)} par ${it.v(1)} chala diya." },
@@ -104,8 +111,11 @@ object Hinglish {
         r("""You're welcome!""") { "Koi baat nahi!" },
         r("""Sorry, I didn't catch that\.""") { "Maaf kijiye, samajh nahi aaya." },
         r("""Sorry, I can't do that yet\.""") { "Maaf kijiye, yeh abhi nahi ho payega." },
-        r("""I can't reach my online brain right now, but I can still control the car, play music, navigate, call and message\.""") {
-            "Abhi internet nahi mil raha, lekin car, music, navigation, call aur message sab chalega."
+        r("""Sorry, I didn't understand that, and my online brain isn't reachable right now\.""") {
+            "Maaf kijiye, yeh samajh nahi aaya, aur abhi online server se connect nahi ho pa raha."
+        },
+        r("""I can still control the car, play music, navigate, call and message\.""") {
+            "Car, music, navigation, call aur message sab chalega."
         },
         r("""You can ask me to play music, navigate, call or message someone, open apps, or control the AC and windows\.""") {
             "Aap mujhse gaana chalane, navigation, call, message, apps kholne, ya AC aur khidkiyon ke liye bol sakte hain."

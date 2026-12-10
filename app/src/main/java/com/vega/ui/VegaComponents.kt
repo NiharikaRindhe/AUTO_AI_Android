@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -266,7 +267,7 @@ internal fun RoundIconButton(icon: ImageVector, description: String, onClick: ()
 
 /** Quiet icon button for the home screen: just the icon, a faint ring, full-size touch target. */
 @Composable
-internal fun GhostIconButton(icon: ImageVector, description: String, onClick: () -> Unit) {
+internal fun GhostIconButton(icon: ImageVector, description: String, onClick: () -> Unit, badge: Boolean = false) {
     var focused by remember { mutableStateOf(false) }
     Box(
         Modifier
@@ -282,7 +283,14 @@ internal fun GhostIconButton(icon: ImageVector, description: String, onClick: ()
         ) {
             Icon(icon, description, Modifier.size(20.dp), tint = LocalVegaPalette.current.textSecondary)
         }
+        if (badge) AttentionDot(Modifier.offset(15.dp, (-15).dp))
     }
+}
+
+/** Small amber dot: something in Settings needs the driver's OK. */
+@Composable
+internal fun AttentionDot(modifier: Modifier = Modifier) {
+    Box(modifier.size(10.dp).clip(CircleShape).background(Ui.Amber))
 }
 
 /** Thin rounded progress bar. */
@@ -321,5 +329,9 @@ internal object VegaIcons {
     )
     val Tune = icon("tune", "M3,17v2h6v-2H3zM3,5v2h10V5H3zm10,16v-2h8v-2h-8v-2h-2v6h2zM7,9v2H3v2h4v2h2V9H7zm14,4v-2H11v2h10zm-6,-4h2V7h4V5h-4V3h-2v6z")
     val Back = icon("back", "M20,11H7.83l5.59,-5.59L12,4l-8,8 8,8 1.41,-1.41L7.83,13H20v-2z")
+    val Person = icon("person", "M12,12c2.21,0 4,-1.79 4,-4s-1.79,-4 -4,-4 -4,1.79 -4,4 1.79,4 4,4zM12,14c-2.67,0 -8,1.34 -8,4v2h16v-2c0,-2.66 -5.33,-4 -8,-4z")
+    val Place = icon("place", "M12,2C8.13,2 5,5.13 5,9c0,5.25 7,13 7,13s7,-7.75 7,-13c0,-3.87 -3.13,-7 -7,-7zM12,11.5c-1.38,0 -2.5,-1.12 -2.5,-2.5s1.12,-2.5 2.5,-2.5 2.5,1.12 2.5,2.5 -1.12,2.5 -2.5,2.5z")
+    val Bell = icon("bell", "M12,22c1.1,0 2,-0.9 2,-2h-4c0,1.1 0.89,2 2,2zM18,16v-5c0,-3.07 -1.64,-5.64 -4.5,-6.32V4c0,-0.83 -0.67,-1.5 -1.5,-1.5s-1.5,0.67 -1.5,1.5v0.68C7.63,5.36 6,7.92 6,11v5l-2,2v1h16v-1l-2,-2z")
+    val Layers = icon("layers", "M11.99,18.54l-7.37,-5.73L3,14.07l9,7 9,-7 -1.63,-1.27 -7.38,5.74zM12,16l7.36,-5.73L21,9l-9,-7 -9,7 1.63,1.27L12,16z")
     val Sparkle = icon("sparkle", "M12,2l2.4,7.6L22,12l-7.6,2.4L12,22l-2.4,-7.6L2,12l7.6,-2.4z")
 }

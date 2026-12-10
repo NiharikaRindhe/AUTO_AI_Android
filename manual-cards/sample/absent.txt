@@ -1,0 +1,22 @@
+# Features the driver may ask about that this car's manual never mentions.
+# "name | regex" (matched on the lower-case question). Gem then says the manual doesn't mention it,
+# instead of answering from the nearest card ("sunroof" must not get the bonnet answer).
+# Only list things the manual really doesn't cover; never claim a feature exists or is missing for sure.
+
+a sunroof | \bsun ?roof|moon ?roof
+cruise control | \bcruise
+airbags | \bair ?bags?\b
+a reverse camera | \b(reverse|rear|back|parking) cam(era)?\b|\bcamera\b
+a boot | \b(boot|trunk|dickey|dikki|diggi)\b
+ABS | \babs\b|anti ?lock
+automatic climate control | climate control|auto(matic)? (ac|climate)
+electric mirror folding | (fold|folding).*(mirror)|mirror.*(fold|electric)
+a rain sensor | rain sens|auto(matic)? wipers?
+automatic headlights | auto(matic)? (head)?lights?|light sensor
+keyless entry | keyless|key ?less
+push button start | push (button )?start|start (stop )?button|engine start button
+seat heating or cooling | (heated|ventilated|cooled) seats?|seat (heater|heating|cooling|ventilation)
+Android Auto or Apple CarPlay | android auto|car ?play
+lane assist | \blane (assist|keep\w*|departure)
+wireless charging | wireless charg
+a touchscreen | touch ?screen

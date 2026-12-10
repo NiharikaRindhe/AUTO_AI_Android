@@ -22,6 +22,8 @@ import com.vega.knowledge.ManualAnswer
 import com.vega.llm.HybridLlm
 import com.vega.llm.LlmEngine
 import com.vega.llm.PatternLlm
+import com.vega.llm.CloudLlm
+import com.vega.llm.ConversationMemory
 import com.vega.llm.RemoteLlm
 import com.vega.llm.VegaLine
 import com.vega.speech.AndroidSpeechToText
@@ -62,8 +64,13 @@ class Assistant(private val app: Context) {
     val manual = OfflineManual(app, BuildConfig.VEGA_CAR)
     // The server when it can be reached, the phone's own manual otherwise. A server on this device's own address
     // is the PC over the USB cable (adb reverse): reachable without any internet.
-    private val serverOverUsb = Regex("""^https?://(127\.0\.0\.1|localhost)(:\d+)?(/|$)""").containsMatchIn(BuildConfig.VEGA_SERVER_URL)
-    private val llm = HybridLlm(PatternLlm(), RemoteLlm.fromBuildConfig(), manual) {
+    // Test builds with a cloud key call the cloud model directly (CloudLlm) and need real internet.
+    // Every exchange of this drive (commands and manual answers too), so follow-ups like "who is he?" connect.
+    private val memory = ConversationMemory()
+    private val cloud = CloudLlm.fromBuildConfig(app, memory, manual::carFacts)
+    private val serverOverUsb = cloud == null &&
+        Regex("""^https?://(127\.0\.0\.1|localhost)(:\d+)?(/|$)""").containsMatchIn(BuildConfig.VEGA_SERVER_URL)
+    private val llm = HybridLlm(PatternLlm(), cloud ?: RemoteLlm.fromBuildConfig(memory), manual, memory) {
         val connectivity = app.getSystemService(ConnectivityManager::class.java)
         serverOverUsb ||
             connectivity.getNetworkCapabilities(connectivity.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
@@ -78,13 +85,18 @@ class Assistant(private val app: Context) {
     private var serviceRunning = false
 
     private val _wakeListening = MutableStateFlow(false)
-    /** True while "Hello Vega" can wake Vega (service on, setting on, Vega idle). */
+    /** True while "Hey Gem" can wake Vega (service on, setting on, Vega idle). */
     val wakeListening: StateFlow<Boolean> = _wakeListening.asStateFlow()
+    /** Mic level and best score while listening, or what is wrong ("mic is silent"…), for the setup screen. */
+    val wakeStatus: StateFlow<String> get() = wake.status
 
     @Volatile private var hotwords: List<String> = emptyList()
     private var listening = false
     private var turn: Job? = null
     private var flashJob: Job? = null
+    private var listenWatch: Job? = null
+    @Volatile private var lastSpeechSign = 0L
+    private var stopAskedAt = 0L
 
     private val _state = MutableStateFlow(VegaState.IDLE)
     val state: StateFlow<VegaState> = _state.asStateFlow()
@@ -135,7 +147,11 @@ class Assistant(private val app: Context) {
         if (listening || !serviceRunning) return
         turn?.cancel()
         startListening(followUp = false)
+        wokenByWakeWord = true
     }
+
+    // Set when "Hey Gem" opened the mic; cleared once anything is heard or the driver taps.
+    private var wokenByWakeWord = false
 
     /** The driver started talking while Vega was speaking: stop Vega and listen. */
     private fun onBarge() {
@@ -153,7 +169,19 @@ class Assistant(private val app: Context) {
     /** Orb tap or steering button: start listening, or finish listening if already on. Interrupts Vega's speech. */
     fun toggleListening() {
         if (listening) {
+            // A second tap, or a recognizer that ignores "stop": end it now (8 Dec, IVI offline: stuck on Listening,
+            // the orb did nothing).
+            val now = SystemClock.elapsedRealtime()
+            if (now - stopAskedAt < STOP_GRACE_MS) {
+                forceStopListening(Replies.SPEECH_STUCK)
+                return
+            }
+            stopAskedAt = now
             stt?.stop()
+            scope.launch {
+                delay(STOP_GRACE_MS)
+                if (listening && SystemClock.elapsedRealtime() - stopAskedAt >= STOP_GRACE_MS) forceStopListening(Replies.SPEECH_STUCK)
+            }
             return
         }
         turn?.cancel()
@@ -181,6 +209,7 @@ class Assistant(private val app: Context) {
         }
         flashJob?.cancel()
         tts.stop()
+        wokenByWakeWord = false // onWake sets it again right after
         val recognizer = stt ?: AndroidSpeechToText(app).also { stt = it }
         listening = true
         updateWake() // hand the mic to speech-to-text
@@ -189,6 +218,21 @@ class Assistant(private val app: Context) {
         _caption.value = if (followUp) _caption.value.copy(user = "", userFinal = false) else Caption(userFinal = false)
 
         var speechEndAt = 0L
+        val startedAt = SystemClock.elapsedRealtime()
+        lastSpeechSign = startedAt
+        // Watchdog: offline, the IVI's recognizer sometimes never answers (8 Dec) and Gem showed "Listening"
+        // forever. No mic level or words for a while, or far too long a turn: give up and go back to idle.
+        listenWatch?.cancel()
+        listenWatch = scope.launch {
+            while (listening) {
+                delay(1_000)
+                val now = SystemClock.elapsedRealtime()
+                if (listening && (now - lastSpeechSign > SILENT_RECOGNIZER_MS || now - startedAt > MAX_LISTEN_MS)) {
+                    Log.w("Vega", "Speech recognizer stopped answering; giving up")
+                    forceStopListening(Replies.SPEECH_STUCK)
+                }
+            }
+        }
         // The wake-word loop must have let go of the mic first, or the recognizer hears silence.
         scope.launch {
             withContext(Dispatchers.IO) {
@@ -198,11 +242,13 @@ class Assistant(private val app: Context) {
             if (!listening) return@launch // cancelled while waiting
             recognizer.start(hotwords, object : SpeechToText.Listener {
             override fun onPartial(text: String) {
+                lastSpeechSign = SystemClock.elapsedRealtime()
                 // The Hindi recognizer writes English words in Devanagari too; show them in Roman letters.
                 _caption.value = Caption(user = Devanagari.toRoman(text), userFinal = false)
             }
 
             override fun onLevel(level: Float) {
+                lastSpeechSign = SystemClock.elapsedRealtime()
                 _level.value = level
             }
 
@@ -211,12 +257,14 @@ class Assistant(private val app: Context) {
             }
 
             override fun onFinal(text: String) {
+                listenWatch?.cancel()
                 listening = false
                 _level.value = 0f
                 if (text.isBlank()) {
                     nothingHeard(followUp)
                     return
                 }
+                wokenByWakeWord = false
                 val trace = TraceLog.begin(text, "voice", if (speechEndAt > 0) speechEndAt else SystemClock.elapsedRealtime())
                 trace.mark("stt")
                 startTurn(text, trace)
@@ -224,6 +272,7 @@ class Assistant(private val app: Context) {
 
             override fun onError(noSpeech: Boolean, message: String) {
                 Log.d("Vega", "Speech recognition ended: $message (noSpeech=$noSpeech)")
+                listenWatch?.cancel()
                 listening = false
                 _level.value = 0f
                 if (noSpeech) nothingHeard(followUp) else showError(message)
@@ -233,7 +282,30 @@ class Assistant(private val app: Context) {
         refreshHotwords()
     }
 
+    /** Ends a listen the recognizer won't end: drops it, says so, and gives the mic back to "Hey Gem". */
+    private fun forceStopListening(message: String) {
+        if (!listening) return
+        listenWatch?.cancel()
+        listening = false
+        stopAskedAt = 0L
+        _level.value = 0f
+        stt?.cancel()
+        stt?.release() // a hung recognizer is not reused
+        stt = null
+        updateWake()
+        showError(if (dialog.hinglish) Hinglish.translate(message) else message)
+    }
+
     private fun nothingHeard(followUp: Boolean) {
+        // Woken by "Hey Gem" and then nobody spoke: almost always a false wake (talk, music). Go back quietly, with no
+        // error tone or "didn't catch that", and be stricter for a while (5 Dec: false wakes at home).
+        if (!followUp && wokenByWakeWord) {
+            wokenByWakeWord = false
+            wake.falseWake()
+            _caption.value = Caption()
+            _state.value = VegaState.IDLE
+            return
+        }
         // Google's online recognizer gives up after ~1.5 s of silence: too short to answer "Should I send it?".
         // Listen once more before closing.
         if (followUp && !followUpRetried) {
@@ -321,6 +393,10 @@ class Assistant(private val app: Context) {
         if (evidence != null) trace.mark("manual", "PDF page ${evidence.page ?: "unavailable"}")
         _caption.value = _caption.value.copy(vega = reply.ifEmpty { toasts.joinToString(" · ") }, manualAnswer = evidence)
         Log.d("Vega", "[${trace.id}] reply: ${_caption.value.vega}")
+        // Remember the exchange for follow-ups, except calls and messages (contacts and message text stay private).
+        if (!ConversationMemory.isPrivate(decision.lines) && dialog.draft == null && !failed) {
+            memory.add(heard, _caption.value.vega)
+        }
         if (reply.isNotEmpty()) {
             _state.value = VegaState.SPEAKING
             tts.speak(reply, hindi = dialog.hinglish)
@@ -374,6 +450,9 @@ class Assistant(private val app: Context) {
 
     private companion object {
         const val SUCCESS_FLASH_MS = 300L
+        const val SILENT_RECOGNIZER_MS = 7_000L // no mic level or words at all: the recognizer is hung
+        const val MAX_LISTEN_MS = 20_000L
+        const val STOP_GRACE_MS = 1_500L
         const val ERROR_FLASH_MS = 1200L
     }
 }

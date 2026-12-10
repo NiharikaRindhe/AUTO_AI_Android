@@ -41,12 +41,14 @@ class MessageActions(
     }
 
     private suspend fun draft(tool: VegaLine.Tool, ctx: DialogContext): ActionResult {
-        val (to, body) = splitName(
+        val (to, spokenBody) = splitName(
             tool.arg("to") ?: return ActionResult(false, Replies.ASK_RECIPIENT),
             tool.arg("body").orEmpty(),
         )
+        // "… I am coming late today on whatsapp": the app said at the end is the channel, not part of the message.
+        val (body, appAtEnd) = appAtEnd(spokenBody)
         // Never picked by Vega: no app named means Vega asks (startDraft).
-        val channel = tool.arg("app")?.takeIf { it in CHANNELS }.orEmpty()
+        val channel = (tool.arg("app")?.takeIf { it in CHANNELS } ?: appAtEnd).orEmpty()
         // Say so now, not after the driver has dictated and confirmed the whole message.
         if (channel.isNotEmpty() && channel != "sms" && installedPackage(channel) == null) {
             return ActionResult(false, Replies.appMissing(label(channel)))
@@ -170,8 +172,35 @@ class MessageActions(
         else -> emptyList()
     }.firstOrNull { context.isInstalled(it) }
 
-    private companion object {
+    internal companion object {
         val CHANNELS = setOf("sms", "whatsapp", "telegram", "instagram")
+
+        // 3 Dec phone test: "send message to yash I am coming late today on whatsapp" sent "… today on whatsapp".
+        // English "on/via/using WhatsApp" or Hindi "WhatsApp pe/par/se (bhejo)" at the very end of the message.
+        private const val APP_WORD = """(whatsapp|whats\s*app|telegram|instagram|insta|sms|text\s+message)"""
+        private val APP_AT_END = Regex(
+            // "on what's up": how speech-to-text sometimes writes "on WhatsApp".
+            """[\s,.]+(?:on|via|in|using|through|over|by)\s+(?:$APP_WORD|(what'?s\s*(?:app|up)))(?:\s+please)?[\s.!]*$|""" +
+                """[\s,.]+$APP_WORD\s+(?:pe|par|mein|se)(?:\s+(?:bhejo|bhej\s+do|bhejiye|bhej\s+dijiye|karo|kar\s+do|kariye))?[\s.!]*$""",
+            RegexOption.IGNORE_CASE,
+        )
+        // Part of the message itself: "call me on WhatsApp", "ping you on Insta".
+        private val REACH_ME = Regex("""\b(?:me|you|us|him|her|them)\s*$""", RegexOption.IGNORE_CASE)
+
+        /** The message without a trailing "on WhatsApp", and that app; the message unchanged if there is none. */
+        fun appAtEnd(body: String): Pair<String, String?> {
+            val m = APP_AT_END.find(body) ?: return body to null
+            val rest = body.substring(0, m.range.first).trim()
+            if (rest.isEmpty() || REACH_ME.containsMatchIn(rest)) return body to null
+            val word = m.groupValues.drop(1).first { it.isNotEmpty() }.lowercase()
+            val app = when {
+                word.startsWith("what") -> "whatsapp"
+                word == "telegram" -> "telegram"
+                word.startsWith("insta") -> "instagram"
+                else -> "sms"
+            }
+            return rest to app
+        }
         val PICK_IN_APP = setOf("telegram", "instagram")
 
         fun label(channel: String) = when (channel) {

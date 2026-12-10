@@ -1,0 +1,153 @@
+# Full feature matrix (8 Dec QA pass): every feature, several wordings each, English / Hinglish / chat spellings,
+# plus tricky cases. Offline, no server. expected | said
+# "say" = a spoken answer that isn't "didn't understand / needs internet"; "manual" = an answer from the car manual;
+# "offline" = honestly says it needs the internet (checked by PhrasebookTest as a say that mentions the internet).
+
+# ===== AC power
+hvac.power on=true | AC on
+hvac.power on=true | ac chalu karo please
+hvac.power on=true | can you switch on the air conditioning
+hvac.power on=false | AC off
+hvac.power on=false | AC band kar dijiye
+hvac.power on=false | turn the air con off
+# ===== Temperature
+hvac.temp val=24 | AC 24
+hvac.temp val=22 | set temperature to 22 degrees
+hvac.temp val=20 | temperature bees kar do
+hvac.temp val=26 | make it 26
+hvac.temp | increase the temperature
+hvac.temp | temperature kam karo
+hvac.temp | make it warmer
+hvac.temp | a bit cooler please
+# ===== Fan
+hvac.fan level=3 | fan speed 3
+hvac.fan level=1 | fan 1 par karo
+hvac.fan level=5 | maximum fan
+hvac.fan | increase fan speed
+hvac.fan | fan slow kar do
+# ===== Windows
+win.set pos=driver pct=100 | open my window
+win.set pos=driver pct=0 | close the driver window
+win.set pos=passenger pct=100 | open the passenger window
+win.set pos=all pct=100 | open all windows
+win.set pos=all pct=0 | close all the windows
+win.set pct=50 | open the window halfway
+win.adjust | open the window a little
+win.adjust | close the window a bit
+win.set pos=rear | open the rear windows
+win.set pos=passenger pct=100 | open the left window
+win.set pos=driver pct=100 | right wali khidki kholo
+# ===== Ambient light
+light.ambient color=red | ambient light red
+light.ambient color=blue | neeli light kar do
+light.ambient color=green | change mood lighting to green
+light.ambient color=white | white light lagao
+# ===== Volume
+volume.set level=0 | mute
+volume.set | volume up
+volume.set | volume down
+volume.set level=50 | volume 50
+volume.set | louder
+offline | thoda dheere
+volume.set | awaaz badhao
+volume.set level=100 | full volume
+# ===== Media control
+media.ctrl action=pause | pause the music
+media.ctrl action=play | play music
+media.ctrl action=next | next song
+media.ctrl action=prev | previous song
+media.ctrl action=pause | gaana roko
+media.ctrl action=next | agla gaana chalao
+offline | what song is this
+# ===== Media search (offline it still opens the app; the app needs internet)
+media.search | play arijit singh
+media.search | play shape of you on youtube
+media.search | spotify pe kishore kumar chalao
+media.search | lata mangeshkar ke gaane bajao
+# ===== Navigation
+nav.to | navigate to pune railway station
+nav.to | take me to phoenix mall
+nav.to | hinjewadi phase 1 le chalo
+nav.saved name=home | navigate home
+nav.saved name=office | office chalo
+nav.nearby | find a petrol pump nearby
+nav.nearby | nearest hospital
+nav.nearby | paas mein atm dhundo
+nav.stop | stop navigation
+nav.stop | navigation band karo
+nav.traffic | how is the traffic to office
+# ===== Calls (fake names)
+call.place | call rohan
+call.place | priya ko phone lagao
+call.place | make a call to amit
+call.answer | answer the call
+call.answer | phone uthao
+call.reject | reject the call
+call.end | end the call
+call.end | hang up
+call.end | phone rakh do
+# ===== Messages (fake names)
+msg.draft | message rohan i am on the way
+msg.draft | text priya that i will be late
+msg.draft | rohan ko message karo ki main pahunch gaya
+msg.draft | whatsapp amit good morning
+msg.read | read my messages
+# ===== Apps and settings
+app.open | open youtube
+app.open | open whatsapp
+app.open | spotify kholo
+app.close | close youtube
+set.brightness | increase brightness
+set.brightness | brightness kam karo
+set.brightness level=50 | brightness 50
+set.page | open bluetooth settings
+set.page | open wifi settings
+# ===== Privacy
+privacy.set mode=on | privacy mode on
+privacy.set mode=off | turn off privacy mode
+# ===== Car status (simulated)
+car.status | how much fuel is left
+car.status | kitna petrol bacha hai
+car.status | what's my range
+car.status | are the doors locked
+# ===== Weather (offline: the app asks for it, the lookup needs internet)
+weather.get | what's the weather
+weather.get | aaj mausam kaisa hai
+weather.get | will it rain today
+# ===== Car manual (offline cards)
+manual | what tyre pressure should i keep
+manual | tyre mein kitni hawa daalni chahiye
+manual | the oil light is on
+manual | where is the jack
+manual | stepney kahan hai
+manual | how do i open the bonnet
+manual | engine garam ho raha hai
+manual | how do i change a fuse
+manual | which petrol should i use
+manual | how do i jump start the car
+manual | how do i open the sunroof
+manual | my car is making a weird noise
+# ===== Small talk offline (a kind spoken answer, not a failure)
+say | hello
+say | how are you
+say | kaise ho
+say | thank you
+say | good morning
+# ===== Live questions offline: honestly "needs internet"
+say | tell me a joke
+offline | who is virat kohli
+offline | what is the latest news
+offline | what is the price of petrol today
+offline | who won the match yesterday
+# ===== Tricky: negation, nonsense, dangerous
+none | don't open the window
+none | do not call anyone
+none | asdf qwerty
+none | the
+
+# ===== Found by the online run (8 Dec QA)
+manual | gaadi garam ho rahi hai
+hvac.temp delta=2 | thoda aur garam karo
+media.search query=popular hindi songs | koi achha gaana bajao
+media.search query=popular hindi songs | kuch accha sa music chalao
+media.search query=arijit singh songs | arijit singh ke gaane bajao

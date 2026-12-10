@@ -1,0 +1,53 @@
+# The old quick-answer tests (QuickAnswersTest, 3 Dec), kept so the cards never do worse than the regex answers did.
+
+no_start | engine not starting
+no_start | my car is not starting
+no_start | the engine won't start
+no_start | car doesn't start in the morning
+no_start | gaadi start nahi ho rahi
+no_crank | the engine is not cranking
+no_crank | when I turn the key it just clicks
+how_start | how do I start the car
+overheat | the engine is overheating
+overheat | temperature needle is in the red
+overheat | engine garam ho raha hai
+tyre_pressure | what tyre pressure should I keep
+tyre_pressure | how much air in the tyres
+fuel_type | which petrol should I use
+oil_grade | which engine oil should I use
+oil_check | how do I check the engine oil
+coolant | how do I check the coolant
+bonnet | how do I open the bonnet
+jack | where is the jack
+spare_wheel | where is the spare wheel
+flat_tyre | I have a flat tyre
+flat_tyre | tyre puncture ho gaya
+jump_start | how do I jump start the car
+jump_start | the battery is dead
+fuse | how do I change a blown fuse
+wipers | how to use the wipers
+demist | how do I defog the windscreen
+demist | the windscreen is fogging up
+headlights | how do I turn on the headlights
+service | when is the next service due
+service | how often should I service the car
+oil_light | oil pressure light is on
+battery_light | battery warning light is on
+brake_light | brake warning light is on
+engine_light | check engine light is on
+steering | the steering is very heavy
+brakes_weak | brakes feel soft
+ac_cooling | AC is not cooling
+fuel_tank | what is the fuel tank capacity
+seat_adjust | how do I adjust the seat
+seat_belt | how do I adjust the seat belt
+NONE | how are you
+NONE | play some music
+NONE | call Rohan
+NONE | navigate to Pune station
+NONE | what's the weather
+NONE | tell me a joke
+NONE | who won the match
+NONE | open the sunroof
+NONE | I do not remember
+NONE | hai please open whatsapp

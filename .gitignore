@@ -30,3 +30,6 @@ __pycache__/
 server/sample_manual/*.pdf
 # Design reference videos (not used by the app)
 /*.mp4
+
+# Team voice recordings for wake-word training (personal data; kept on D:/VegaTest/oww/team)
+wakeword/

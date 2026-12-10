@@ -43,6 +43,11 @@ class VegaService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        // The first start decides how Android treats our mic for the life of this service.
+        if (startId == 1) startedInBackground = intent?.getBooleanExtra(EXTRA_FROM_APP, false) != true
+        // Every startForegroundService() needs its own startForeground(), even when the service already runs:
+        // a second start during the first one's set-up crashed Gem on the A31 (7 Dec). Re-posting is harmless.
+        if (startId > 1) startInForeground()
         overlay?.show() // no-op if already showing; picks up an overlay permission granted after start
         when (intent?.action) {
             ACTION_TALK -> assistant.toggleListening()
@@ -108,7 +113,17 @@ class VegaService : Service() {
         private const val CHANNEL_ID = "vega"
         private const val NOTIFICATION_ID = 1
 
+        /** Set by the app's own screen. Without it the start came from the background (boot, or Android restarting us). */
+        const val EXTRA_FROM_APP = "from_app"
+
         private val _running = MutableStateFlow(false)
         val running: StateFlow<Boolean> = _running.asStateFlow()
+
+        /**
+         * Started from the background: Android gives such a service silent mic audio, so the wake word hears nothing
+         * (7 Dec, IVI). The app restarts the service from its own screen to fix it.
+         */
+        @Volatile var startedInBackground = false
+            private set
     }
 }

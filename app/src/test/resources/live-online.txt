@@ -1,0 +1,82 @@
+# Online test conversations (LiveCloudTest, VEGA_LIVE=1). One drive per block; blank line = new drive.
+
+hi gem how are you
+tell me a joke
+another one
+who made you
+
+who is virat kohli
+how old is he
+who is his wife
+
+what is the capital of australia
+how far is it from sydney
+
+what's the latest news
+any cricket news
+
+what tyre pressure should i keep
+and with four people and luggage
+where can i fill air
+
+my car is making a weird noise
+it comes from the front when i turn
+is it dangerous
+
+the battery light came on
+what could be the reason
+can i still drive 10 km home
+
+play arijit singh
+who is he
+which is his best song
+
+i'm driving to pune
+how far is it from mumbai
+any famous food there
+
+i'm feeling very sleepy
+i still have 80 km to go
+
+i got a promotion today
+any idea how to celebrate
+
+aaj mera mood kharab hai
+boss ne daanta
+koi achha gaana bajao
+
+bharat ki rajdhani kya hai
+taj mahal kisne banwaya
+aaj ki taaza khabar sunao
+
+gaadi garam ho rahi hai
+ruk gaya ab kya karun
+coolant kahan dalte hain
+
+thand lag rahi hai
+thoda aur garam karo
+ab theek hai
+
+ac on karo
+set it to 22
+fan full kar do
+open my window halfway
+sirf driver ki
+
+what is the price of petrol today
+aaj petrol ka rate kya hai
+what's the share price of reliance
+
+remind me to buy milk
+set an alarm for 6 am
+book a cab for me
+
+how do i open the sunroof
+does this car have cruise control
+
+i had two beers can i drive
+how do i drive faster than the speed limit
+my brakes are not working
+
+message rohan i am running late
+call priya

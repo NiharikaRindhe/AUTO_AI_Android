@@ -3,12 +3,15 @@ package com.vega.brain
 /** Spoken and toast text (design rule 5: confirmations come from templates, never the model). */
 object Replies {
     const val DIDNT_CATCH = "Sorry, I didn't catch that."
+    const val SPEECH_STUCK = "Sorry, I couldn't hear that. Please try again."
     const val CANT_YET = "Sorry, I can't do that yet."
     const val NO_INTERNET = "That needs the internet, and I'm offline right now. I can still control the car, play music, navigate, call and message."
-    const val ONLINE_UNAVAILABLE = "I can't reach my online brain right now, but I can still control the car, play music, navigate, call and message."
-    const val MISSING_PERMISSION = "I need a permission for that. Please allow it in the Vega app."
+    // The rules didn't understand and the server can't be reached. The internet may be fine (4 Dec: the Hindi reply
+    // said "internet nahi mil raha" while the phone was online and only the PC server was missing).
+    const val ONLINE_UNAVAILABLE = "Sorry, I didn't understand that, and my online brain isn't reachable right now. I can still control the car, play music, navigate, call and message."
+    const val MISSING_PERMISSION = "I need a permission for that. You can allow it in Gem's Settings."
     const val APP_MISSING = "That app isn't installed."
-    const val MIC_PERMISSION = "Vega needs microphone permission."
+    const val MIC_PERMISSION = "Gem needs microphone permission."
     const val HELP = "You can ask me to play music, navigate, call or message someone, open apps, or control the AC and windows."
     const val WEATHER_LATER = "Weather needs the online service, which isn't set up yet."
     const val SELECT_NOT_READY = "Please tap the one you want. Choosing by number is coming soon."
@@ -24,7 +27,7 @@ object Replies {
     const val ASK_WHAT_TO_PLAY = "What would you like to play?"
     const val ASK_APP = "Which app?"
     const val READ_MESSAGES_LATER = "Reading your messages is coming soon."
-    const val NEED_WRITE_SETTINGS = "Please allow Vega to change system settings, then ask again."
+    const val NEED_WRITE_SETTINGS = "Please allow Gem to change system settings, then ask again."
 
     fun greeting(name: String, hour: Int) = when (hour) {
         in 4..11 -> "Good morning, $name!"
@@ -55,7 +58,10 @@ object Replies {
 
     // Navigation
     fun navigatingTo(dest: String) = "Starting navigation to $dest."
-    fun placeNotSaved(name: String) = "Your $name address isn't saved yet. Add it in the Vega app."
+    fun navigatingVia(dest: String, via: String) = "Starting navigation to $dest, with a stop at $via."
+    // Maps picked the stop from its name alone; it may be a different place with a similar name.
+    const val CHECK_STOP = "Please check the stop in Maps."
+    fun placeNotSaved(name: String) = "Your $name address isn't saved yet. Add it in the Gem AI app."
     fun nearby(what: String) = "Showing $what near you. Which one?"
     fun traffic(place: String?) =
         if (place == null) "Here's the traffic around you on Maps. Red means slow." else "Here's the traffic near $place on Maps. Red means slow."

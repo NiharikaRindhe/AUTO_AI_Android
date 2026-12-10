@@ -27,7 +27,7 @@ class PhoneTestTest {
     // Like the real offline manual: no match gives the "no confident match" answer, never null.
     private class Manual : ManualKnowledge {
         override fun answer(question: String) = missingAnswer()
-        override fun missingAnswer() = ManualAnswer("I couldn't find a confident match in the installed car manual.", "Test manual")
+        override fun missingAnswer(hinglish: Boolean) = ManualAnswer("I couldn't find a confident match in the installed car manual.", "Test manual")
     }
 
     private val remote = Remote()
@@ -52,6 +52,112 @@ class PhoneTestTest {
         assertTool("please navigate me to Pune railway station", "nav.to", "dest" to "Pune railway station")
         assertTool("Faind mein Nearbi gas station", "nav.nearby", "what" to "gas station")
         assertTool(Devanagari.toRoman("फाइंड में नेअरबी गैस स्टेशन"), "nav.nearby", "what" to "gas station")
+    }
+
+    // 2 Dec test on the new phone: "send message to yash I am coming late today on whatsapp" sent
+    // "I am coming late today on whatsapp". The app said at the end picks the channel and leaves the message.
+    @Test
+    fun appNamedAtTheEndOfAMessage() {
+        fun draft(text: String): Pair<String, String?> {
+            val t = lines(text).filterIsInstance<VegaLine.Tool>().single()
+            assertEquals(text, "msg.draft", t.name)
+            val (body, appAtEnd) = com.vega.actions.MessageActions.appAtEnd(t.arg("body").orEmpty())
+            return body to (t.arg("app") ?: appAtEnd)
+        }
+        assertEquals("I am coming late today" to "whatsapp", draft("send message to yash I am coming late today on whatsapp"))
+        assertEquals("I am coming late today" to "whatsapp", draft("send message to Yash I am coming late today on WhatsApp."))
+        assertEquals("reaching in 10 minutes" to "whatsapp", draft("message yash reaching in 10 minutes via whatsapp please"))
+        assertEquals("on my way" to "telegram", draft("text Yash on my way using Telegram"))
+        assertEquals("main late aa rahi hoon" to "whatsapp", draft("Yash ko message bhejo ki main late aa rahi hoon whatsapp pe"))
+        assertEquals("main late hoon" to "sms", draft("Yash ko message bhejo main late hoon sms se bhejo"))
+        // Still part of the message.
+        assertEquals("call me on whatsapp" to null, com.vega.actions.MessageActions.appAtEnd("call me on whatsapp"))
+        assertEquals("I am coming late today" to null, draft("send message to yash I am coming late today"))
+        // Named first, still fine.
+        assertEquals("I am coming late today" to "whatsapp", draft("send message to yash on whatsapp I am coming late today"))
+    }
+
+    // 4 Dec: with the internet on, the Hindi reply said "internet nahi mil raha" when only the PC server was missing.
+    @Test
+    fun serverMissingIsNotCalledNoInternet() {
+        val hindi = com.vega.brain.Hinglish.translate(com.vega.brain.Replies.ONLINE_UNAVAILABLE)
+        assertEquals("Maaf kijiye, yeh samajh nahi aaya, aur abhi online server se connect nahi ho pa raha. " +
+            "Car, music, navigation, call aur message sab chalega.", hindi)
+        assertTrue(!hindi.contains("internet"))
+    }
+
+    // 3 Dec home test: the same message sometimes got "I can't reach my online brain": speech-to-text wrote it
+    // differently and the offline rules missed it. Every one of these must be the same WhatsApp draft.
+    @Test
+    fun otherWaysOfAskingForTheSameMessage() {
+        val want = "I will come late tomorrow" to "whatsapp"
+        for (said in listOf(
+            "message yash I will come late tomorrow on whatsapp",
+            "Messages Yash I will come late tomorrow on WhatsApp",
+            "massage Yash I will come late tomorrow on WhatsApp",
+            "Message. Yash, I will come late tomorrow on WhatsApp",
+            "Hey Jim message Yash I will come late tomorrow on WhatsApp",
+            "message for Yash I will come late tomorrow on WhatsApp",
+            "message Yash I will come late tomorrow on what's app",
+            "message Yash I will come late tomorrow on what's up",
+            "send message on WhatsApp to Yash I will come late tomorrow",
+            "let Yash know on WhatsApp that I will come late tomorrow",
+            "send Yash a message I will come late tomorrow on WhatsApp",
+            "message Yash I will come late tomorrow. On WhatsApp.",
+        )) {
+            val t = lines(said).filterIsInstance<VegaLine.Tool>().single()
+            assertEquals(said, "msg.draft", t.name)
+            assertEquals(said, "Yash", t.arg("to")!!.replaceFirstChar { it.uppercase() })
+            val (body, appAtEnd) = com.vega.actions.MessageActions.appAtEnd(t.arg("body").orEmpty())
+            assertEquals(said, want, body.replaceFirstChar { it.uppercase() } to (t.arg("app") ?: appAtEnd))
+        }
+        // No app named: Gem asks which one.
+        for (said in listOf("drop a message to Yash I will come late tomorrow", "inform Yash that I will come late tomorrow",
+                            "let Yash know that I will come late tomorrow", "write to Yash I will come late tomorrow")) {
+            assertTool(said, "msg.draft", "to" to "Yash", "body" to "I will come late tomorrow")
+        }
+        for (said in listOf("Yash ko WhatsApp karo ki main kal late aaunga", "WhatsApp pe Yash ko bolo main kal late aaunga",
+                            "whatsapp pe Yash ko message bhejo main kal late aaunga")) {
+            assertTool(said, "msg.draft", "to" to "Yash", "app" to "whatsapp", "body" to "main kal late aaunga")
+        }
+        // Not messages.
+        assertTool("let me know the weather", "weather.get")
+        assertTool("message Yash hey what's up", "msg.draft", "body" to "hey what's up")
+    }
+
+    // 1 Dec phone test: a stop on the way, and "bas … tak" ("just up to …") left in the destination.
+    @Test
+    fun destinationsFromTheFirstDecemberTest() {
+        assertTool("take me to Hinjewadi Metro station and also I just stop near Wakad", "nav.to",
+            "dest" to "Hinjewadi Metro station", "via" to "Wakad")
+        assertTool("navigate to Hinjewadi Metro station and stop near Wakad", "nav.to", "dest" to "Hinjewadi Metro station", "via" to "Wakad")
+        assertTool("take me to Hinjewadi metro station via Wakad", "nav.to", "dest" to "Hinjewadi metro station", "via" to "Wakad")
+        assertTool("take me to Hinjewadi metro station, I want to make a stop at the Wakad bridge", "nav.to",
+            "dest" to "Hinjewadi metro station", "via" to "Wakad bridge")
+        assertTool("bus Hinjewadi Metro Station Tak chalo", "nav.to", "dest" to "Hinjewadi Metro Station")
+        assertTool("bas Hinjewadi metro station tak le chalo", "nav.to", "dest" to "Hinjewadi metro station")
+        assertTool("Wakad hote hue Hinjewadi metro station le chalo", "nav.to", "dest" to "Hinjewadi metro station", "via" to "Wakad")
+        // Must stay as they were
+        assertTool("bus stand tak le chalo", "nav.to", "dest" to "bus stand")
+        assertTool("take me to Pune railway station", "nav.to", "dest" to "Pune railway station")
+        assertTool("take me to the bus stop", "nav.to", "dest" to "bus stop")
+        assertTool("take me to the bus stop near Wakad", "nav.to", "dest" to "bus stop near Wakad")
+        assertTool("take me to Hinjewadi stopping at Wakad", "nav.to", "dest" to "Hinjewadi", "via" to "Wakad")
+        assertTrue(com.vega.brain.Hinglish.detect("Wakad hote hue Hinjewadi metro station le chalo"))
+        val plain = lines("take me to Phoenix mall").filterIsInstance<VegaLine.Tool>().single()
+        assertEquals(null, plain.arg("via"))
+        assertEquals("Wakad hote hue Hinjewadi ke liye navigation shuru kar diya.",
+            com.vega.brain.Hinglish.translate(com.vega.brain.Replies.navigatingVia("Hinjewadi", "Wakad")))
+        // 3 Dec home test: "adding a stop", and Maps picked another PG for the stop.
+        assertTool("take me to the hinjewadi metro station and adding a stop near comfort stay pg", "nav.to",
+            "dest" to "hinjewadi metro station", "via" to "comfort stay pg")
+        assertTool("take me to Hinjewadi metro station and add a stop at Comfort Stay PG", "nav.to",
+            "dest" to "Hinjewadi metro station", "via" to "Comfort Stay PG")
+        assertTrue(com.vega.actions.NavActions.sameName("comfort stay pg", "Comfort Stay PG", null, "Comfort Stay PG, Hinjawadi, Pune, Maharashtra 411057"))
+        assertTrue(!com.vega.actions.NavActions.sameName("comfort stay pg", "Elite Living PG", null, "Elite Living PG, Hinjawadi, Pune"))
+        assertTrue(!com.vega.actions.NavActions.sameName("comfort stay pg", "411057", null, "Hinjawadi, Pune, Maharashtra 411057"))
+        assertEquals("Wakad hote hue Hinjewadi ke liye navigation shuru kar diya. Maps mein stop ek baar check kar lijiye.",
+            com.vega.brain.Hinglish.translate(com.vega.brain.Replies.navigatingVia("Hinjewadi", "Wakad") + " " + com.vega.brain.Replies.CHECK_STOP))
     }
 
     // English spoken to the Hindi recognizer, exactly as the phone wrote it (screenshots, 19 Nov 10:01–10:03).
@@ -140,6 +246,13 @@ class PhoneTestTest {
         for (chat in listOf("सुप्रभात", "आप कैसे हो")) {
             val picking = DialogContext().apply { choosing = ChoiceKind.MEDIA }
             assertTrue(chat, lines(Devanagari.toRoman(chat), picking).none { it is VegaLine.Tool })
+        }
+        // A car question right after a song search is a question, not a title (2 Dec phone test, offline).
+        val offline = Brain(HybridLlm(PatternLlm(), remote, Manual(), canUseNetwork = { false }))
+        for (q in listOf("what tyre pressure should I keep", "which petrol should I use", "how do I open the bonnet", "petrol kitna hai")) {
+            val picking = DialogContext().apply { choosing = ChoiceKind.MEDIA }
+            val got = runBlocking { offline.decide(q, picking) }.lines
+            assertTrue("$q → $got", got.none { it is VegaLine.Tool && it.name == "media.search" })
         }
     }
 
